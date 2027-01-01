@@ -1,7 +1,7 @@
 extends RefCounted
 
-# 日程与日期域：15 个 C API 全部注册为规范短名，11 个独立页面（含日期工具页与网络/路径工具页）。
-# 视觉组件的分类可按语义归入 "日程与日期"、"图像与媒体" 或 "表单控件"。
+# Schedules and dates domain: all 15 C APIs registered under canonical short names, 11 standalone pages (including date utilities and network/path utilities).
+# Visual components can be categorized semantically into "Schedules & Dates", "Images & Media", or "Form Controls".
 
 var _img_built := false
 var _img_before: Image
@@ -15,170 +15,170 @@ var _http_status := 200
 var _probe_path := "avatar.png"
 
 func category_name() -> String:
-	return "日程与日期"
+	return "Schedules & Dates"
 
 func items() -> Array:
 	return [
-		{"id": "week_calendar", "cat": "日程与日期", "title": "周历视图 week_calendar", "method": "week_calendar", "brief": "七天时间网格中的可拖拽日程事件", "methods": ["week_calendar"]},
-		{"id": "month_calendar", "cat": "日程与日期", "title": "月历视图 month_calendar", "method": "month_calendar", "brief": "带事件条、多选日与拖拽移期的月历", "methods": ["month_calendar"]},
-		{"id": "range_calendar", "cat": "日程与日期", "title": "范围日历 range_calendar", "method": "range_calendar", "brief": "单双月并排点选起止日期范围", "methods": ["range_calendar"]},
-		{"id": "date_range_picker", "cat": "日程与日期", "title": "日期范围选择 date_range_picker", "method": "date_range_picker", "brief": "带预设区间与弹出双月历的范围下拉框", "methods": ["date_range_picker"]},
-		{"id": "gantt", "cat": "日程与日期", "title": "甘特图 gantt", "method": "gantt", "brief": "任务排期、进度条、依赖线与里程碑", "methods": ["gantt"]},
-		{"id": "timeline_item", "cat": "日程与日期", "title": "时间线节点 timeline_item", "method": "timeline_item", "brief": "带图标圆点、连线与时间戳的事件节点", "methods": ["timeline_item"]},
-		{"id": "date_utils", "cat": "日程与日期", "title": "日期换算工具 date_*", "method": "date_today", "brief": "今日日期与 1970 纪元天数互转", "methods": ["date_today", "date_to_days", "date_from_days"]},
-		{"id": "cropper", "cat": "图像与媒体", "title": "图像裁剪 cropper", "method": "cropper", "brief": "可拖动缩放的裁剪框与圆形头像裁切", "methods": ["cropper"]},
-		{"id": "image_compare", "cat": "图像与媒体", "title": "图像对比 image_compare", "method": "image_compare", "brief": "拖动分割线比较前后两张图片效果", "methods": ["image_compare"]},
-		{"id": "kv_editor", "cat": "表单控件", "title": "键值编辑器 kv_editor", "method": "kv_editor", "brief": "可增删、开关与密文切换的键值对表格", "methods": ["kv_editor"]},
-		{"id": "http_path_utils", "cat": "日程与日期", "title": "HTTP 与扩展名工具 http_* / path_*", "method": "http_method_name", "brief": "HTTP 方法名、状态短语与路径扩展名过滤", "methods": ["http_method_name", "http_reason", "path_has_extension"]},
+		{"id": "week_calendar", "cat": "Schedules & Dates", "title": "Week Calendar", "method": "week_calendar", "brief": "Draggable schedule events on a seven-day time grid", "methods": ["week_calendar"]},
+		{"id": "month_calendar", "cat": "Schedules & Dates", "title": "Month Calendar", "method": "month_calendar", "brief": "Month calendar with event bars, multi-day selection, and drag-to-move", "methods": ["month_calendar"]},
+		{"id": "range_calendar", "cat": "Schedules & Dates", "title": "Range Calendar", "method": "range_calendar", "brief": "Single or dual month grid for picking start and end dates", "methods": ["range_calendar"]},
+		{"id": "date_range_picker", "cat": "Schedules & Dates", "title": "Date Range Picker", "method": "date_range_picker", "brief": "Range dropdown with presets and a popup dual-month calendar", "methods": ["date_range_picker"]},
+		{"id": "gantt", "cat": "Schedules & Dates", "title": "Gantt Chart", "method": "gantt", "brief": "Task scheduling, progress bars, dependency links, and milestones", "methods": ["gantt"]},
+		{"id": "timeline_item", "cat": "Schedules & Dates", "title": "Timeline Item", "method": "timeline_item", "brief": "Event node with icon badge, connector line, and timestamp", "methods": ["timeline_item"]},
+		{"id": "date_utils", "cat": "Schedules & Dates", "title": "Date Utilities", "method": "date_today", "brief": "Convert between today's date and days since the 1970 epoch", "methods": ["date_today", "date_to_days", "date_from_days"]},
+		{"id": "cropper", "cat": "Images & Media", "title": "Image Cropper", "method": "cropper", "brief": "Draggable, resizable crop box with circular avatar masking", "methods": ["cropper"]},
+		{"id": "image_compare", "cat": "Images & Media", "title": "Image Compare", "method": "image_compare", "brief": "Compare before and after images with a draggable divider", "methods": ["image_compare"]},
+		{"id": "kv_editor", "cat": "Form Controls", "title": "Key-Value Editor", "method": "kv_editor", "brief": "Key-value table with add/remove, toggles, and secret masking", "methods": ["kv_editor"]},
+		{"id": "http_path_utils", "cat": "Schedules & Dates", "title": "HTTP & Path Utilities", "method": "http_method_name", "brief": "HTTP method names, status reason phrases, and path extension filtering", "methods": ["http_method_name", "http_reason", "path_has_extension"]},
 	]
 
 func docs() -> Dictionary:
 	return {
 		"week_calendar": {
-			"intro": "周历视图在一周的七列时间网格中排布日程事件，支持重叠事件自动分栏显示。用户可以直接拖动事件移动时间或跨天，拖动事件底部边缘调整结束时间；键盘聚焦后方向键也可微调（Shift+上下调结束时间）。拖动结果保存在 C++ 内部按 id 持久化的数据里，每帧传入初始 events 数组不会覆盖已拖动位置。",
-			"code": "var monday = cui_call(\"date_from_days\", [20000])\nvar evs = [{\"title\": \"晨会\", \"day\": 0, \"start\": 9.5, \"end\": 10.5, \"tone\": \"info\"}]\nvar r = cui_call(\"week_calendar\", [\"wk1\", monday, evs, {\"start_hour\": 8, \"end_hour\": 20}])\nprint(r[\"activated\"], r[\"events\"])",
+			"intro": "The week calendar lays out schedule events across a seven-column weekly time grid and automatically columns overlapping events. Users can drag events to move them in time or across days, and drag the bottom edge of an event to adjust its end time; when keyboard-focused, arrow keys fine-tune the time (Shift+Up/Down adjusts the end time). Drag results are stored in C++ internal state persisted by id, so passing the initial events array every frame does not overwrite dragged positions.",
+			"code": "var monday = cui_call(\"date_from_days\", [20000])\nvar evs = [{\"title\": \"Standup\", \"day\": 0, \"start\": 9.5, \"end\": 10.5, \"tone\": \"info\"}]\nvar r = cui_call(\"week_calendar\", [\"wk1\", monday, evs, {\"start_hour\": 8, \"end_hour\": 20}])\nprint(r[\"activated\"], r[\"events\"])",
 			"opts": [
-				["args[0] (id)", "组件唯一 id，同时用于派生持久化键 <id>:week_cal"],
-				["args[1] (week_start)", "本周起始日（通常为周一）：{year, month, day} 字典或纪元天数 int"],
-				["args[2] (events)", "事件 Array：{title, detail?, day(0..6), start(小时浮点), end(小时浮点), tone?}；tone 支持 neutral/info/success/warning/danger/violet/teal/rose/accent 或 0..8"],
-				["args[3] (opts)", "可选选项字典，见下"],
-				["opts.start_hour / end_hour", "显示的起止小时，默认 7 / 21（end_hour 须大于 start_hour）"],
-				["opts.hour_height / height", "每小时像素高度（默认 52）与滚动网格高度 cui_size（默认 460）"],
-				["opts.read_only / plain", "read_only 只读（事件仍可点击激活）；plain 去掉外框背景与边框"],
-				["opts.reset / opts.sync", "传 true 的当前帧从 args[2] 重新同步初始事件位置；也可在非绘制期调用 view.clear_state(\"<id>:week_cal\") 清除"],
-				["返回值", "Dictionary：{activated: int(-1 无), index: int(同 activated), moved: bool(本帧有拖动修改), changed: bool, events: Array(含最新 day/start/end 的当前事件数据)}"],
+				["args[0] (id)", "Unique component id, also used to derive the persistence key <id>:week_cal"],
+				["args[1] (week_start)", "Start date of the week (usually Monday): {year, month, day} dictionary or epoch days int"],
+				["args[2] (events)", "Event Array: {title, detail?, day(0..6), start(hour float), end(hour float), tone?}; tone supports neutral/info/success/warning/danger/violet/teal/rose/accent or 0..8"],
+				["args[3] (opts)", "Optional options dictionary, see below"],
+				["opts.start_hour / end_hour", "Start and end hours to display, default 7 / 21 (end_hour must be greater than start_hour)"],
+				["opts.hour_height / height", "Pixel height per hour (default 52) and scroll grid height cui_size (default 460)"],
+				["opts.read_only / plain", "read_only makes it read-only (events can still be clicked to activate); plain removes outer frame background and border"],
+				["opts.reset / opts.sync", "When true on the current frame, re-syncs initial event positions from args[2]; you can also call view.clear_state(\"<id>:week_cal\") outside the draw pass to clear"],
+				["Returns", "Dictionary: {activated: int(-1 if none), index: int(same as activated), moved: bool(dragged this frame), changed: bool, events: Array(current event data with latest day/start/end)}"],
 			],
 		},
 		"month_calendar": {
-			"intro": "月历视图展示整月日期网格与每天的事件条（全天事件为色条，单日定时事件在左侧显示时间）。支持左右切换月份、回到今天、点击选择日期、双击日期请求新建事件；开启 movable 后可直接把事件拖到其他日期格子（窄屏紧凑网格自动禁用拖拽）。当前显示月份、选中日期与事件列表均由 C++ 按 id 跨帧持久化。",
-			"code": "var r = cui_call(\"month_calendar\", [\"mc1\", {\"year\": 2027, \"month\": 1}, [{\"title\": \"发布\", \"start\": {\"year\": 2027, \"month\": 1, \"day\": 15}, \"all_day\": true, \"tone\": \"accent\"}], {\"cell_height\": 80, \"movable\": true}])\nprint(r[\"month\"], r[\"selected\"])",
+			"intro": "The month calendar displays a full month date grid with event bars per day (all-day events are color bars, single-day timed events show the time on the left). Supports switching months left/right, returning to today, clicking to select a date, and double-clicking a date to request a new event; when movable is enabled, events can be dragged directly to other date cells (dragging is automatically disabled on compact narrow-screen grids). The displayed month, selected date, and event list are persisted across frames by C++ per id.",
+			"code": "var r = cui_call(\"month_calendar\", [\"mc1\", {\"year\": 2027, \"month\": 1}, [{\"title\": \"Release\", \"start\": {\"year\": 2027, \"month\": 1, \"day\": 15}, \"all_day\": true, \"tone\": \"accent\"}], {\"cell_height\": 80, \"movable\": true}])\nprint(r[\"month\"], r[\"selected\"])",
 			"opts": [
-				["args[0] (id)", "组件唯一 id，派生持久化键 <id>:month_cal"],
-				["args[1] (month)", "初始显示月份字典 {year, month, day}（初始化后 day 按 1 处理；不传用今天）"],
-				["args[2] (events)", "事件 Array：{title, start:{year,month,day}, end?（不填或更早视为单日）, time?（小时浮点如 9.5=9:30）, all_day?, tone?}；元素总数变化会自动重新同步"],
-				["args[3] (opts)", "可选选项字典"],
-				["opts.selected", "初始选中日期 {year, month, day}（不传为未选中）；选中结果也在返回值 selected 中"],
-				["opts.first_weekday / day_names / month_names", "first_weekday 0=周一..6=周日；day_names 为 7 个短名（周一在前），month_names 为 12 个名称（一月在前）"],
-				["opts.cell_height / hour12 / today", "格子高度（默认 104，窄屏 46）；hour12 用 12 小时制；today 自定义“今天”日期"],
-				["opts.movable / manual_move", "movable 允许拖动事件移期（默认 true）；handler 默认自动把 moved_days 应用到持久事件日期上，若传 manual_move=true 则由调用方自行处理"],
-				["opts.reset / opts.sync", "传 true 的当前帧重置月份、选中日期和事件回初始参数"],
-				["返回值", "Dictionary：{event(点击的事件下标或 -1), day_clicked, day_activated, month_changed, moved(移期事件下标或 -1), moved_days, month, selected, changed}"],
+				["args[0] (id)", "Unique component id, derives persistence key <id>:month_cal"],
+				["args[1] (month)", "Initial displayed month dictionary {year, month, day} (day is treated as 1 after init; defaults to today if omitted)"],
+				["args[2] (events)", "Event Array: {title, start:{year,month,day}, end?(omitted or earlier means single-day), time?(hour float such as 9.5=9:30), all_day?, tone?}; changing the total element count automatically re-syncs"],
+				["args[3] (opts)", "Optional options dictionary"],
+				["opts.selected", "Initially selected date {year, month, day} (unselected if omitted); selection result is also in the return value selected"],
+				["opts.first_weekday / day_names / month_names", "first_weekday 0=Mon..6=Sun; day_names is 7 short names (Monday first), month_names is 12 names (January first)"],
+				["opts.cell_height / hour12 / today", "Cell height (default 104, 46 on narrow screens); hour12 uses 12-hour clock; today overrides the \"today\" date"],
+				["opts.movable / manual_move", "movable allows dragging events to new dates (default true); by default the handler automatically applies moved_days to persisted event dates, or with manual_move=true the caller handles it"],
+				["opts.reset / opts.sync", "When true on the current frame, resets month, selected date, and events back to initial arguments"],
+				["Returns", "Dictionary: {event(clicked event index or -1), day_clicked, day_activated, month_changed, moved(moved event index or -1), moved_days, month, selected, changed}"],
 			],
 		},
 		"range_calendar": {
-			"intro": "范围日历以内联网格展示 1 或 2 个月份，用户先点起始日、再点结束日完成一次区间选择，悬停时实时预览将选中的范围。再次点击会从新的起点重新开始。范围结构保存在 C++ 中（零日期 year=0 表示尚未选择），支持用 reset 参数恢复初始范围。",
+			"intro": "The range calendar shows 1 or 2 months in an inline grid. Users click a start date and then an end date to complete a range selection, with live hover preview of the pending range. Clicking again restarts from a new start point. Range state is stored in C++ (zero date year=0 means not selected yet), and the reset argument restores the initial range.",
 			"code": "var r = cui_call(\"range_calendar\", [\"rc1\", {\"start\": {\"year\": 2027, \"month\": 1, \"day\": 5}, \"end\": {\"year\": 2027, \"month\": 1, \"day\": 12}}, 2])\nprint(r[\"start\"], r[\"end\"], r[\"changed\"])",
 			"opts": [
-				["args[0] (id)", "组件唯一 id，派生持久化键 <id>:range_cal"],
-				["args[1] (range)", "初始范围字典 {start: {year,month,day}, end: {year,month,day}}；year=0 或空字典表示未选"],
-				["args[2] (months)", "并排显示的月数：1 或 2（默认 2，越界自动钳制）"],
-				["args[3] (opts)", "可选附加字典，支持 {\"reset\": true} 或 {\"sync\": true} 当帧重置范围"],
-				["返回值", "Dictionary：{changed: bool, range: {start, end}, start: {year,month,day}, end: {year,month,day}}"],
+				["args[0] (id)", "Unique component id, derives persistence key <id>:range_cal"],
+				["args[1] (range)", "Initial range dictionary {start: {year,month,day}, end: {year,month,day}}; year=0 or an empty dictionary means unselected"],
+				["args[2] (months)", "Number of side-by-side months: 1 or 2 (default 2, out-of-range values are clamped)"],
+				["args[3] (opts)", "Optional extra dictionary; supports {\"reset\": true} or {\"sync\": true} to reset the range on that frame"],
+				["Returns", "Dictionary: {changed: bool, range: {start, end}, start: {year,month,day}, end: {year,month,day}}"],
 			],
 		},
 		"date_range_picker": {
-			"intro": "日期范围选择器是一个带日历图标和范围文字的下拉输入框，点击后弹出包含快捷预设（今天、昨天、最近 7 天等）与双月/单月范围日历的浮层。选定完整区间后浮层自动关闭。与原生 date_picker（单日）不同，它管理 start/end 两个日期。",
-			"code": "var r = cui_call(\"date_range_picker\", [\"drp1\", {\"start\": {\"year\": 2027, \"month\": 3, \"day\": 1}}, {\"label\": \"报表区间\", \"width\": 300, \"no_presets\": false}])\nprint(r[\"start\"], r[\"end\"])",
+			"intro": "The date range picker is a dropdown input with a calendar icon and range text. Clicking opens a popup containing quick presets (today, yesterday, last 7 days, etc.) and a dual/single-month range calendar. The popup closes automatically once a complete range is chosen. Unlike the single-day native date_picker, it manages start/end dates.",
+			"code": "var r = cui_call(\"date_range_picker\", [\"drp1\", {\"start\": {\"year\": 2027, \"month\": 3, \"day\": 1}}, {\"label\": \"Report Range\", \"width\": 300, \"no_presets\": false}])\nprint(r[\"start\"], r[\"end\"])",
 			"opts": [
-				["args[0] (id)", "下拉框唯一 id，派生持久化键 <id>:range_picker"],
-				["args[1] (range)", "初始范围 {start: {year,month,day}, end: {year,month,day}}；start 或 end 可只给一个"],
-				["args[2] (opts)", "选项字典"],
-				["opts.label / placeholder", "输入框上方标签（不传不显示标签）；未选范围时的占位文字（默认 Pick a date range）"],
-				["opts.width / no_presets", "输入框宽度 cui_size（默认 280）；no_presets=true 隐藏左侧预设列表"],
-				["opts.reset / opts.sync", "当帧把范围重置为 args[1] 初始值"],
-				["返回值", "Dictionary：{changed: bool, range: {start, end}, start: {year,month,day}, end: {year,month,day}}"],
+				["args[0] (id)", "Unique dropdown id, derives persistence key <id>:range_picker"],
+				["args[1] (range)", "Initial range {start: {year,month,day}, end: {year,month,day}}; only one of start or end may be given"],
+				["args[2] (opts)", "Options dictionary"],
+				["opts.label / placeholder", "Label above the input (hidden if omitted); placeholder text when no range is selected (default Pick a date range)"],
+				["opts.width / no_presets", "Input width cui_size (default 280); no_presets=true hides the left preset list"],
+				["opts.reset / opts.sync", "Resets the range to the args[1] initial value on that frame"],
+				["Returns", "Dictionary: {changed: bool, range: {start, end}, start: {year,month,day}, end: {year,month,day}}"],
 			],
 		},
 		"gantt": {
-			"intro": "甘特图左侧为任务与负责人列表，右侧为可横向滚动的日期时间轴，绘制任务条、完成度、依赖连线、里程碑菱形与今日标记线。任务条可整体拖动改期，拖动左右两端调整起止日期；键盘聚焦后方向键移动（Shift+方向键调整时长）。C 返回被点击/键盘激活的任务下标（只读模式也会返回激活项），拖动修改后的日期保存在 C++ 持久状态中并随返回值一起给出。",
-			"code": "var origin = cui_call(\"date_today\", [])\nvar tasks = [{\"name\": \"需求评审\", \"owner\": \"林\", \"start\": 0, \"end\": 5, \"progress\": 0.8, \"state\": \"active\"}]\nvar r = cui_call(\"gantt\", [\"gt1\", tasks, origin, 21, {\"day_width\": 24, \"today\": 5}])\nprint(r[\"activated\"])",
+			"intro": "The Gantt chart has a task and owner list on the left and a horizontally scrollable date timeline on the right, drawing task bars, completion progress, dependency links, milestone diamonds, and a today marker line. Task bars can be dragged as a whole to reschedule, or dragged by their left/right ends to adjust start/end dates; after keyboard focus, arrow keys move tasks (Shift+arrow adjusts duration). C returns the index of the clicked/keyboard-activated task (also returned in read-only mode), and dates modified by dragging are stored in C++ persistent state and returned with the result.",
+			"code": "var origin = cui_call(\"date_today\", [])\nvar tasks = [{\"name\": \"Requirements Review\", \"owner\": \"Lin\", \"start\": 0, \"end\": 5, \"progress\": 0.8, \"state\": \"active\"}]\nvar r = cui_call(\"gantt\", [\"gt1\", tasks, origin, 21, {\"day_width\": 24, \"today\": 5}])\nprint(r[\"activated\"])",
 			"opts": [
-				["args[0] (id)", "组件唯一 id，派生持久化键 <id>:gantt"],
-				["args[1] (tasks)", "任务 Array：{name, owner?（显示首字母头像）, start(相对 origin 天数偏移), end(结束偏移，长度=end-start), progress?(0..1), tone?, depends_on?(-1 无), milestone?(bool), state?(0..3 或 auto/done/active/planned)}"],
-				["args[2] (origin)", "时间轴第 0 天对应的日期 {year, month, day}（也接受纪元天数 int）"],
-				["args[3] (days)", "时间轴总天数（默认 28，范围 1..3660）；若此处直接传 Dictionary 则视为 opts 并从 opts.days 读取天数"],
-				["args[4] (opts)", "选项字典"],
-				["opts.day_width / row_height / height", "每天像素宽度（默认 30）、每行像素高度（默认 40）、组件高度 cui_size"],
-				["opts.today", "相对 origin 的今天天数偏移，画“今天”竖线与徽标；仅当值 > 0 时绘制（0 表示不画）"],
-				["opts.read_only / plain", "read_only 禁止拖动和键盘改期（仍可激活任务）；plain 无外框表面"],
-				["opts.reset / opts.sync", "当帧把各任务 start/end/progress 重置回 args[1] 传入值"],
-				["返回值", "Dictionary：{activated(激活任务下标或 -1), index, moved(本帧是否有改期), changed, origin, days, tasks: Array(每项含最新 start, end, start_date, end_date, progress, milestone)}"],
+				["args[0] (id)", "Unique component id, derives persistence key <id>:gantt"],
+				["args[1] (tasks)", "Task Array: {name, owner?(shows initial-letter avatar), start(day offset relative to origin), end(end offset, length=end-start), progress?(0..1), tone?, depends_on?(-1 for none), milestone?(bool), state?(0..3 or auto/done/active/planned)}"],
+				["args[2] (origin)", "Date corresponding to day 0 of the timeline {year, month, day} (also accepts epoch days int)"],
+				["args[3] (days)", "Total timeline days (default 28, range 1..3660); if a Dictionary is passed directly here, it is treated as opts and days is read from opts.days"],
+				["args[4] (opts)", "Options dictionary"],
+				["opts.day_width / row_height / height", "Pixel width per day (default 30), pixel height per row (default 40), component height cui_size"],
+				["opts.today", "Today day offset relative to origin, draws a \"today\" vertical line and badge; drawn only when value > 0 (0 means hidden)"],
+				["opts.read_only / plain", "read_only disables dragging and keyboard rescheduling (tasks can still be activated); plain removes the outer surface"],
+				["opts.reset / opts.sync", "Resets each task's start/end/progress back to the values passed in args[1] on that frame"],
+				["Returns", "Dictionary: {activated(activated task index or -1), index, moved(whether rescheduled this frame), changed, origin, days, tasks: Array(each with latest start, end, start_date, end_date, progress, milestone)}"],
 			],
 		},
 		"timeline_item": {
-			"intro": "时间线节点用于绘制发布记录、审批流或操作历史中的单个节点：左侧为带图标的圆形徽章与下方连接线，右侧为标题、右侧时间戳和说明文字。连续调用多个 timeline_item 即可拼成一条纵向时间线，最后一个节点传 last=true 去掉下方连接线并收紧间距。本组件无 begin/end 配对，也不是一个独立外框容器。",
-			"code": "cui_call(\"timeline_item\", [\"合并到主分支\", {\"time\": \"10:30\", \"icon\": \"circle_check\", \"tone\": \"success\", \"description\": \"CI 检查通过\"}])\ncui_call(\"timeline_item\", [\"发布 v1.4\", {\"time\": \"刚刚\", \"icon\": \"zap\", \"tone\": \"accent\", \"last\": true}])",
+			"intro": "A timeline node draws a single entry in release logs, approval flows, or activity history: an icon circular badge on the left with a connector line below, and a title, right-aligned timestamp, and description text on the right. Calling timeline_item repeatedly builds a vertical timeline; pass last=true on the final node to remove its bottom connector and tighten spacing. This component has no begin/end pairing and is not a standalone framed container.",
+			"code": "cui_call(\"timeline_item\", [\"Merged to main\", {\"time\": \"10:30\", \"icon\": \"circle_check\", \"tone\": \"success\", \"description\": \"CI checks passed\"}])\ncui_call(\"timeline_item\", [\"Release v1.4\", {\"time\": \"Just now\", \"icon\": \"zap\", \"tone\": \"accent\", \"last\": true}])",
 			"opts": [
-				["args[0] (title)", "节点标题字符串"],
-				["args[1] (opts)", "选项字典"],
-				["opts.time / description", "time 为标题右侧的弱色时间文字；description 为标题下方的说明段落"],
-				["opts.icon / tone", "icon 支持图标名如 circle_check / clock / zap / calendar / star / sparkles（默认圆点）；tone 设置圆点主题色"],
-				["opts.last", "最后一个节点传 true：隐藏下方连接线、去掉底部间距"],
-				["返回值", "bool（正常绘制返回 true；不在 UI 构建帧内返回 nil）"],
+				["args[0] (title)", "Node title string"],
+				["args[1] (opts)", "Options dictionary"],
+				["opts.time / description", "time is muted time text to the right of the title; description is the paragraph below the title"],
+				["opts.icon / tone", "icon supports names such as circle_check / clock / zap / calendar / star / sparkles (default dot); tone sets the dot theme color"],
+				["opts.last", "Pass true on the last node: hides the bottom connector line and removes bottom spacing"],
+				["Returns", "bool (true when drawn normally; nil when called outside a UI build frame)"],
 			],
 		},
 		"date_utils": {
-			"intro": "纯日期算法工具三件套：date_today 返回本机时区的今天日期；date_to_days 把年月日换算为自 1970-01-01 起的天数（可正可负，常用于日期加减与星期推算，周一为 0 的星期下标公式为 (days + 3) % 7）；date_from_days 做反向换算。这三个函数都不依赖 UI 上下文或绘制帧，随时可直接调用。",
+			"intro": "Three pure date algorithm utilities: date_today returns today's date in the local timezone; date_to_days converts year/month/day to days since 1970-01-01 (positive or negative, commonly used for date arithmetic and weekday calculation, with weekday index formula (days + 3) % 7 where Monday is 0); date_from_days performs the inverse conversion. None of these functions depend on UI context or a draw frame, and can be called at any time.",
 			"code": "var t = cui_call(\"date_today\", [])\nvar n = cui_call(\"date_to_days\", [t])\nvar next_week = cui_call(\"date_from_days\", [n + 7])\nprint(t, next_week)",
 			"opts": [
-				["date_today()", "无参数，返回 {year: int, month: 1..12, day: 1..31} 本地今天日期"],
-				["date_to_days(date)", "参数为 {year, month, day} 字典（year<=0 返回 0）；返回相对 1970-01-01 的整数天数"],
-				["date_from_days(days)", "参数为整数天数；返回 {year, month, day} 字典"],
+				["date_today()", "No arguments, returns local today's date {year: int, month: 1..12, day: 1..31}"],
+				["date_to_days(date)", "Argument is a {year, month, day} dictionary (returns 0 if year<=0); returns integer days relative to 1970-01-01"],
+				["date_from_days(days)", "Argument is integer days; returns a {year, month, day} dictionary"],
 			],
 		},
 		"cropper": {
-			"intro": "图像裁剪在深色画布上显示整张图片与可调裁剪框，支持拖动框体移动位置、拖动四边/四角缩放选区，或在空白处重新框选。支持锁定宽高比（aspect）和圆形头像遮罩（round，自动 1:1），键盘聚焦后方向键每次移动 1 像素（Shift 加速为 10 像素）。图片参数可直接传 Godot Image 对象、图片文件路径字符串或纹理句柄整数。",
+			"intro": "The image cropper displays the whole image with an adjustable crop box on a dark canvas. Supports dragging the box to move it, dragging edges/corners to resize the selection, or dragging on empty space to reselect. Supports aspect ratio locking (aspect) and circular avatar masking (round, forced 1:1); after keyboard focus, arrow keys move by 1 pixel each press (Shift accelerates to 10 pixels). The image parameter accepts a Godot Image object, an image file path string, or a texture handle int.",
 			"code": "var r = cui_call(\"cropper\", [\"crop1\", image_or_path, {\"x\": 40, \"y\": 30, \"w\": 200, \"h\": 150}, {\"aspect\": 1.0, \"height\": 320}])\nprint(r[\"crop\"])",
 			"opts": [
-				["args[0] (id)", "裁剪器唯一 id，派生持久化键 <id>:crop_rect"],
-				["args[1] (source)", "Godot Image 对象、图片路径字符串或原始 cui_texture int；Image/路径会被自动转纹理并按对象/路径缓存，尺寸自动取自图片"],
-				["args[2] (crop)", "初始裁剪框 {x, y, w, h}（图像像素坐标，也支持 Rect2 或 [x,y,w,h]）；全 0 或空字典 {} 时 CUI 自动按 aspect 居中适配"],
-				["args[3] (opts)", "选项字典"],
-				["opts.width / height", "画布尺寸 cui_size（默认宽度自适应、高度 360）；注意这里 height 也是 cui_size"],
-				["opts.aspect / round / min_size", "aspect 裁剪框宽高比（0 为自由比例）；round 圆形遮罩（强制 1:1）；min_size 最小边长像素（默认 16）"],
-				["opts.image_w / opts.image_h", "仅当 source 传原始纹理句柄 int 时指定图片像素尺寸；传 Image/路径时自动获取"],
-				["opts.reset / opts.sync", "当帧重置裁剪框为 args[2] 初始值；也可在非绘制期 view.clear_state(\"<id>:crop_rect\")"],
-				["返回值", "Dictionary：{changed: bool(本帧裁剪框变化), crop: {x, y, w, h}, image_w: int, image_h: int}"],
+				["args[0] (id)", "Unique cropper id, derives persistence key <id>:crop_rect"],
+				["args[1] (source)", "Godot Image object, image path string, or raw cui_texture int; Image/path is automatically converted to a texture and cached by object/path, with dimensions taken from the image"],
+				["args[2] (crop)", "Initial crop rect {x, y, w, h} (in image pixel coordinates, also accepts Rect2 or [x,y,w,h]); when all 0 or an empty dictionary {}, CUI automatically fits it centered by aspect"],
+				["args[3] (opts)", "Options dictionary"],
+				["opts.width / height", "Canvas size cui_size (default width adaptive, height 360); note that height here is also a cui_size"],
+				["opts.aspect / round / min_size", "aspect crop box width/height ratio (0 for free ratio); round circular mask (forces 1:1); min_size minimum side length in pixels (default 16)"],
+				["opts.image_w / opts.image_h", "Only specify image pixel dimensions when source is passed as a raw texture handle int; automatically obtained for Image/path"],
+				["opts.reset / opts.sync", "Resets the crop box to the args[2] initial value on that frame; or call view.clear_state(\"<id>:crop_rect\") outside the draw pass"],
+				["Returns", "Dictionary: {changed: bool(crop box changed this frame), crop: {x, y, w, h}, image_w: int, image_h: int}"],
 			],
 		},
 		"image_compare": {
-			"intro": "图像对比把修改前（before）与修改后（after）两张图片叠放在同一画框内，用一条可拖动的白色分割手柄展示前后差异。支持鼠标拖动分割线、聚焦后左右方向键以 5% 步进微调；图片按宽度/高度填充裁切而不拉伸。分割位置保存在 <id>:compare_pos 浮点状态中，每帧传初始值不会重置已拖动的位置。",
-			"code": "var r = cui_call(\"image_compare\", [\"cmp1\", before_img, after_img, 0.5, {\"width\": 520, \"height\": 300, \"before_label\": \"原版\", \"after_label\": \"新版\"}])\nprint(r[\"pos\"])",
+			"intro": "Image compare stacks before and after images inside the same frame and uses a draggable white divider handle to reveal differences. Supports dragging the divider with the mouse and fine-tuning by 5% steps with Left/Right arrow keys when focused; images are fill-cropped by width/height without stretching. The divider position is stored in the <id>:compare_pos float state, so passing an initial value every frame does not reset the dragged position.",
+			"code": "var r = cui_call(\"image_compare\", [\"cmp1\", before_img, after_img, 0.5, {\"width\": 520, \"height\": 300, \"before_label\": \"Original\", \"after_label\": \"New\"}])\nprint(r[\"pos\"])",
 			"opts": [
-				["args[0] (id)", "对比器唯一 id，位置状态键为 <id>:compare_pos"],
-				["args[1] (before) / args[2] (after)", "左右/前后两张图：Godot Image、路径字符串或纹理句柄 int"],
-				["args[3] (pos_init)", "初始分割线位置 0..1（默认 0.5）；也可在此位置直接传 opts 字典"],
-				["args[4] (opts)", "选项字典"],
-				["opts.width / height", "width 为 cui_size（默认 fill）；height 为 float 像素（默认 280）"],
-				["opts.before_label / after_label", "左上角与右上角角标文字（默认 Before / After）"],
-				["opts.aspect", "图片宽高比 width/height（用于填充裁切，默认 0 时按组件框）"],
-				["opts.reset / opts.sync", "当帧把分割线位置重置为初始 pos_init（也可用 view.clear_state(\"<id>:compare_pos\")）"],
-				["返回值", "Dictionary：{changed: bool, value: float(当前 pos), pos: float(0..1)}"],
+				["args[0] (id)", "Unique comparer id, position state key is <id>:compare_pos"],
+				["args[1] (before) / args[2] (after)", "Left/right (before/after) images: Godot Image, path string, or texture handle int"],
+				["args[3] (pos_init)", "Initial divider position 0..1 (default 0.5); an opts dictionary can also be passed directly in this position"],
+				["args[4] (opts)", "Options dictionary"],
+				["opts.width / height", "width is cui_size (default fill); height is a float in pixels (default 280)"],
+				["opts.before_label / after_label", "Top-left and top-right corner badge text (default Before / After)"],
+				["opts.aspect", "Image aspect ratio width/height (used for fill cropping, defaults to the component frame when 0)"],
+				["opts.reset / opts.sync", "Resets divider position to initial pos_init on that frame (or use view.clear_state(\"<id>:compare_pos\"))"],
+				["Returns", "Dictionary: {changed: bool, value: float(current pos), pos: float(0..1)}"],
 			],
 		},
 		"kv_editor": {
-			"intro": "键值编辑器编辑一组键值对（典型用于 HTTP 请求头、URL 查询参数、环境变量），每行带启用复选框、键输入框（自动提示空格或重复键问题）、值输入框、密文锁切换与删除按钮；底部预留一个空白新行，输入文字即自动添加一对。C 接口原地修改字符数组与 count，封装层把 pairs 缓冲区按 id 跨帧持久化在 ext_structs 中，保证连续输入与光标位置不被外部静态数组覆盖。",
+			"intro": "The key-value editor edits a set of key-value pairs (typically HTTP headers, URL query params, or environment variables). Each row has an enable checkbox, key input (automatically flags spaces or duplicate key issues), value input, secret lock toggle, and delete button; a blank new row is reserved at the bottom and typing text automatically adds a pair. The C interface modifies the char arrays and count in place, and the wrapper persists the pairs buffer across frames by id in ext_structs, ensuring continuous typing and cursor position are not overwritten by an external static array.",
 			"code": "var r = cui_call(\"kv_editor\", [\"kv1\", [{\"key\": \"Accept\", \"value\": \"application/json\"}], 16, {\"width\": 540}])\nfor p in r[\"pairs\"]:\n\tprint(p[\"key\"], p[\"value\"])",
 			"opts": [
-				["args[0] (id)", "编辑器唯一 id，持久化键为 <id>:kv_pairs（存于 ext_structs）"],
-				["args[1] (pairs)", "初始键值对 Array：{key, value, enabled?(默认 true), secret?(默认 false)}；键最长 63 字节、值最长 255 字节"],
-				["args[2] (capacity)", "最大键值对容量（含新增空间，默认 max(数组长度+8, 8)，范围 1..1024）；也可直接传 opts 字典"],
-				["args[3] (opts)", "选项字典"],
-				["opts.key_placeholder / value_placeholder", "键/值输入框占位文字（默认 Key / Value）"],
-				["opts.no_toggles / no_secrets / read_only", "no_toggles 隐藏启用复选框；no_secrets 隐藏密文锁按钮；read_only 只读"],
-				["opts.width / capacity", "整体宽度 cui_size（默认 fill）；capacity 也可写在 opts 里"],
-				["opts.reset / opts.sync", "当帧清空内部编辑内容并从 args[1] 重新载入；也可在非绘制期 view.clear_state(\"<id>:kv_pairs\")"],
-				["返回值", "Dictionary：{changed: bool, count: int(当前有效对数), capacity: int, pairs: Array(每项 {key, value, enabled, secret})}"],
+				["args[0] (id)", "Unique editor id, persistence key is <id>:kv_pairs (stored in ext_structs)"],
+				["args[1] (pairs)", "Initial key-value pair Array: {key, value, enabled?(default true), secret?(default false)}; key max 63 bytes, value max 255 bytes"],
+				["args[2] (capacity)", "Maximum pair capacity (including new-row space, default max(array length+8, 8), range 1..1024); an opts dictionary can also be passed directly"],
+				["args[3] (opts)", "Options dictionary"],
+				["opts.key_placeholder / value_placeholder", "Key/value input placeholder text (default Key / Value)"],
+				["opts.no_toggles / no_secrets / read_only", "no_toggles hides enable checkboxes; no_secrets hides the secret lock button; read_only is read-only"],
+				["opts.width / capacity", "Overall width cui_size (default fill); capacity can also be written inside opts"],
+				["opts.reset / opts.sync", "Clears internal edited content and reloads from args[1] on that frame; or call view.clear_state(\"<id>:kv_pairs\") outside the draw pass"],
+				["Returns", "Dictionary: {changed: bool, count: int(current valid pair count), capacity: int, pairs: Array(each {key, value, enabled, secret})}"],
 			],
 		},
 		"http_path_utils": {
-			"intro": "本页汇集清单中的三个纯工具函数：http_method_name 把 0..6 的 CUI_HTTP_* 枚举映射为 GET/POST 等字符串；http_reason 把 HTTP 状态码（如 404）映射为标准原因短语（Not Found）；path_has_extension 检查文件路径扩展名是否命中过滤串（常用于拖放文件过滤）。它们都不需要 ui 或绘制帧，返回纯字符串或布尔值。",
+			"intro": "This page groups the three pure utility functions from the manifest: http_method_name maps the 0..6 CUI_HTTP_* enums to strings such as GET/POST; http_reason maps an HTTP status code (such as 404) to its standard reason phrase (Not Found); path_has_extension checks whether a file path's extension matches a filter string (commonly used for drag-and-drop file filtering). None of them require ui or a draw frame, and they return plain strings or booleans.",
 			"code": "var m = cui_call(\"http_method_name\", [0])\nvar rsn = cui_call(\"http_reason\", [404])\nvar ok = cui_call(\"path_has_extension\", [\"cover.png\", \"png;jpg;pdf\"])\nprint(m, rsn, ok)",
 			"opts": [
-				["http_method_name(method)", "参数 int 0..6 对应 CUI_HTTP_GET/POST/PUT/PATCH/DELETE/HEAD/OPTIONS；返回大写方法名，越界返回 \"\""],
-				["http_reason(status)", "参数 int HTTP 状态码（如 200、404、500）；返回英文原因短语，未知返回 \"\""],
-				["path_has_extension(path, accept)", "path 完整路径或文件名；accept 为扩展名列表（支持 ';'、','、空格分隔及 '.'、'*' 前缀如 \"png;jpg\" 或 \"*.png\"）；accept 为空返回 true"],
-				["返回值", "分别为 String 与 bool；均不修改 CUI 状态"],
+				["http_method_name(method)", "Argument int 0..6 corresponds to CUI_HTTP_GET/POST/PUT/PATCH/DELETE/HEAD/OPTIONS; returns uppercase method name, or \"\" when out of range"],
+				["http_reason(status)", "Argument int HTTP status code (e.g. 200, 404, 500); returns English reason phrase, or \"\" when unknown"],
+				["path_has_extension(path, accept)", "path is a full path or file name; accept is an extension list (supports ';', ',', space separators and '.' or '*' prefixes such as \"png;jpg\" or \"*.png\"); returns true when accept is empty"],
+				["Returns", "String and bool respectively; neither modifies CUI state"],
 			],
 		},
 	}
@@ -191,24 +191,24 @@ func preview(page_id: String, view) -> void:
 			var wd = (td + 3) % 7
 			var monday = view.cui_call("date_from_days", [td - wd])
 			var evs := [
-				{"title": "产品晨会", "detail": "A 会议室", "day": 0, "start": 9.5, "end": 10.25, "tone": "info"},
-				{"title": "UI 走查", "detail": "设计系统对齐", "day": 1, "start": 11.0, "end": 12.0, "tone": "violet"},
-				{"title": "版本联调", "detail": "前后端接口", "day": 2, "start": 13.0, "end": 15.5, "tone": "success"},
-				{"title": "架构评审", "detail": "草稿评审", "day": 2, "start": 14.0, "end": 16.0, "tone": "warning"},
-				{"title": "客户演示", "detail": "线上会议", "day": 3, "start": 10.0, "end": 11.5, "tone": "rose"},
-				{"title": "发布窗口", "day": 4, "start": 16.0, "end": 17.5, "tone": "accent"},
+				{"title": "Product Standup", "detail": "Room A", "day": 0, "start": 9.5, "end": 10.25, "tone": "info"},
+				{"title": "UI Review", "detail": "Design system alignment", "day": 1, "start": 11.0, "end": 12.0, "tone": "violet"},
+				{"title": "Release Integration", "detail": "Frontend/backend API", "day": 2, "start": 13.0, "end": 15.5, "tone": "success"},
+				{"title": "Architecture Review", "detail": "Draft review", "day": 2, "start": 14.0, "end": 16.0, "tone": "warning"},
+				{"title": "Client Demo", "detail": "Online meeting", "day": 3, "start": 10.0, "end": 11.5, "tone": "rose"},
+				{"title": "Release Window", "day": 4, "start": 16.0, "end": 17.5, "tone": "accent"},
 			]
 			view.row_begin({"width": 560, "gap": 8, "align": "center"})
-			if view.button("重置事件位置###sched_wk_reset", {"variant": "outline", "size": "sm"}):
+			if view.button("Reset Event Positions###sched_wk_reset", {"variant": "outline", "size": "sm"}):
 				_resets["week"] = true
-			view.secondary("拖动事件条移动/跨天，拖底部边缘改时长")
+			view.secondary("Drag event bars to move across days, drag bottom edge to resize duration")
 			view.row_end()
 			var opts := {"start_hour": 8.0, "end_hour": 19.0, "hour_height": 40.0, "height": 420, "reset": _take_reset("week")}
 			var r = view.cui_call("week_calendar", ["demo_sched_week", monday, evs, opts])
-			var last_info := "点击事件可激活，当前无激活项"
+			var last_info := "Click an event to activate; none activated yet"
 			if int(r["activated"]) >= 0:
-				last_info = "本帧激活事件 #%d：%s" % [int(r["activated"]), str(evs[int(r["activated"])]["title"])]
-			view.secondary(last_info + " · 事件数: %d" % r["events"].size())
+				last_info = "Activated event this frame #%d: %s" % [int(r["activated"]), str(evs[int(r["activated"])]["title"])]
+			view.secondary(last_info + " · Event count: %d" % r["events"].size())
 
 		"month_calendar":
 			var today_d = view.cui_call("date_today", [])
@@ -218,22 +218,22 @@ func preview(page_id: String, view) -> void:
 			var d_plus2 = view.cui_call("date_from_days", [td + 2])
 			var d_plus3 = view.cui_call("date_from_days", [td + 3])
 			var evs := [
-				{"title": "迭代冲刺", "start": today_d, "end": d_plus3, "all_day": true, "tone": "accent"},
-				{"title": "昨日复盘", "start": d_minus, "all_day": true, "tone": "teal"},
-				{"title": "设计评审", "start": today_d, "time": 10.0, "tone": "violet"},
-				{"title": "版本发布", "start": d_plus2, "all_day": true, "tone": "success"},
-				{"title": "社区直播", "start": d_plus3, "time": 19.5, "tone": "rose"},
+				{"title": "Sprint", "start": today_d, "end": d_plus3, "all_day": true, "tone": "accent"},
+				{"title": "Retro", "start": d_minus, "all_day": true, "tone": "teal"},
+				{"title": "Design Review", "start": today_d, "time": 10.0, "tone": "violet"},
+				{"title": "Release", "start": d_plus2, "all_day": true, "tone": "success"},
+				{"title": "Community Livestream", "start": d_plus3, "time": 19.5, "tone": "rose"},
 			]
 			view.row_begin({"width": 560, "gap": 8, "align": "center"})
-			if view.button("重置月历###sched_mc_reset", {"variant": "outline", "size": "sm"}):
+			if view.button("Reset Month###sched_mc_reset", {"variant": "outline", "size": "sm"}):
 				_resets["month"] = true
-			view.secondary("拖动事件可跨天移动 · 双击日期触发新建")
+			view.secondary("Drag events across days · Double-click a date to create")
 			view.row_end()
-			var opts := {"cell_height": 66.0, "first_weekday": 0, "movable": true, "day_names": ["一", "二", "三", "四", "五", "六", "日"], "reset": _take_reset("month")}
+			var opts := {"cell_height": 66.0, "first_weekday": 0, "movable": true, "day_names": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], "reset": _take_reset("month")}
 			var r = view.cui_call("month_calendar", ["demo_sched_month", month_dict, evs, opts])
 			var sel = r["selected"]
 			var mon = r["month"]
-			view.secondary("显示月份: %d-%02d · 选中: %d-%02d-%02d · 移期事件: %d (%d 天)" % [int(mon["year"]), int(mon["month"]), int(sel["year"]), int(sel["month"]), int(sel["day"]), int(r["moved"]), int(r["moved_days"])])
+			view.secondary("Month: %d-%02d · Selected: %d-%02d-%02d · Moved event: %d (%d days)" % [int(mon["year"]), int(mon["month"]), int(sel["year"]), int(sel["month"]), int(sel["day"]), int(r["moved"]), int(r["moved_days"])])
 
 		"range_calendar":
 			var today_d = view.cui_call("date_today", [])
@@ -245,9 +245,9 @@ func preview(page_id: String, view) -> void:
 				ropts["reset"] = true
 			var r = view.cui_call("range_calendar", ["demo_sched_rcal", {"start": s, "end": e}, 2, ropts])
 			view.row_begin({"width": 560, "gap": 10, "align": "center"})
-			if view.button("重置为一周###sched_rc_reset", {"variant": "outline", "size": "sm"}):
+			if view.button("Reset to One Week###sched_rc_reset", {"variant": "outline", "size": "sm"}):
 				_resets["rcal"] = true
-			view.secondary("起始 %s ～ 结束 %s" % [_fmt_d(r["start"]), _fmt_d(r["end"])])
+			view.secondary("Start %s ~ End %s" % [_fmt_d(r["start"]), _fmt_d(r["end"])])
 			view.row_end()
 
 		"date_range_picker":
@@ -255,49 +255,49 @@ func preview(page_id: String, view) -> void:
 			var td = view.cui_call("date_to_days", [today_d])
 			var s = view.cui_call("date_from_days", [td - 7])
 			var e = view.cui_call("date_from_days", [td])
-			var dopts := {"label": "数据报表日期区间", "placeholder": "点击选择起止日期", "width": 320, "no_presets": false}
+			var dopts := {"label": "Report Date Range", "placeholder": "Select start and end dates", "width": 320, "no_presets": false}
 			dopts["reset"] = _take_reset("drp")
 			var r = view.cui_call("date_range_picker", ["demo_sched_drp", {"start": s, "end": e}, dopts])
 			view.row_begin({"width": 560, "gap": 10, "align": "center"})
-			if view.button("重置区间###sched_drp_reset", {"variant": "outline", "size": "sm"}):
+			if view.button("Reset Range###sched_drp_reset", {"variant": "outline", "size": "sm"}):
 				_resets["drp"] = true
-			view.secondary("当前范围：%s 至 %s" % [_fmt_d(r["start"]), _fmt_d(r["end"])])
+			view.secondary("Current range: %s to %s" % [_fmt_d(r["start"]), _fmt_d(r["end"])])
 			view.row_end()
-			view.secondary("提示：点击上方输入框打开弹出日历；点选预设项或两个完整日期后自动收起。")
+			view.secondary("Tip: click the input above to open the popup calendar; it closes automatically after picking a preset or two complete dates.")
 
 		"gantt":
 			var today_d = view.cui_call("date_today", [])
 			var td = view.cui_call("date_to_days", [today_d])
 			var origin = view.cui_call("date_from_days", [td - 4])
 			var tasks := [
-				{"name": "需求梳理", "owner": "林溪", "start": 0, "end": 5, "progress": 1.0, "state": "done"},
-				{"name": "视觉与原型", "owner": "苏禾", "start": 4, "end": 11, "progress": 0.65, "state": "active", "depends_on": 0},
-				{"name": "核心开发", "owner": "陈默", "start": 10, "end": 20, "progress": 0.3, "state": "active", "depends_on": 1},
-				{"name": "回归测试", "owner": "周舟", "start": 20, "end": 26, "progress": 0.0, "state": "planned", "depends_on": 2},
-				{"name": "正式发布", "owner": "林溪", "start": 27, "end": 28, "milestone": true, "depends_on": 3},
+				{"name": "Requirements", "owner": "Lin Xi", "start": 0, "end": 5, "progress": 1.0, "state": "done"},
+				{"name": "Visuals & Prototype", "owner": "Su He", "start": 4, "end": 11, "progress": 0.65, "state": "active", "depends_on": 0},
+				{"name": "Core Development", "owner": "Chen Mo", "start": 10, "end": 20, "progress": 0.3, "state": "active", "depends_on": 1},
+				{"name": "Regression Testing", "owner": "Zhou Zhou", "start": 20, "end": 26, "progress": 0.0, "state": "planned", "depends_on": 2},
+				{"name": "Official Release", "owner": "Lin Xi", "start": 27, "end": 28, "milestone": true, "depends_on": 3},
 			]
 			view.row_begin({"width": 560, "gap": 8, "align": "center"})
-			if view.button("重置排期###sched_gantt_reset", {"variant": "outline", "size": "sm"}):
+			if view.button("Reset Schedule###sched_gantt_reset", {"variant": "outline", "size": "sm"}):
 				_resets["gantt"] = true
-			view.secondary("拖动任务条改期 · 拖动两端调起止")
+			view.secondary("Drag task bars to reschedule · Drag ends to adjust start/end")
 			view.row_end()
 			var opts := {"day_width": 20.0, "row_height": 38.0, "height": 280, "today": 4, "reset": _take_reset("gantt")}
 			var r = view.cui_call("gantt", ["demo_sched_gantt", tasks, origin, 32, opts])
-			var msg := "点击任意任务查看激活下标（当前: %d）" % int(r["activated"])
+			var msg := "Click any task to view activated index (current: %d)" % int(r["activated"])
 			if int(r["activated"]) >= 0 and int(r["activated"]) < r["tasks"].size():
 				var t = r["tasks"][int(r["activated"])]
-				msg = "任务「%s」: %s → %s" % [str(t["name"]), _fmt_d(t["start_date"]), _fmt_d(t["end_date"])]
+				msg = "Task '%s': %s -> %s" % [str(t["name"]), _fmt_d(t["start_date"]), _fmt_d(t["end_date"])]
 			view.secondary(msg)
 
 		"timeline_item":
 			view.box_begin({"dir": "column", "width": 540, "gap": 2, "pad": 12, "bg": "surface", "border": 1, "border_color": "border", "radius": 12})
-			view.cui_call("timeline_item", ["提交 Pull Request", {"time": "昨天 16:20", "icon": "send", "tone": "info", "description": "feat/calendar: 新增周历拖拽与月历事件条"}])
-			view.cui_call("timeline_item", ["代码评审通过", {"time": "昨天 18:05", "icon": "circle_check", "tone": "success", "description": "2 位审阅者批准，CI 流水线全部绿灯"}])
-			view.cui_call("timeline_item", ["合并至 main 分支", {"time": "今天 09:12", "icon": "zap", "tone": "accent", "description": "生成预发布构建包 v2.7.0-rc.3"}])
-			view.cui_call("timeline_item", ["灰度发布 10%", {"time": "今天 14:00", "icon": "clock", "tone": "warning", "description": "监控错误率与崩溃指标，2 小时后全量"}])
-			view.cui_call("timeline_item", ["全量发布里程碑", {"time": "计划中", "icon": "star", "tone": "violet", "last": true, "description": "完成后将在此标记最后一个节点（无连接线）"}])
+			view.cui_call("timeline_item", ["Submit Pull Request", {"time": "Yesterday 16:20", "icon": "send", "tone": "info", "description": "feat/calendar: added week calendar drag and month calendar event bars"}])
+			view.cui_call("timeline_item", ["Code Review Approved", {"time": "Yesterday 18:05", "icon": "circle_check", "tone": "success", "description": "Approved by 2 reviewers, all CI pipeline checks green"}])
+			view.cui_call("timeline_item", ["Merged into main", {"time": "Today 09:12", "icon": "zap", "tone": "accent", "description": "Generated prerelease build package v2.7.0-rc.3"}])
+			view.cui_call("timeline_item", ["Canary Rollout 10%", {"time": "Today 14:00", "icon": "clock", "tone": "warning", "description": "Monitor error rate and crash metrics, full rollout in 2 hours"}])
+			view.cui_call("timeline_item", ["Full Release Milestone", {"time": "Planned", "icon": "star", "tone": "violet", "last": true, "description": "Marks the last node once done (no connector line)"}])
 			view.box_end()
-			view.secondary("timeline_item 每次调用绘制一行；连续调用即组成纵向时间线，最后一个节点传 last: true。")
+			view.secondary("Each timeline_item call draws one row; calling them consecutively forms a vertical timeline, pass last: true on the final node.")
 
 		"date_utils":
 			var today_d = view.cui_call("date_today", [])
@@ -306,53 +306,53 @@ func preview(page_id: String, view) -> void:
 			var target = view.cui_call("date_from_days", [target_days])
 			var roundtrip = view.cui_call("date_to_days", [target])
 			view.row_begin({"width": 560, "gap": 8, "align": "center"})
-			if view.button("-30 天", {"variant": "outline", "size": "sm"}):
+			if view.button("-30 days", {"variant": "outline", "size": "sm"}):
 				_util_offset -= 30
-			if view.button("-1 天", {"variant": "secondary", "size": "sm"}):
+			if view.button("-1 day", {"variant": "secondary", "size": "sm"}):
 				_util_offset -= 1
-			if view.button("回到今天", {"variant": "primary", "size": "sm"}):
+			if view.button("Today", {"variant": "primary", "size": "sm"}):
 				_util_offset = 0
-			if view.button("+1 天", {"variant": "secondary", "size": "sm"}):
+			if view.button("+1 day", {"variant": "secondary", "size": "sm"}):
 				_util_offset += 1
-			if view.button("+30 天", {"variant": "outline", "size": "sm"}):
+			if view.button("+30 days", {"variant": "outline", "size": "sm"}):
 				_util_offset += 30
 			view.row_end()
 			view.separator()
-			view.label("今天（date_today）：%s" % _fmt_d(today_d))
-			view.label("今天纪元天数（date_to_days）：%d · 本周一纪元天数：%d" % [int(td), int(td - (td + 3) % 7)])
-			view.label("偏移 %d 天后（date_from_days）：%s（星期索引 Mon=0: %d）" % [_util_offset, _fmt_d(target), (roundtrip + 3) % 7])
+			view.label("Today (date_today): %s" % _fmt_d(today_d))
+			view.label("Today epoch days (date_to_days): %d · This Monday epoch days: %d" % [int(td), int(td - (td + 3) % 7)])
+			view.label("Offset by %d days (date_from_days): %s (weekday index Mon=0: %d)" % [_util_offset, _fmt_d(target), (roundtrip + 3) % 7])
 			view.code("var t = cui_call(\"date_today\", [])\nvar n = cui_call(\"date_to_days\", [t])\nvar d = cui_call(\"date_from_days\", [n + 7])")
 
 		"cropper":
 			_ensure_images()
 			var labels := [
-				["16:9 横幅", 16.0 / 9.0, false],
-				["1:1 方图", 1.0, false],
-				["4:3 经典", 4.0 / 3.0, false],
-				["圆形头像", 1.0, true],
-				["自由比例", 0.0, false],
+				["16:9 Banner", 16.0 / 9.0, false],
+				["1:1 Square", 1.0, false],
+				["4:3 Classic", 4.0 / 3.0, false],
+				["Circle Avatar", 1.0, true],
+				["Free Ratio", 0.0, false],
 			]
 			view.row_begin({"width": 560, "gap": 6, "wrap": true, "align": "center"})
 			for item in labels:
 				if view.button(str(item[0]), {"variant": "primary" if _crop_round == bool(item[2]) and abs(_crop_aspect - float(item[1])) < 0.01 else "secondary", "size": "sm"}):
 					_crop_aspect = float(item[1])
 					_crop_round = bool(item[2])
-			if view.button("重置框###sched_crop_reset", {"variant": "outline", "size": "sm"}):
+			if view.button("Reset Box###sched_crop_reset", {"variant": "outline", "size": "sm"}):
 				_resets["crop"] = true
 			view.row_end()
 			var opts := {"width": 560, "height": 330, "aspect": _crop_aspect, "round": _crop_round, "reset": _take_reset("crop")}
 			var r = view.cui_call("cropper", ["demo_sched_crop", _img_before, {"x": 80, "y": 50, "w": 260, "h": 190}, opts])
 			var c = r["crop"]
-			view.secondary("裁剪区域（像素）：x=%.1f, y=%.1f, w=%.1f, h=%.1f · 原图 %d×%d" % [float(c["x"]), float(c["y"]), float(c["w"]), float(c["h"]), int(r["image_w"]), int(r["image_h"])])
+			view.secondary("Crop rect (px): x=%.1f, y=%.1f, w=%.1f, h=%.1f · Source %dx%d" % [float(c["x"]), float(c["y"]), float(c["w"]), float(c["h"]), int(r["image_w"]), int(r["image_h"])])
 
 		"image_compare":
 			_ensure_images()
-			var r = view.cui_call("image_compare", ["demo_sched_compare", _img_before, _img_after, 0.5, {"width": 560, "height": 340, "before_label": "方案 A · 冷色调", "after_label": "方案 B · 暖色调", "aspect": 1.5, "reset": _take_reset("compare")}])
+			var r = view.cui_call("image_compare", ["demo_sched_compare", _img_before, _img_after, 0.5, {"width": 560, "height": 340, "before_label": "Option A · Cool tones", "after_label": "Option B · Warm tones", "aspect": 1.5, "reset": _take_reset("compare")}])
 			view.row_begin({"width": 560, "gap": 12, "align": "center"})
-			view.label("分割线位置：%d%%" % int(round(float(r["pos"]) * 100.0)))
-			if view.button("移到中间###sched_cmp_mid", {"variant": "outline", "size": "sm"}):
+			view.label("Divider position: %d%%" % int(round(float(r["pos"]) * 100.0)))
+			if view.button("Center###sched_cmp_mid", {"variant": "outline", "size": "sm"}):
 				_resets["compare"] = true
-			view.secondary("在图片上左右拖动白色手柄，或点击聚焦后按左右方向键")
+			view.secondary("Drag the white handle left/right on the image, or click to focus and press arrow keys")
 
 		"kv_editor":
 			var init_pairs := [
@@ -361,13 +361,13 @@ func preview(page_id: String, view) -> void:
 				{"key": "Authorization", "value": "Bearer sk-live-123456", "enabled": true, "secret": true},
 				{"key": "X-Debug", "value": "0", "enabled": false},
 			]
-			var opts := {"width": 560, "key_placeholder": "Header 名称", "value_placeholder": "Header 值", "reset": _take_reset("kv")}
+			var opts := {"width": 560, "key_placeholder": "Header name", "value_placeholder": "Header value", "reset": _take_reset("kv")}
 			var r = view.cui_call("kv_editor", ["demo_sched_kv", init_pairs, 12, opts])
 			view.row_begin({"width": 560, "gap": 12, "align": "center"})
-			view.badge("共 %d 对" % int(r["count"]), {"tone": "accent"})
-			if view.button("重置键值对###sched_kv_reset", {"variant": "outline", "size": "sm"}):
+			view.badge("Total %d pairs" % int(r["count"]), {"tone": "accent"})
+			if view.button("Reset Pairs###sched_kv_reset", {"variant": "outline", "size": "sm"}):
 				_resets["kv"] = true
-			view.secondary("锁图标可切换密文，复选框控制启用，底部空行可直接新增")
+			view.secondary("Lock icon toggles secrets, checkboxes toggle enabled, bottom blank row adds new entries")
 			view.row_end()
 			var lines := PackedStringArray()
 			for p in r["pairs"]:
@@ -376,7 +376,7 @@ func preview(page_id: String, view) -> void:
 			view.code("\n".join(lines))
 
 		"http_path_utils":
-			view.secondary("HTTP 方法与状态短语（http_method_name / http_reason）")
+			view.secondary("HTTP methods and status phrases (http_method_name / http_reason)")
 			view.row_begin({"width": 560, "gap": 6, "wrap": true})
 			var m_names := ["GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS"]
 			for mi in range(m_names.size()):
@@ -390,9 +390,9 @@ func preview(page_id: String, view) -> void:
 			view.row_end()
 			var mname = view.cui_call("http_method_name", [_http_method])
 			var reason = view.cui_call("http_reason", [_http_status])
-			view.code("%s %s/1.1  →  状态码 %d %s" % [str(mname), "resource", _http_status, str(reason)])
+			view.code("%s %s/1.1  ->  Status %d %s" % [str(mname), "resource", _http_status, str(reason)])
 			view.separator()
-			view.secondary("扩展名过滤（path_has_extension）· accept 为 \"png;jpg;webp\"")
+			view.secondary("Extension filter (path_has_extension) · accept is \"png;jpg;webp\"")
 			view.row_begin({"width": 560, "gap": 6, "wrap": true, "align": "center"})
 			for p in ["avatar.png", "banner.jpg", "photo.webp", "report.pdf", "archive.tar.gz", "README"]:
 				if view.button(p, {"variant": "secondary" if _probe_path == p else "ghost", "size": "sm"}):

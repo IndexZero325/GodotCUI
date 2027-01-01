@@ -7,444 +7,444 @@ var _rem_tag_alive: bool = true
 var _rem_tag_clicked: bool = false
 
 func category_name() -> String:
-	return "反馈与展示"
+	return "Feedback & Display"
 
 func items() -> Array:
 	return [
-		{"id": "avatar", "title": "头像 avatar", "method": "avatar", "brief": "姓名首字母、状态点、方角与图片头像", "methods": ["avatar"]},
-		{"id": "avatar_group", "title": "头像组 avatar_group", "method": "avatar_group", "brief": "叠放头像与 +N 剩余计数", "methods": ["avatar_group"]},
-		{"id": "icon", "title": "图标 icon", "method": "icon", "brief": "内置 Lucide 图标绘制，支持名称与尺寸颜色", "methods": ["icon"]},
-		{"id": "banner", "title": "横幅通知 banner", "method": "banner", "brief": "带色调、动作按钮与关闭按钮的通知横幅", "methods": ["banner"]},
-		{"id": "empty_state", "title": "空状态 empty_state", "method": "empty_state", "brief": "空数据占位、说明文案与主操作按钮", "methods": ["empty_state"]},
-		{"id": "skeleton", "title": "骨架条 skeleton", "method": "skeleton", "brief": "流光扫过的内容加载占位条", "methods": ["skeleton"]},
-		{"id": "skeleton_group", "title": "骨架屏组 skeleton_group", "method": "skeleton_group_begin", "brief": "组内骨架共享同一道扫光与点阵模式", "methods": ["skeleton_group_begin", "skeleton_group_end", "skeleton"]},
-		{"id": "spinner", "title": "旋转加载 spinner", "method": "spinner", "brief": "15 种动画加载指示器（弧、彗星、矩阵、波纹等）", "methods": ["spinner"]},
-		{"id": "loader", "title": "几何加载 loader", "method": "loader", "brief": "轻量几何动画加载器（点、条、脉冲、轨道、网格）", "methods": ["loader"]},
-		{"id": "status_spinner", "title": "状态加载 status_spinner", "method": "status_spinner", "brief": "忙碌转圈完成后溶解为对勾或叉号", "methods": ["status_spinner"]},
-		{"id": "status_tag", "title": "状态标签 status_tag", "method": "status_tag", "brief": "任务/审核流程状态徽标，支持可移除标签", "methods": ["status_tag"]},
-		{"id": "progress_ring", "title": "环形进度 progress_ring", "method": "progress_ring", "brief": "圆环进度与中央百分比数值", "methods": ["progress_ring"]},
-		{"id": "level_meter", "title": "音频电平表 level_meter", "method": "level_meter", "brief": "多声道 dB 电平柱、峰值保持与削波指示", "methods": ["level_meter"]},
-		{"id": "meter", "title": "用量计量 meter", "method": "meter", "brief": "带用量读数与超阈值变色的进度条", "methods": ["meter"]},
-		{"id": "metric", "title": "指标卡 metric", "method": "metric", "brief": "核心数值、环比涨跌箭头与迷你趋势线卡片", "methods": ["metric"]},
-		{"id": "counter", "title": "滚动数字 counter", "method": "counter", "brief": "逐位滚动跳变的数字计数器与千分位", "methods": ["counter"]},
-		{"id": "readout", "title": "数值读数 readout", "method": "readout", "brief": "大字号数值、单位与辅助说明行", "methods": ["readout"]},
-		{"id": "countdown", "title": "倒计时牌 countdown", "method": "countdown", "brief": "天/时/分/秒翻牌式滚动倒计时", "methods": ["countdown"]},
-		{"id": "dot_display", "title": "点阵屏 dot_display", "method": "dot_display", "brief": "LED 点阵文字显示，支持跑马灯滚动", "methods": ["dot_display"]},
-		{"id": "ticker", "title": "滚动行情 ticker", "method": "ticker", "brief": "横向无缝滚动的行情/动态信息流", "methods": ["ticker"]},
-		{"id": "selection_ring", "title": "选中光环 selection_ring", "method": "selection_ring", "brief": "给前一个组件叠加协作选中描边与名字旗标", "cat": "协作与在线", "methods": ["selection_ring"]},
-		{"id": "presence", "title": "在线成员 presence", "method": "presence", "brief": "悬停散开的在线协作者头像叠放", "cat": "协作与在线", "methods": ["presence"]},
-		{"id": "presence_pill", "title": "语音胶囊 presence_pill", "method": "presence_pill", "brief": "语音房成员胶囊与说话人动态声浪环", "cat": "协作与在线", "methods": ["presence_pill"]},
-		{"id": "selection_bar", "title": "批量选择栏 selection_bar", "method": "selection_bar", "brief": "浮动的已选计数与批量操作栏，支持 Esc 清除", "methods": ["selection_bar"]},
-		{"id": "checklist", "title": "检查清单 checklist", "method": "checklist", "brief": "新手引导任务清单，点击圆圈翻转完成态", "methods": ["checklist"]},
-		{"id": "expandable_card", "title": "可展开卡 expandable_card", "method": "expandable_card_begin", "brief": "带头像图标、副标题、徽标的折叠卡片", "methods": ["expandable_card_begin", "expandable_card_end"]},
-		{"id": "expandable_text", "title": "展开文本 expandable_text", "method": "expandable_text", "brief": "长文本折叠渐隐与展开/收起切换", "methods": ["expandable_text"]},
-		{"id": "result_card", "title": "结果卡 result_card", "method": "result_card", "brief": "封面图底部渐暗叠加标题与状态胶囊的结果卡", "methods": ["result_card"]},
-		{"id": "swipe_item", "title": "滑动行 swipe_item", "method": "swipe_item_begin", "brief": "横向拖动露出左右滑动操作按钮的行容器", "methods": ["swipe_item_begin", "swipe_item_end"]},
-		{"id": "toc", "title": "目录导航 toc", "method": "toc", "brief": "滚动区联动高亮目录轨与点击定位锚点", "methods": ["toc", "toc_anchor"]},
-		{"id": "user_menu", "title": "用户菜单 user_menu", "method": "user_menu_begin", "cat": "菜单与账户", "brief": "点击头像弹出带身份头部的账户菜单", "methods": ["user_menu_begin", "user_menu_end"]},
-		{"id": "theme_switcher", "title": "主题切换组 theme_switcher", "method": "theme_switcher", "cat": "主题切换", "brief": "浅色/深色/跟随系统的图标分段切换器", "methods": ["theme_switcher"]},
-		{"id": "theme_toggle", "title": "明暗切换钮 theme_toggle", "method": "theme_toggle", "cat": "主题切换", "brief": "太阳月亮图标形变切换明暗主题按钮", "methods": ["theme_toggle"]},
+		{"id": "avatar", "title": "Avatar", "method": "avatar", "brief": "Initials, status dot, square corners, and image avatars", "methods": ["avatar"]},
+		{"id": "avatar_group", "title": "Avatar Group", "method": "avatar_group", "brief": "Stacked avatars with +N overflow count", "methods": ["avatar_group"]},
+		{"id": "icon", "title": "Icon", "method": "icon", "brief": "Built-in Lucide icon rendering with name, size, and color", "methods": ["icon"]},
+		{"id": "banner", "title": "Banner", "method": "banner", "brief": "Notification banner with tone, action button, and close button", "methods": ["banner"]},
+		{"id": "empty_state", "title": "Empty State", "method": "empty_state", "brief": "Placeholder for empty data with description and primary action button", "methods": ["empty_state"]},
+		{"id": "skeleton", "title": "Skeleton", "method": "skeleton", "brief": "Content loading placeholder bar with a sweeping shimmer", "methods": ["skeleton"]},
+		{"id": "skeleton_group", "title": "Skeleton Group", "method": "skeleton_group_begin", "brief": "Skeletons in a group share the same shimmer sweep and dither mode", "methods": ["skeleton_group_begin", "skeleton_group_end", "skeleton"]},
+		{"id": "spinner", "title": "Spinner", "method": "spinner", "brief": "15 animated loading indicators (arc, comet, matrix, ripple, etc.)", "methods": ["spinner"]},
+		{"id": "loader", "title": "Loader", "method": "loader", "brief": "Lightweight geometric loaders (dots, bars, pulse, orbit, grid)", "methods": ["loader"]},
+		{"id": "status_spinner", "title": "Status Spinner", "method": "status_spinner", "brief": "Busy spinner that dissolves into a checkmark or cross when done", "methods": ["status_spinner"]},
+		{"id": "status_tag", "title": "Status Tag", "method": "status_tag", "brief": "Task/review workflow status badge with removable tag support", "methods": ["status_tag"]},
+		{"id": "progress_ring", "title": "Progress Ring", "method": "progress_ring", "brief": "Circular progress ring with a central percentage value", "methods": ["progress_ring"]},
+		{"id": "level_meter", "title": "Level Meter", "method": "level_meter", "brief": "Multi-channel dB level bars with peak hold and clip indicator", "methods": ["level_meter"]},
+		{"id": "meter", "title": "Meter", "method": "meter", "brief": "Progress bar with usage readout and threshold-based color changes", "methods": ["meter"]},
+		{"id": "metric", "title": "Metric", "method": "metric", "brief": "Card with key value, delta trend arrows, and mini sparkline", "methods": ["metric"]},
+		{"id": "counter", "title": "Counter", "method": "counter", "brief": "Odometer-style rolling digit counter with thousands separators", "methods": ["counter"]},
+		{"id": "readout", "title": "Readout", "method": "readout", "brief": "Large numeric value with unit and secondary detail line", "methods": ["readout"]},
+		{"id": "countdown", "title": "Countdown", "method": "countdown", "brief": "Flip-tile countdown with rolling days, hours, minutes, and seconds", "methods": ["countdown"]},
+		{"id": "dot_display", "title": "Dot Display", "method": "dot_display", "brief": "LED dot-matrix text display with marquee scrolling", "methods": ["dot_display"]},
+		{"id": "ticker", "title": "Ticker", "method": "ticker", "brief": "Seamlessly scrolling horizontal ticker tape of quotes or updates", "methods": ["ticker"]},
+		{"id": "selection_ring", "title": "Selection Ring", "method": "selection_ring", "brief": "Overlays a collaborative selection outline and name flag on the previous widget", "cat": "Collaboration & Online", "methods": ["selection_ring"]},
+		{"id": "presence", "title": "Presence", "method": "presence", "brief": "Overlapping online collaborator avatars that spread apart on hover", "cat": "Collaboration & Online", "methods": ["presence"]},
+		{"id": "presence_pill", "title": "Presence Pill", "method": "presence_pill", "brief": "Voice room member pill with animated speaker wave ring", "cat": "Collaboration & Online", "methods": ["presence_pill"]},
+		{"id": "selection_bar", "title": "Selection Bar", "method": "selection_bar", "brief": "Floating bar with selected count and batch actions, Esc to clear", "methods": ["selection_bar"]},
+		{"id": "checklist", "title": "Checklist", "method": "checklist", "brief": "Onboarding task checklist with clickable circles to toggle completion", "methods": ["checklist"]},
+		{"id": "expandable_card", "title": "Expandable Card", "method": "expandable_card_begin", "brief": "Collapsible card with avatar icon, subtitle, and badge", "methods": ["expandable_card_begin", "expandable_card_end"]},
+		{"id": "expandable_text", "title": "Expandable Text", "method": "expandable_text", "brief": "Long text with collapsed fade-out and expand/collapse toggle", "methods": ["expandable_text"]},
+		{"id": "result_card", "title": "Result Card", "method": "result_card", "brief": "Result card with cover image, bottom gradient title, and status badge", "methods": ["result_card"]},
+		{"id": "swipe_item", "title": "Swipe Item", "method": "swipe_item_begin", "brief": "Row container that reveals left/right swipe actions when dragged horizontally", "methods": ["swipe_item_begin", "swipe_item_end"]},
+		{"id": "toc", "title": "Table of Contents", "method": "toc", "brief": "Scroll-linked TOC rail with highlight and click-to-anchor navigation", "methods": ["toc", "toc_anchor"]},
+		{"id": "user_menu", "title": "User Menu", "method": "user_menu_begin", "cat": "Menus & Account", "brief": "Click avatar to open an account menu with identity header", "methods": ["user_menu_begin", "user_menu_end"]},
+		{"id": "theme_switcher", "title": "Theme Switcher", "method": "theme_switcher", "cat": "Theme Switching", "brief": "Icon segmented switcher for light, dark, or system theme", "methods": ["theme_switcher"]},
+		{"id": "theme_toggle", "title": "Theme Toggle", "method": "theme_toggle", "cat": "Theme Switching", "brief": "Sun/moon morphing icon button for toggling light and dark themes", "methods": ["theme_toggle"]},
 	]
 
 func docs() -> Dictionary:
 	return {
 		"avatar": {
-			"intro": "头像组件把姓名渲染为按名字稳定配色的首字母圆盘，也可传入图片纹理替代首字母。右下角支持在线状态小圆点（online/busy/away/其他灰色），square 可切换为圆角方形。尺寸默认 32，不传图片时安全使用首字母绘制。",
-			"code": "cui_call(\"avatar\", [\"林小满\", {\"size\": 48, \"status\": \"online\"}])\ncui_call(\"avatar\", [\"Kate\", {\"size\": 48, \"square\": true, \"status\": \"busy\"}])",
+			"intro": "The avatar widget renders a name as an initials disc with a color derived deterministically from the name, or accepts an image texture instead of initials. A status dot is supported at the bottom-right (green for online, red for busy, amber for away, gray for anything else), and square switches to a rounded square. Default size is 32; when no image is given, initials are drawn safely.",
+			"code": "cui_call(\"avatar\", [\"Lin Xiaoman\", {\"size\": 48, \"status\": \"online\"}])\ncui_call(\"avatar\", [\"Kate\", {\"size\": 48, \"square\": true, \"status\": \"busy\"}])",
 			"opts": [
-				["args[0] (name)", "姓名或显示名，字符串，用于生成首字母与稳定色相"],
-				["args[1] (opts.size)", "头像直径，数值像素，默认 32"],
-				["opts.status", "右下角状态点：\"online\" 绿、\"busy\" 红、\"away\" 琥珀、其他字符串灰，省略不画"],
-				["opts.square", "bool，true 画圆角方形头像（圆角为 size*0.28），默认 false 圆形"],
-				["opts.image / opts.avatar", "可选图片：Image 对象或图片文件路径字符串（经 CuiView 图片缓存上传纹理），缺省画首字母"],
-				["返回值", "bool，绘制返回 true（非构建期返回 null）"],
+				["args[0] (name)", "Name or display name string, used to generate initials and a stable hue"],
+				["args[1] (opts.size)", "Avatar diameter in pixels, default 32"],
+				["opts.status", "Bottom-right status dot: \"online\" green, \"busy\" red, \"away\" amber, other strings gray; omitted means no dot"],
+				["opts.square", "bool, true draws a rounded-square avatar (corner radius size*0.28), default false circle"],
+				["opts.image / opts.avatar", "Optional image: Image object or image file path string (uploaded to texture via CuiView image cache); defaults to initials"],
+				["Returns", "bool, returns true when drawn (null outside build phase)"],
 			],
 		},
 		"avatar_group": {
-			"intro": "把一组姓名渲染为紧凑叠放的头像组，相邻头像之间带描边圆环隔开。超出 max_visible 的成员折叠为末尾的 +N 计数圆盘。适合放在评论列表、协作者栏或卡片右上角。",
+			"intro": "Renders a list of names as compactly overlapping avatars separated by outlined rings. Members beyond max_visible collapse into a trailing +N count disc. Great for comment lists, collaborator bars, or card corners.",
 			"code": "cui_call(\"avatar_group\", [[\"Alice\", \"Bob\", \"Carol\", \"Dan\", \"Eve\"], 4, 32])",
 			"opts": [
-				["args[0] (names)", "姓名字符串数组 Array 或 PackedStringArray"],
-				["args[1] (max_visible)", "最多直接显示的头像数，默认 4，<=0 时按 CUI 默认 4"],
-				["args[2] (size)", "单个头像直径，默认 32"],
-				["返回值", "true（绘制命令）"],
+				["args[0] (names)", "Array or PackedStringArray of name strings"],
+				["args[1] (max_visible)", "Maximum number of avatars shown directly, default 4; <=0 falls back to CUI default 4"],
+				["args[2] (size)", "Diameter of a single avatar, default 32"],
+				["Returns", "true (draw command)"],
 			],
 		},
 		"icon": {
-			"intro": "绘制内置 Lucide 图标字体的单图标。第一个参数可直接写图标短名（如 \"check\"、\"plus\"、\"folder\"、\"download\"、\"trash\"、\"settings\"），自动映射到 CUI 图标字形；也可传原始 UTF-8 字形字符串。颜色支持 Color、\"#rrggbb\"、主题 token 名（如 \"accent\"、\"success\"）。",
+			"intro": "Draws a single icon from the built-in Lucide icon font. The first argument can be an icon short name (e.g. \"check\", \"plus\", \"folder\", \"download\", \"trash\", \"settings\"), automatically mapped to the CUI icon glyph, or a raw UTF-8 glyph string. Color supports Color, \"#rrggbb\", or a theme token name (e.g. \"accent\", \"success\").",
 			"code": "cui_call(\"icon\", [\"star\", 24, \"#f59e0b\"])\ncui_call(\"icon\", [\"settings\", 20, \"muted\"])",
 			"opts": [
-				["args[0] (icon)", "图标名称字符串（映射到内置图标字形）或直接字形字符"],
-				["args[1] (size)", "图标尺寸，默认 16"],
-				["args[2] (color)", "颜色：Color、\"#rrggbb\"、颜色 token 名（\"accent\"/\"danger\"/\"muted\" 等）或 [r,g,b]；省略或 null 用前景色"],
-				["返回值", "true（绘制命令）"],
+				["args[0] (icon)", "Icon name string (mapped to a built-in icon glyph) or a direct glyph character"],
+				["args[1] (size)", "Icon size, default 16"],
+				["args[2] (color)", "Color: Color, \"#rrggbb\", color token name (\"accent\"/\"danger\"/\"muted\" etc.), or [r,g,b]; omitted or null uses foreground color"],
+				["Returns", "true (draw command)"],
 			],
 		},
 		"banner": {
-			"intro": "通栏横幅提示，支持 tone 色调、前置图标、右侧动作按钮与右上角关闭按钮。关闭状态通过持久 bool 状态维护：默认状态键为 \"banner:open:<text>\"，关闭按钮会把 *open 置 false 并带弹性收起动画。返回值同时报告动作按钮点击与当前 open 状态。",
-			"code": "var r = cui_call(\"banner\", [\"新版本 v2.4 已发布，包含性能优化\", true, {\"tone\": \"info\", \"icon\": \"sparkles\", \"action\": \"查看更新\", \"dismissible\": true}])\nif r[\"action\"]:\n    print(\"点击了横幅动作\")",
+			"intro": "Full-width banner alert with tone, leading icon, right-side action button, and top-right close button. Dismissal state is kept in persistent bool state: default key is \"banner:open:<text>\", and the close button sets *open to false with a spring collapse animation. The return value reports both action clicks and the current open state.",
+			"code": "var r = cui_call(\"banner\", [\"New version v2.4 released with performance improvements\", true, {\"tone\": \"info\", \"icon\": \"sparkles\", \"action\": \"View Update\", \"dismissible\": true}])\nif r[\"action\"]:\n    print(\"Banner action clicked\")",
 			"opts": [
-				["args[0] (text)", "横幅正文文本（同时作为 CUI 内部组件身份的一部分）"],
-				["args[1] (open)", "初始 open 布尔值（默认 true）；若传字符串则作为自定义状态键名"],
-				["opts.tone", "色调：\"neutral\"/\"info\"/\"success\"/\"warning\"/\"danger\"/\"violet\"/\"teal\"/\"rose\"/\"accent\"，默认 accent"],
-				["opts.icon", "前置图标名称（如 \"info\"、\"warning\"、\"circle_check\"）"],
-				["opts.action", "横幅右侧动作按钮文字，点击时本次调用返回 action=true；省略则不显示按钮"],
-				["opts.dismissible", "bool，是否显示右侧关闭 x 按钮，默认 false（预览建议开启）"],
-				["opts.open", "若显式提供则作为受控模式每帧强制写入 *open；省略则由用户交互驱动"],
-				["返回值", "Dictionary：{\"action\": 动作按钮本帧是否点击, \"clicked\": 同 action, \"open\": 当前 open 布尔, \"key\": 持久状态键}。清除状态键可用 view.clear_state(key) 重新打开"],
+				["args[0] (text)", "Banner body text (also part of the internal CUI widget identity)"],
+				["args[1] (open)", "Initial open bool (default true); if a string is passed, it is used as a custom state key name"],
+				["opts.tone", "Tone: \"neutral\"/\"info\"/\"success\"/\"warning\"/\"danger\"/\"violet\"/\"teal\"/\"rose\"/\"accent\", default accent"],
+				["opts.icon", "Leading icon name (e.g. \"info\", \"warning\", \"circle_check\")"],
+				["opts.action", "Action button text on the right of the banner; returns action=true on the click frame; omitted hides the button"],
+				["opts.dismissible", "bool, whether to show the close x button on the right, default false (recommended on in previews)"],
+				["opts.open", "When explicitly provided, acts as controlled mode forcing *open every frame; omitted lets user interaction drive it"],
+				["Returns", "Dictionary: {\"action\": whether action button was clicked this frame, \"clicked\": same as action, \"open\": current open bool, \"key\": persistent state key}. Clear state key with view.clear_state(key) to reopen"],
 			],
 		},
 		"empty_state": {
-			"intro": "用于列表为空、搜索无结果或尚未创建内容时的占位面板。居中显示大图标、标题、说明段落与一个主色按钮。仅当用户点击动作按钮时返回 true。",
-			"code": "var clicked = cui_call(\"empty_state\", [\"还没有项目\", {\"icon\": \"folder\", \"description\": \"点击下方按钮创建你的第一个项目。\", \"action\": \"新建项目\"}])\nif clicked:\n    print(\"新建项目\")",
+			"intro": "Placeholder panel for empty lists, no search results, or not-yet-created content. Centers a large icon, title, description paragraph, and a primary-colored button. Returns true only when the user clicks the action button.",
+			"code": "var clicked = cui_call(\"empty_state\", [\"No projects yet\", {\"icon\": \"folder\", \"description\": \"Click the button below to create your first project.\", \"action\": \"New Project\"}])\nif clicked:\n    print(\"New Project\")",
 			"opts": [
-				["args[0] (title)", "空状态标题字符串"],
-				["opts.icon", "顶部大图标名称（如 \"inbox\"、\"folder\"、\"search\"），省略不画图标"],
-				["opts.description", "标题下方的说明文本（可换行，最大宽度 360）"],
-				["opts.action", "底部主按钮文字（自带 + 图标），省略则不画按钮"],
-				["返回值", "bool：动作按钮本帧是否被点击"],
+				["args[0] (title)", "Empty state title string"],
+				["opts.icon", "Large top icon name (e.g. \"inbox\", \"folder\", \"search\"); omitted means no icon"],
+				["opts.description", "Description text below the title (supports line breaks, max width 360)"],
+				["opts.action", "Bottom primary button text (includes a + icon); omitted hides the button"],
+				["Returns", "bool: whether the action button was clicked this frame"],
 			],
 		},
 		"skeleton": {
-			"intro": "内容加载时的骨架占位条，表面有持续流动的柔光扫过。宽度用 CUI size 表达（数值固定像素、\"fill\" 填满、\"50%\" 百分比），高度默认 14，圆角自动取高度一半。常与 skeleton_group 组合让多条占位共享扫光。",
+			"intro": "Content loading skeleton placeholder bar with a continuous soft shimmer sweeping across its surface. Width uses CUI size (numeric fixed px, \"fill\", or \"50%\" percentage); height defaults to 14 and corner radius defaults to half the height. Often combined with skeleton_group so multiple placeholders share one sweep.",
 			"code": "cui_call(\"skeleton\", [\"45%\", 22])\ncui_call(\"skeleton\", [\"fill\", 14])",
 			"opts": [
-				["args[0] (width)", "cui_size：数值 px、\"fill\"/\"grow\"、\"fit\" 或 \"50%\" 字符串，默认 \"fill\""],
-				["args[1] (height)", "骨架条高度像素，默认 14"],
-				["返回值", "true（绘制命令）"],
+				["args[0] (width)", "cui_size: numeric px, \"fill\"/\"grow\", \"fit\", or \"50%\" string, default \"fill\""],
+				["args[1] (height)", "Skeleton bar height in pixels, default 14"],
+				["Returns", "true (draw command)"],
 			],
 		},
 		"skeleton_group": {
-			"intro": "骨架屏作用域容器，begin/end 之间放置的 skeleton 共享同一道扫过高光，而不是各自为政。dither 模式把占位画成点阵并让亮点带扫过（每秒请求约 20 帧）。组支持嵌套；handler 内部用作用域栈自动配对 end，即使忘记手动调用也会在帧末闭合。",
+			"intro": "Skeleton scope container: skeletons placed between begin/end share one sweeping highlight instead of animating independently. dither mode draws placeholders as a dot matrix with a sweeping bright band (requests ~20 fps). Groups support nesting; the handler pairs end via an internal scope stack, closing at end of frame even if you forget to call it manually.",
 			"code": "cui_call(\"skeleton_group_begin\", [{\"dither\": true, \"width\": 520, \"gap\": 10}])\ncui_call(\"skeleton\", [\"45%\", 20])\ncui_call(\"skeleton\", [\"fill\", 12])\ncui_call(\"skeleton\", [\"fill\", 12])\ncui_call(\"skeleton_group_end\", [])",
 			"opts": [
-				["args[0] (opts.dither)", "bool，true 使用点阵与高亮带扫过，默认 false 普通流光"],
-				["opts.width", "组容器宽度 cui_size，默认 fill（数值 px 或 \"fill\"）"],
-				["opts.gap", "组内子项间距像素，默认 8"],
-				["skeleton_group_end 参数", "无参数；仅当对应 begin 成功打开时执行配对闭合"],
-				["返回值", "begin/end 均返回 true"],
+				["args[0] (opts.dither)", "bool, true uses dot matrix with sweeping highlight band; default false uses regular shimmer"],
+				["opts.width", "Group container width cui_size, default fill (numeric px or \"fill\")"],
+				["opts.gap", "Spacing in pixels between group items, default 8"],
+				["skeleton_group_end args", "No arguments; only closes the pair if the matching begin succeeded in opening"],
+				["Returns", "Both begin/end return true"],
 			],
 		},
 		"spinner": {
-			"intro": "高表现力动画加载器，共 15 种内置样式（arc、comet、dot_matrix、fill_drain、radar、ripple、upload、download、transfer、orbit、bounce、scan、pulse、spiral、plasma）。大多数样式为正方形，upload/download 宽为高的 25/32，transfer 为 50/32，bounce 为 40/28，scan 为 28/32。reduced motion 下自动显示静态帧。",
+			"intro": "High-expression animated loader with 15 built-in styles (arc, comet, dot_matrix, fill_drain, radar, ripple, upload, download, transfer, orbit, bounce, scan, pulse, spiral, plasma). Most styles are square; upload/download width is 25/32 of height, transfer 50/32, bounce 40/28, scan 28/32. Automatically shows a static frame under reduced motion.",
 			"code": "cui_call(\"spinner\", [28, {\"style\": \"comet\", \"color\": \"accent\"}])\ncui_call(\"spinner\", [28, {\"style\": \"ripple\", \"color\": \"#38bdf8\"}])",
 			"opts": [
-				["args[0] (size)", "主尺寸（高度基准）像素，默认 20"],
-				["opts.style", "样式名或枚举整数 0..14：\"arc\"(默认)/\"comet\"/\"dot_matrix\"/\"fill_drain\"/\"radar\"/\"ripple\"/\"upload\"/\"download\"/\"transfer\"/\"orbit\"/\"bounce\"/\"scan\"/\"pulse\"/\"spiral\"/\"plasma\""],
-				["opts.color", "主色（Color 或 token 字符串），默认次级文本色"],
-				["opts.track", "点阵/彗星底轨颜色，默认 color 的 12% 不透明度"],
-				["返回值", "true（绘制命令）"],
+				["args[0] (size)", "Main size (height basis) in pixels, default 20"],
+				["opts.style", "Style name or enum int 0..14: \"arc\"(default)/\"comet\"/\"dot_matrix\"/\"fill_drain\"/\"radar\"/\"ripple\"/\"upload\"/\"download\"/\"transfer\"/\"orbit\"/\"bounce\"/\"scan\"/\"pulse\"/\"spiral\"/\"plasma\""],
+				["opts.color", "Primary color (Color or token string), default secondary text color"],
+				["opts.track", "Track color for dot matrix/comet, default color at 12% opacity"],
+				["Returns", "true (draw command)"],
 			],
 		},
 		"loader": {
-			"intro": "轻量几何动画加载器，提供 dots、bars、pulse、orbit、grid 五种简洁风格。相比 spinner 更小巧克制，适合按钮内嵌、卡片局部加载与小空间占位。默认尺寸 24，dots 的高度自动为 size 的一半。",
+			"intro": "Lightweight geometric animated loaders in five clean styles: dots, bars, pulse, orbit, grid. More compact and restrained than spinner, ideal for inline buttons, partial card loading, and small spaces. Default size is 24; dots height is automatically half of size.",
 			"code": "cui_call(\"loader\", [{\"style\": \"orbit\", \"size\": 28, \"color\": \"accent\"}])",
 			"opts": [
-				["args[0] (opts.style)", "样式：\"dots\"(默认)/\"bars\"/\"pulse\"/\"orbit\"/\"grid\" 或整数 0..4"],
-				["opts.size", "主尺寸像素，默认 24"],
-				["opts.color", "颜色（Color、hex 或 token 名），默认次级文本色"],
-				["返回值", "true（绘制命令）"],
+				["args[0] (opts.style)", "Style: \"dots\"(default)/\"bars\"/\"pulse\"/\"orbit\"/\"grid\" or integer 0..4"],
+				["opts.size", "Main size in pixels, default 24"],
+				["opts.color", "Color (Color, hex, or token name), default secondary text color"],
+				["Returns", "true (draw command)"],
 			],
 		},
 		"status_spinner": {
-			"intro": "把异步任务的状态变化画成一颗会呼吸的圆盘：busy 时显示彗星转圈，切换到 success 或 error 时圆盘内浮现对勾或叉号，停留约 1.8 秒后自动溶解消失（keep=true 则常驻）。返回 bool 表示当前图形是否仍在显示。",
-			"code": "var shown = cui_call(\"status_spinner\", [\"save_task\", \"busy\", {\"size\": 24}])\n# status 也可传整数：0 idle, 1 busy, 2 success, 3 error",
+			"intro": "Renders async task state changes as a breathing disc: shows a comet spinner when busy, and a checkmark or cross fades in inside the disc on success or error, staying for ~1.8s before dissolving automatically (kept visible if keep=true). Returns bool indicating whether the graphic is still displayed.",
+			"code": "var shown = cui_call(\"status_spinner\", [\"save_task\", \"busy\", {\"size\": 24}])\n# status also accepts integers: 0 idle, 1 busy, 2 success, 3 error",
 			"opts": [
-				["args[0] (id)", "组件唯一 id 字符串（状态变化计时依赖它）"],
-				["args[1] (status)", "\"idle\"/\"busy\"(或 \"running\")/\"success\"/\"error\"，或整数 0..3"],
-				["opts.size", "直径像素，默认 20"],
-				["opts.color", "busy 圆环颜色，默认文本色"],
-				["opts.keep", "bool，true 时 success/error 对勾叉号保持不消失，默认 false"],
-				["返回值", "bool：当前状态标记是否仍在显示（C 函数返回的 shown）"],
+				["args[0] (id)", "Unique widget id string (state transition timing depends on it)"],
+				["args[1] (status)", "\"idle\"/\"busy\"(or \"running\")/\"success\"/\"error\", or integer 0..3"],
+				["opts.size", "Diameter in pixels, default 20"],
+				["opts.color", "Busy ring color, default text color"],
+				["opts.keep", "bool, when true the success/error check or cross stays visible, default false"],
+				["Returns", "bool: whether the current status indicator is still displayed (shown returned by the C function)"],
 			],
 		},
 		"status_tag": {
-			"intro": "工作流与任务状态标签，内置 pending、in_progress、submitted、in_review、success、failed、expired、custom 八种状态的配色与图标。开启 removable 后悬停显示 x，点击（或 Enter/Delete/Backspace）时返回 true。",
-			"code": "var removed = cui_call(\"status_tag\", [\"待审核\", \"in_review\", {\"removable\": true, \"size\": \"sm\"}])",
+			"intro": "Workflow and task status tag with built-in colors and icons for eight statuses: pending, in_progress, submitted, in_review, success, failed, expired, custom. With removable enabled, an x appears on hover and clicking (or pressing Enter/Delete/Backspace) returns true.",
+			"code": "var removed = cui_call(\"status_tag\", [\"Pending Review\", \"in_review\", {\"removable\": true, \"size\": \"sm\"}])",
 			"opts": [
-				["args[0] (label)", "标签文本字符串"],
-				["args[1] (status)", "\"pending\"/\"in_progress\"/\"submitted\"/\"in_review\"/\"success\"/\"failed\"/\"expired\"/\"custom\" 或整数 0..7"],
-				["opts.size", "\"sm\"（24 高，适合表格）/\"md\"（默认，30 高）/\"lg\""],
-				["opts.removable", "bool，可移除模式，点击返回 true，默认 false"],
-				["opts.icon", "自定义前置图标名，替代状态默认图标"],
-				["opts.tone", "自定义色调（\"danger\"/\"accent\" 等），默认使用状态色"],
-				["opts.id", "可移除标签的独立身份 id（同一行有两个同名标签时用于区分）"],
-				["返回值", "bool：removable 模式下是否被移除（普通模式恒 false）"],
+				["args[0] (label)", "Tag label text string"],
+				["args[1] (status)", "\"pending\"/\"in_progress\"/\"submitted\"/\"in_review\"/\"success\"/\"failed\"/\"expired\"/\"custom\" or integer 0..7"],
+				["opts.size", "\"sm\" (24 high, good for tables)/\"md\" (default, 30 high)/\"lg\""],
+				["opts.removable", "bool, removable mode, returns true on click, default false"],
+				["opts.icon", "Custom leading icon name replacing the default status icon"],
+				["opts.tone", "Custom tone (\"danger\"/\"accent\" etc.), default uses status color"],
+				["opts.id", "Independent identity id for a removable tag (distinguishes two tags with the same text in one row)"],
+				["Returns", "bool: whether removed in removable mode (always false in normal mode)"],
 			],
 		},
 		"progress_ring": {
-			"intro": "圆环进度指示器，中央显示数值、底部/中心可带标签，value 范围 0..1 并带平滑过渡动画。label 同时作为组件身份 id；同一页画多个圆环时用 \"文字##唯一id\" 形式区分 id，label 中 \"##\" 后部分只作 id 不显示。",
-			"code": "cui_call(\"progress_ring\", [\"导出##exp\", 0.68, 96])",
+			"intro": "Circular progress indicator with a central value and optional bottom/center label. value ranges 0..1 with smooth transition animation. label also serves as the widget identity id; when drawing multiple rings on one page, use the \"text##unique_id\" form to distinguish ids; the part after \"##\" in label is used only as id and not displayed.",
+			"code": "cui_call(\"progress_ring\", [\"Export##exp\", 0.68, 96])",
 			"opts": [
-				["args[0] (label)", "标签文本（支持 \"标题##id\" 隐藏后缀），同时作组件 id"],
-				["args[1] (value)", "进度值 0..1（超出会钳制）"],
-				["args[2] (size)", "圆环外径像素，<=0 时默认 96"],
-				["返回值", "true（绘制命令）"],
+				["args[0] (label)", "Label text (supports \"title##id\" hidden suffix), also used as widget id"],
+				["args[1] (value)", "Progress value 0..1 (clamped if out of range)"],
+				["args[2] (size)", "Ring outer diameter in pixels, defaults to 96 when <=0"],
+				["Returns", "true (draw command)"],
 			],
 		},
 		"level_meter": {
-			"intro": "专业音频多声道电平表。levels 传入线性振幅数组（0..1，>=1.0 触发削波红灯并保持），内部按 20*log10 换算 dB 显示，支持峰值保持、下落速率、LED 分段与刻度。点击电平表可清除削波保持，点击本帧返回 true。",
+			"intro": "Professional audio multi-channel level meter. Pass levels as a linear amplitude array (0..1, >=1.0 triggers and holds a red clip light), internally converted to dB via 20*log10, with peak hold, decay rate, LED segments, and scale. Clicking the meter clears clip hold and returns true on that frame.",
 			"code": "var cleared = cui_call(\"level_meter\", [\"master_out\", [0.42, 0.61], {\"scale\": true, \"segmented\": true, \"length\": 160}])",
 			"opts": [
-				["args[0] (id)", "唯一 id 字符串"],
-				["args[1] (levels)", "线性振幅数组 Array 或 PackedFloat32Array（0..1，>=1 削波），数组长度即声道数（CUI 限制 1..8）"],
-				["opts.min_db / opts.max_db", "显示范围，默认 -60 与 +6"],
-				["opts.length", "柱长像素，默认 160"],
-				["opts.thickness", "单声道柱宽像素，默认 6"],
-				["opts.horizontal", "bool，true 横向柱（左到右），默认纵向"],
-				["opts.scale", "bool，纵向时旁边画 dB 刻度标签"],
-				["opts.segmented", "bool，画 LED 分段灯柱而非实心柱"],
-				["opts.hold", "峰值保持秒数，默认 1.5，<0 关闭"],
-				["opts.decay", "下落速率 dB/秒，默认 20"],
-				["返回值", "bool：本帧是否点击了电平表清除削波指示灯"],
+				["args[0] (id)", "Unique id string"],
+				["args[1] (levels)", "Linear amplitude array Array or PackedFloat32Array (0..1, >=1 clips); array length is channel count (CUI limit 1..8)"],
+				["opts.min_db / opts.max_db", "Display range, defaults to -60 and +6"],
+				["opts.length", "Bar length in pixels, default 160"],
+				["opts.thickness", "Single channel bar width in pixels, default 6"],
+				["opts.horizontal", "bool, true draws horizontal bars (left to right), default vertical"],
+				["opts.scale", "bool, draws dB scale labels beside vertical bars"],
+				["opts.segmented", "bool, draws LED segment bars instead of solid bars"],
+				["opts.hold", "Peak hold seconds, default 1.5, <0 disables"],
+				["opts.decay", "Decay rate in dB/s, default 20"],
+				["Returns", "bool: whether the level meter was clicked this frame to clear clip indicators"],
 			],
 		},
 		"meter": {
-			"intro": "简洁的配额/容量用量条：上方左侧名称、右侧 \"used / total unit\" 等宽数字，下方进度条在超过 75% 变警告黄、超过 90% 变危险红。适合存储空间、内存、CPU 配额面板。",
-			"code": "cui_call(\"meter\", [\"内存\", 12.4, 16.0, \"GB\"])",
+			"intro": "Clean quota/capacity usage bar: name on the top left, monospaced \"used / total unit\" readout on the top right, and a progress bar below that turns warning yellow above 75% and danger red above 90%. Ideal for storage, memory, or CPU quota panels.",
+			"code": "cui_call(\"meter\", [\"Memory\", 12.4, 16.0, \"GB\"])",
 			"opts": [
-				["args[0] (label)", "名称字符串（同时作进度条 id）"],
-				["args[1] (used)", "已用量数值"],
-				["args[2] (total)", "总量数值（>0 时计算占比）"],
-				["args[3] (unit)", "单位字符串，如 \"GB\"、\"%\"，可省略为 \"\""],
-				["返回值", "true（绘制命令）"],
+				["args[0] (label)", "Name string (also used as progress bar id)"],
+				["args[1] (used)", "Used amount value"],
+				["args[2] (total)", "Total amount value (ratio computed when >0)"],
+				["args[3] (unit)", "Unit string such as \"GB\" or \"%\", optional and defaults to \"\""],
+				["Returns", "true (draw command)"],
 			],
 		},
 		"metric": {
-			"intro": "指标卡组件，卡片内依次排列带可选图标的标题、大号数值、环比变化（带上下趋势箭头与红绿语义色）以及底部迷你 sparkline 趋势线。lower_is_better 用于延迟/错误率等下降为好的指标，下降时显示绿色。",
-			"code": "cui_call(\"metric\", [\"平均延迟\", \"42 ms\", {\"delta\": -8.4, \"lower_is_better\": true, \"icon\": \"zap\", \"width\": 220, \"spark\": [60, 55, 52, 50, 48, 42]}])",
+			"intro": "Metric card widget arranging an optional-icon title, large value, period-over-period change (with up/down trend arrows and red/green semantic colors), and a bottom mini sparkline. lower_is_better suits metrics like latency or error rate where a decrease is good, showing green when decreasing.",
+			"code": "cui_call(\"metric\", [\"Avg Latency\", \"42 ms\", {\"delta\": -8.4, \"lower_is_better\": true, \"icon\": \"zap\", \"width\": 220, \"spark\": [60, 55, 52, 50, 48, 42]}])",
 			"opts": [
-				["args[0] (label)", "指标名称字符串"],
-				["args[1] (value)", "格式化好的数值字符串（如 \"48.2K\"、\"99.98%\"）"],
-				["opts.delta", "涨跌百分比数值（如 4.2 显示 +4.2%），0 且无 delta_label 时隐藏"],
-				["opts.delta_label", "自定义涨跌说明文字（替代百分比文本，箭头方向与颜色仍看 delta）"],
-				["opts.spark", "sparkline 数值数组（至少 2 个元素才画）"],
-				["opts.icon", "标题前小图标名称"],
-				["opts.width", "卡片宽度 cui_size，默认 fill；并排卡片建议给数值如 200"],
-				["opts.lower_is_better", "bool，true 时数值下降显示绿色（利好）"],
-				["opts.color", "大数值文字颜色（Color 或 token 名）"],
-				["返回值", "true（绘制命令）"],
+				["args[0] (label)", "Metric name string"],
+				["args[1] (value)", "Formatted value string (e.g. \"48.2K\", \"99.98%\")"],
+				["opts.delta", "Percentage change value (e.g. 4.2 shows +4.2%); hidden when 0 and no delta_label"],
+				["opts.delta_label", "Custom delta caption (replaces percentage text; arrow direction and color still follow delta)"],
+				["opts.spark", "sparkline numeric array (drawn only with at least 2 elements)"],
+				["opts.icon", "Small icon name before the title"],
+				["opts.width", "Card width cui_size, default fill; numeric values like 200 are recommended for side-by-side cards"],
+				["opts.lower_is_better", "bool, true shows green when value decreases (favorable)"],
+				["opts.color", "Large value text color (Color or token name)"],
+				["Returns", "true (draw command)"],
 			],
 		},
 		"counter": {
-			"intro": "里程表式滚动数字组件，数值变化时每位数字独立滚动过渡。支持 printf 格式（如 \"%.1f\"）、千分位逗号分组、字体角色与颜色自定义，并强制 LTR 排列避免数字方向错乱。",
+			"intro": "Odometer-style rolling digit widget where each digit rolls independently when the value changes. Supports printf formats (e.g. \"%.1f\"), thousands comma grouping, font role and color customization, and forces LTR ordering to keep digits in order.",
 			"code": "cui_call(\"counter\", [\"views\", 48210, {\"group_thousands\": true, \"size\": 40, \"color\": \"accent\"}])",
 			"opts": [
-				["args[0] (id)", "组件唯一 id（滚动动画状态依赖它）"],
-				["args[1] (value)", "要显示的数值（double）"],
-				["opts.format", "printf 格式字符串，默认 \"%.0f\""],
-				["opts.size", "字号像素，默认 32"],
-				["opts.font", "字体角色：\"display\"(默认)/\"medium\"/\"body\"/\"mono\" 或整数"],
-				["opts.color", "数字颜色，默认前景色"],
-				["opts.group_thousands", "bool，true 加千分位逗号（48210 -> 48,210），默认 false"],
-				["返回值", "true（绘制命令）"],
+				["args[0] (id)", "Unique widget id (rolling animation state depends on it)"],
+				["args[1] (value)", "Numeric value to display (double)"],
+				["opts.format", "printf format string, default \"%.0f\""],
+				["opts.size", "Font size in pixels, default 32"],
+				["opts.font", "Font role: \"display\"(default)/\"medium\"/\"body\"/\"mono\" or integer"],
+				["opts.color", "Digit color, default foreground color"],
+				["opts.group_thousands", "bool, true adds thousands commas (48210 -> 48,210), default false"],
+				["Returns", "true (draw command)"],
 			],
 		},
 		"readout": {
-			"intro": "传感器/工业面板风格数值读数，包含上方小标签、大号数值与可选单位、以及下方一行弱化 detail 说明。字号通过 size（sm=17 / md=28 / lg=44）调节，tone 或 accent 控制数值颜色。",
-			"code": "cui_call(\"readout\", [\"CPU 温度\", \"64.5\", {\"unit\": \"°C\", \"detail\": \"较昨日 +1.2°\", \"tone\": \"warning\", \"size\": \"lg\"}])",
+			"intro": "Sensor/industrial panel style numeric readout with a small top label, large value with optional unit, and a muted detail line below. Font size is set via size (sm=17 / md=28 / lg=44), and value color via tone or accent.",
+			"code": "cui_call(\"readout\", [\"CPU Temp\", \"64.5\", {\"unit\": \"°C\", \"detail\": \"+1.2° vs yesterday\", \"tone\": \"warning\", \"size\": \"lg\"}])",
 			"opts": [
-				["args[0] (label)", "顶部小标签字符串"],
-				["args[1] (value)", "数值文本字符串"],
-				["opts.unit", "紧跟数值后的小号弱化单位（如 \"MG\"、\"rpm\"）"],
-				["opts.detail", "数值下方的说明文字，省略不画"],
-				["opts.size", "\"sm\"/\"md\"(默认)/\"lg\""],
-				["opts.tone", "数值色调：\"success\"/\"warning\"/\"danger\"/\"info\" 等，默认 neutral"],
-				["opts.accent", "bool，true 用主题强调色画数值"],
-				["opts.align", "\"start\"(默认)/\"center\"/\"end\" 对齐"],
-				["opts.width", "宽度 cui_size，默认 fit"],
-				["返回值", "true（绘制命令）"],
+				["args[0] (label)", "Top small label string"],
+				["args[1] (value)", "Value text string"],
+				["opts.unit", "Smaller muted unit right after the value (e.g. \"MG\", \"rpm\")"],
+				["opts.detail", "Caption text below the value; omitted means not drawn"],
+				["opts.size", "\"sm\"/\"md\"(default)/\"lg\""],
+				["opts.tone", "Value tone: \"success\"/\"warning\"/\"danger\"/\"info\" etc., default neutral"],
+				["opts.accent", "bool, true draws the value in theme accent color"],
+				["opts.align", "\"start\"(default)/\"center\"/\"end\" alignment"],
+				["opts.width", "Width cui_size, default fit"],
+				["Returns", "true (draw command)"],
 			],
 		},
 		"countdown": {
-			"intro": "活动/发布倒计时牌，把剩余秒数拆成 天、时、分、秒 四块翻牌砖，数字变化时旧数字向上滚出、新数字滚入。hide_days 隐藏天砖并把天数折算进小时；compact 画紧凑冒号分隔小砖。组件自动按秒唤醒重绘。",
+			"intro": "Event/launch countdown board splitting remaining seconds into four flip tiles for days, hours, minutes, and seconds; on change the old digit rolls up and out while the new digit rolls in. hide_days hides the days tile and folds days into hours; compact draws small colon-separated tiles. The widget wakes itself to redraw every second.",
 			"code": "cui_call(\"countdown\", [\"launch\", 90061.0, {\"hide_days\": false, \"compact\": false}])",
 			"opts": [
-				["args[0] (id)", "倒计时唯一 id"],
-				["args[1] (seconds_left)", "剩余秒数（double，负数按 0 处理）"],
-				["opts.hide_days", "bool，true 不显示 Days 砖，默认 false"],
-				["opts.compact", "bool，true 用紧凑数字砖加冒号分隔、隐藏底部单位名，默认 false"],
-				["返回值", "true（绘制命令）"],
+				["args[0] (id)", "Unique countdown id"],
+				["args[1] (seconds_left)", "Remaining seconds (double, negative treated as 0)"],
+				["opts.hide_days", "bool, true hides the Days tile, default false"],
+				["opts.compact", "bool, true uses compact digit tiles with colon separators and hides bottom unit names, default false"],
+				["Returns", "true (draw command)"],
 			],
 		},
 		"dot_display": {
-			"intro": "复古 LED 点阵文字显示屏，把文本渲染为 5x7 点阵字模。支持自定义点间距 pitch、点颜色、accent 强调色、隐藏未点亮暗点 no_dim，以及文本超宽时的 marquee 跑马灯滚动。",
+			"intro": "Retro LED dot-matrix text display rendering text as 5x7 dot-matrix glyphs. Supports custom dot pitch, dot color, accent highlight color, hiding unlit dim dots via no_dim, and marquee scrolling when text overflows.",
 			"code": "cui_call(\"dot_display\", [\"DEPARTURE 20:45\", {\"pitch\": 4, \"accent\": true, \"marquee\": true, \"width\": 360}])",
 			"opts": [
-				["args[0] (text)", "要显示的文字字符串（建议大写英文/数字以获得最佳点阵效果）"],
-				["opts.pitch", "点中心间距像素，默认 4"],
-				["opts.color", "亮点颜色，默认前景色"],
-				["opts.accent", "bool，亮点使用强调色"],
-				["opts.no_dim", "bool，true 隐藏未点亮的暗点"],
-				["opts.marquee", "bool，文本超宽时横向滚动而非缩小字号"],
-				["opts.align", "\"start\"(默认)/\"center\"/\"end\" 文本位置"],
-				["opts.width", "显示框宽度 cui_size，默认 fit 文本宽"],
-				["返回值", "true（绘制命令）"],
+				["args[0] (text)", "Text string to display (uppercase English/numbers recommended for best dot-matrix look)"],
+				["opts.pitch", "Dot center spacing in pixels, default 4"],
+				["opts.color", "Lit dot color, default foreground color"],
+				["opts.accent", "bool, lit dots use accent color"],
+				["opts.no_dim", "bool, true hides unlit dim dots"],
+				["opts.marquee", "bool, scrolls horizontally when text overflows instead of shrinking font"],
+				["opts.align", "\"start\"(default)/\"center\"/\"end\" text position"],
+				["opts.width", "Display box width cui_size, default fit to text width"],
+				["Returns", "true (draw command)"],
 			],
 		},
 		"ticker": {
-			"intro": "横向无缝循环滚动的行情/快讯带，每项由 label、等宽数值 value 与涨跌百分比 delta 组成。鼠标悬停时自动暂停滚动，左右边缘带渐隐遮罩；lower_is_better 控制跌为利好（绿色）。",
+			"intro": "Horizontally looping seamless ticker tape where each item consists of label, monospaced value, and percentage change delta. Scrolling pauses automatically on mouse hover, with fade masks at left and right edges; lower_is_better treats drops as favorable (green).",
 			"code": "cui_call(\"ticker\", [\"stocks\", [{\"label\": \"NVDA\", \"value\": \"128.40\", \"delta\": 2.35}, {\"label\": \"AAPL\", \"value\": \"232.10\", \"delta\": -0.82}], {\"speed\": 60}])",
 			"opts": [
-				["args[0] (id)", "滚动带唯一 id"],
-				["args[1] (items)", "字典数组，每项 {\"label\": 名称, \"value\": 数值文本(可空), \"delta\": 涨跌百分比(0 隐藏), \"lower_is_better\": bool}"],
-				["opts.speed", "滚动速度 px/秒，默认 40"],
-				["opts.height", "组件高度像素，默认 40"],
-				["返回值", "true（绘制命令，组件宽度 fill 父容器并裁剪）"],
+				["args[0] (id)", "Unique ticker id"],
+				["args[1] (items)", "Dictionary array, each {\"label\": name, \"value\": value text (optional), \"delta\": pct change (0 hides), \"lower_is_better\": bool}"],
+				["opts.speed", "Scroll speed in px/s, default 40"],
+				["opts.height", "Widget height in pixels, default 40"],
+				["Returns", "true (draw command; widget width fills parent and clips)"],
 			],
 		},
 		"selection_ring": {
-			"intro": "在当前帧刚画完的组件（ui->last_node）外叠加一圈协作选中描边与左上角名字小旗标，常用于多人白板/画布中表示“这项正被 Kate 选中”。需要在预览或回调中紧跟被标记的组件调用。",
-			"code": "view.button(\"选中的图层\", {\"width\": 200})\ncui_call(\"selection_ring\", [\"#ec4899\", {\"name\": \"Kate\", \"radius\": 8}])",
+			"intro": "Overlays a collaborative selection outline and a small name flag at the top-left corner around the widget just drawn in the current frame (ui->last_node), commonly used in multiplayer whiteboards/canvases to show \"Kate is selecting this\". Call it immediately after the target widget in preview or callbacks.",
+			"code": "view.button(\"Selected Layer\", {\"width\": 200})\ncui_call(\"selection_ring\", [\"#ec4899\", {\"name\": \"Kate\", \"radius\": 8}])",
 			"opts": [
-				["args[0] (color)", "描边颜色：Color、hex 或 token 名；不传/全零则用主题强调色"],
-				["args[1] (opts.name)", "顶部角落的名字小旗标文字，null 或省略不画旗标"],
-				["opts.radius", "圆环圆角半径像素，0（默认）跟随被选中组件圆角"],
-				["返回值", "true（叠加层绘制命令）"],
+				["args[0] (color)", "Outline color: Color, hex, or token name; omitted/all-zero uses theme accent color"],
+				["args[1] (opts.name)", "Name flag text at the top corner; null or omitted draws no flag"],
+				["opts.radius", "Ring corner radius in pixels; 0 (default) follows the selected widget's corner radius"],
+				["Returns", "true (overlay draw command)"],
 			],
 		},
 		"presence": {
-			"intro": "协作场景在线成员叠放组件。平时成员头像紧凑重叠成一排，鼠标悬停时头像弹簧展开并露出 tooltip（离线成员变暗并标注 away）。超出 max_visible 显示 +N 计数。",
-			"code": "cui_call(\"presence\", [\"room_members\", [{\"name\": \"Alice\", \"color\": \"#6366f1\"}, {\"name\": \"Bob\", \"idle\": true}, \"陈晨\"], 5, 32])",
+			"intro": "Online member stack for collaboration scenarios. Member avatars normally overlap tightly in a row; on mouse hover they spring apart and reveal tooltips (offline members dim and show away). Beyond max_visible shows a +N count.",
+			"code": "cui_call(\"presence\", [\"room_members\", [{\"name\": \"Alice\", \"color\": \"#6366f1\"}, {\"name\": \"Bob\", \"idle\": true}, \"Chen Chen\"], 5, 32])",
 			"opts": [
-				["args[0] (id)", "组件唯一 id"],
-				["args[1] (users)", "用户数组：元素为字典 {\"name\", \"color\"(可选), \"idle\"(bool), \"avatar\"/\"image\"(可选图片)}，也可直接写姓名字符串"],
-				["args[2] (max_visible)", "最多显示头像数，默认 5"],
-				["args[3] (size)", "头像直径像素，默认 30"],
-				["返回值", "true（绘制命令）"],
+				["args[0] (id)", "Unique widget id"],
+				["args[1] (users)", "User array: elements are dicts {\"name\", \"color\"(optional), \"idle\"(bool), \"avatar\"/\"image\"(optional image)}, or plain name strings"],
+				["args[2] (max_visible)", "Maximum number of avatars shown, default 5"],
+				["args[3] (size)", "Avatar diameter in pixels, default 30"],
+				["Returns", "true (draw command)"],
 			],
 		},
 		"presence_pill": {
-			"intro": "语音/会议场景的成员胶囊条。胶囊内叠放用户头像与姓名 tooltip，第一个 speaking 且未 away 的用户会带上强调色光环并触发胶囊内声浪条动画，其余成员外扩让位。",
-			"code": "cui_call(\"presence_pill\", [\"voice_room\", [{\"name\": \"小明\", \"speaking\": true, \"tone\": \"accent\"}, {\"name\": \"Alice\", \"away\": true}], {\"size\": 28, \"max_visible\": 5}])",
+			"intro": "Member capsule bar for voice/meeting scenarios. Avatars overlap inside the capsule with name tooltips; the first speaking and non-away user gets an accent halo and triggers wave bars inside the capsule, while other members spread outward to make room.",
+			"code": "cui_call(\"presence_pill\", [\"voice_room\", [{\"name\": \"Ming\", \"speaking\": true, \"tone\": \"accent\"}, {\"name\": \"Alice\", \"away\": true}], {\"size\": 28, \"max_visible\": 5}])",
 			"opts": [
-				["args[0] (id)", "胶囊唯一 id"],
-				["args[1] (users)", "字典数组：{\"name\", \"color\"(可选颜色), \"tone\"(可选主题色调), \"speaking\"(bool), \"away\"(bool), \"avatar\"/\"image\"(可选图片)}"],
-				["opts.size", "胶囊内头像直径像素，默认 26"],
-				["opts.max_visible", "最多直接显示头像数，超出折叠为 +n，默认 5"],
-				["返回值", "true（绘制命令）"],
+				["args[0] (id)", "Unique capsule id"],
+				["args[1] (users)", "Dictionary array: {\"name\", \"color\"(optional color), \"tone\"(optional theme tone), \"speaking\"(bool), \"away\"(bool), \"avatar\"/\"image\"(optional image)}"],
+				["opts.size", "Avatar diameter inside the capsule in pixels, default 26"],
+				["opts.max_visible", "Maximum number of avatars shown directly; extras collapse into +n, default 5"],
+				["Returns", "true (draw command)"],
 			],
 		},
 		"selection_bar": {
-			"intro": "批量选择浮动操作栏：当已选数量大于 0（或由 opts.selected 的布尔数组统计出的数量大于 0）时，在前一个组件（或 opts.anchor）下方浮出圆角胶囊，显示计数、清除按钮和自定义批量动作按钮。按 Esc 或清除按钮会清空选择并返回 CUI_SELECTION_CLEARED(-2)。",
-			"code": "var r = cui_call(\"selection_bar\", [\"file_sel\", 0, [{\"icon\": \"download\", \"label\": \"下载\"}, {\"icon\": \"trash\", \"label\": \"删除\", \"tone\": \"danger\"}], {\"item_count\": 4}])\n# r.action: >=0 动作下标, -1 无操作(CUI_SELECTION_NONE), -2 清除选择(CUI_SELECTION_CLEARED)",
+			"intro": "Floating batch action bar: when selected count > 0 (or the count of true entries in opts.selected bool array > 0), a rounded capsule floats below the previous widget (or opts.anchor) showing count, a clear button, and custom batch action buttons. Pressing Esc or the clear button clears selection and returns CUI_SELECTION_CLEARED(-2).",
+			"code": "var r = cui_call(\"selection_bar\", [\"file_sel\", 0, [{\"icon\": \"download\", \"label\": \"Download\"}, {\"icon\": \"trash\", \"label\": \"Delete\", \"tone\": \"danger\"}], {\"item_count\": 4}])\n# r.action: >=0 action index, -1 no action (CUI_SELECTION_NONE), -2 clear selection (CUI_SELECTION_CLEARED)",
 			"opts": [
-				["args[0] (id)", "组件唯一 id；持久选中状态键前缀 \"<id>:sel:<i>\""],
-				["args[1] (count)", "未启用选中标志数组时的已选数量（int）；启用 flags 时由 CUI 自动统计"],
-				["args[2] (actions)", "动作按钮字典数组：{\"icon\": 图标名, \"label\": 文字, \"tone\": 色调如 \"danger\"}"],
-				["opts.item_count", "持久选中布尔标志数量；>0 时 handler 用 bool_state 键 \"<id>:sel:<i>\" 持有并在清除后写回"],
-				["opts.selected", "可选初始布尔数组（提供初值并决定 item_count）；若加 opts.controlled=true 则每帧强制按数组同步"],
-				["opts.count_format", "计数 printf 格式，默认 \"%d selected\""],
-				["opts.anchor", "可选锚点 cui_id（整数），0（默认）取前一个组件 ui->last_id"],
-				["opts.no_escape", "bool，true 禁用 Esc 清除"],
-				["返回值", "Dictionary：{\"action\": 结果码, \"result\": 同 action, \"cleared\": 是否清除, \"count\": 当前选中数, \"selected\": 当前各标志布尔数组}。状态键可用 view.get_ui_state(key) 读取"],
+				["args[0] (id)", "Unique widget id; prefix for persistent selection state keys \"<id>:sel:<i>\""],
+				["args[1] (count)", "Selected count (int) when selection flags are not enabled; automatically counted by CUI when flags are used"],
+				["args[2] (actions)", "Action button dictionary array: {\"icon\": icon name, \"label\": text, \"tone\": tone such as \"danger\"}"],
+				["opts.item_count", "Number of persistent selection bool flags; when >0 the handler holds bool_state keys \"<id>:sel:<i>\" and writes back after clearing"],
+				["opts.selected", "Optional initial bool array (provides initial values and sets item_count); with opts.controlled=true syncs from the array every frame"],
+				["opts.count_format", "Count printf format, default \"%d selected\""],
+				["opts.anchor", "Optional anchor cui_id (int); 0 (default) uses the previous widget ui->last_id"],
+				["opts.no_escape", "bool, true disables Esc clearing"],
+				["Returns", "Dictionary: {\"action\": result code, \"result\": same as action, \"cleared\": whether cleared, \"count\": current selected count, \"selected\": current bool array of flags}. Read state keys via view.get_ui_state(key)"],
 			],
 		},
 		"checklist": {
-			"intro": "新手引导/上线前检查清单卡片，带标题、完成计数副标题、右上角进度圆环与可勾选步骤列表。当前第一个未完成步骤自动展开显示描述与动作按钮；点击步骤圆圈会翻转该步 done 状态，handler 用持久 bool_state 保存并返回最新完成数组。",
-			"code": "var r = cui_call(\"checklist\", [\"onboard\", [{\"title\": \"创建项目\", \"done\": true}, {\"title\": \"邀请成员\", \"description\": \"协作更高效\", \"action\": \"去邀请\"}], {\"title\": \"快速上手\"}])\nprint(r[\"done_count\"], r[\"action\"])",
+			"intro": "Onboarding/pre-launch checklist card with title, completion count subtitle, top-right progress ring, and checkable step list. The first incomplete step automatically expands to show its description and action button; clicking a step circle toggles that step's done state, saved by the handler in persistent bool_state and returned as the latest done array.",
+			"code": "var r = cui_call(\"checklist\", [\"onboard\", [{\"title\": \"Create Project\", \"done\": true}, {\"title\": \"Invite Members\", \"description\": \"Collaborate more efficiently\", \"action\": \"Invite Now\"}], {\"title\": \"Quick Start\"}])\nprint(r[\"done_count\"], r[\"action\"])",
 			"opts": [
-				["args[0] (id)", "清单唯一 id；步骤状态键为 \"<id>:step:<下标>\""],
-				["args[1] (steps)", "步骤字典数组：{\"title\": 步骤文字, \"description\": 展开说明(可选), \"action\": 主按钮文字(可选), \"done\": 初始完成布尔}。点击圆圈后状态自动持久"],
-				["opts.title", "卡片标题，默认 \"Get started\""],
-				["opts.description", "标题下自定义说明（默认自动显示 \"x of n complete\"）"],
-				["返回值", "Dictionary：{\"action\": 被点击动作按钮的步骤下标(-1 无), \"index\": 同 action, \"done\": 各步完成布尔数组, \"done_count\": 已完成数}。可用 view.clear_state(\"<id>:step:<k>\") 重置某步"],
+				["args[0] (id)", "Unique checklist id; step state keys are \"<id>:step:<index>\""],
+				["args[1] (steps)", "Step dictionary array: {\"title\": step text, \"description\": expanded caption (optional), \"action\": primary button text (optional), \"done\": initial done bool}. State persists automatically after circle clicks"],
+				["opts.title", "Card title, default \"Get started\""],
+				["opts.description", "Custom caption under title (defaults to auto \"x of n complete\")"],
+				["Returns", "Dictionary: {\"action\": step index of clicked action button (-1 if none), \"index\": same as action, \"done\": done bool array per step, \"done_count\": completed count}. Reset a step with view.clear_state(\"<id>:step:<k>\")"],
 			],
 		},
 		"expandable_card": {
-			"intro": "可展开折叠卡片，头部包含可选图标、标题、描述、自定义色调徽标与旋转箭头。open 布尔指针由持久状态键 \"ec:open:<title>\"（或 opts.state_key）持有，点击头部翻转 open 并播放弹簧展开动画。仅当内容容器实际打开时 begin 返回 true 并压入作用域。",
-			"code": "var open_body = cui_call(\"expandable_card_begin\", [\"高级网络设置\", true, {\"description\": \"代理、超时与重试策略\", \"icon\": \"settings\", \"badge\": \"Pro\", \"badge_tone\": \"accent\"}])\nif open_body:\n    view.secondary(\"最大重试次数：3\")\n    view.button(\"保存设置###net_save\")\ncui_call(\"expandable_card_end\", [])",
+			"intro": "Expandable/collapsible card whose header contains an optional icon, title, description, custom-tone badge, and rotating arrow. The open bool pointer is held in persistent state key \"ec:open:<title>\" (or opts.state_key); clicking the header toggles open with a spring expand animation. begin returns true and pushes a scope only when the content container actually opens.",
+			"code": "var open_body = cui_call(\"expandable_card_begin\", [\"Advanced Network Settings\", true, {\"description\": \"Proxy, timeout, and retry policies\", \"icon\": \"settings\", \"badge\": \"Pro\", \"badge_tone\": \"accent\"}])\nif open_body:\n    view.secondary(\"Max retries: 3\")\n    view.button(\"Save Settings###net_save\")\ncui_call(\"expandable_card_end\", [])",
 			"opts": [
-				["args[0] (title)", "卡片标题字符串（同时作为内部身份 id 的一部分）"],
-				["args[1] (open)", "初始展开布尔值，默认 false"],
-				["opts.description", "标题下方弱化副标题"],
-				["opts.icon", "标题前小图标名称"],
-				["opts.badge", "箭头前的小徽标文字"],
-				["opts.badge_tone", "徽标色调（\"accent\"/\"success\"/\"warning\" 等），默认 neutral"],
-				["opts.open", "显式提供时作为受控模式每帧强制设置 open；opts.state_key 可自定义持久状态键名"],
-				["返回值与配对", "expandable_card_begin 返回 bool（内容区是否打开，仅 true 时推入自动闭合栈）；expandable_card_end() 闭合最近打开的卡片（begin 为 false 时调用安全无副作用）。open 状态可用 view.get_ui_state(\"ec:open:<title>\") 读取"],
+				["args[0] (title)", "Card title string (also part of the internal identity id)"],
+				["args[1] (open)", "Initial expanded bool, default false"],
+				["opts.description", "Muted subtitle below the title"],
+				["opts.icon", "Small icon name before the title"],
+				["opts.badge", "Small badge text before the arrow"],
+				["opts.badge_tone", "Badge tone (\"accent\"/\"success\"/\"warning\" etc.), default neutral"],
+				["opts.open", "When explicitly provided, acts as controlled mode forcing open every frame; opts.state_key customizes the persistent state key name"],
+				["Returns & Pairing", "expandable_card_begin returns bool (whether content area is open; pushes onto auto-close stack only on true); expandable_card_end() closes the most recently opened card (safe no-op if begin was false). Read open state via view.get_ui_state(\"ec:open:<title>\")"],
 			],
 		},
 		"expandable_text": {
-			"intro": "长文本折叠组件，收起时只显示指定行数并在末行底部做渐隐遮罩，下方附 \"Show more\" 链接；展开后平滑过渡到全文高度并变为 \"Show less\"。文本不足指定行数时自动隐藏切换链接。",
-			"code": "var toggled = cui_call(\"expandable_text\", [\"intro_p1\", \"很长的正文……\", {\"lines\": 2}])",
+			"intro": "Long text collapsing widget: when collapsed shows only the given number of lines with a fade-out mask at the bottom of the last line and a \"Show more\" link below; when expanded smoothly transitions to full text height and becomes \"Show less\". The toggle link hides automatically when text fits within the line count.",
+			"code": "var toggled = cui_call(\"expandable_text\", [\"intro_p1\", \"Very long body text...\", {\"lines\": 2}])",
 			"opts": [
-				["args[0] (id)", "组件唯一 id"],
-				["args[1] (text)", "正文文本字符串"],
-				["opts.lines", "收起时显示行数，默认 3"],
-				["opts.size", "正文字号像素，默认主题正文大小"],
-				["opts.color", "文字颜色（Color 或 token），默认前景色"],
-				["opts.fade_to", "末行渐隐到的背景色（应与底色一致，如 \"background\" 或 \"surface\"），默认背景色"],
-				["返回值", "bool：本帧用户是否点击了展开/收起链接"],
+				["args[0] (id)", "Unique widget id"],
+				["args[1] (text)", "Body text string"],
+				["opts.lines", "Number of lines shown when collapsed, default 3"],
+				["opts.size", "Body font size in pixels, default theme body size"],
+				["opts.color", "Text color (Color or token), default foreground color"],
+				["opts.fade_to", "Background color the last line fades into (should match page background, e.g. \"background\" or \"surface\"), default background color"],
+				["Returns", "bool: whether the user clicked the expand/collapse link this frame"],
 			],
 		},
 		"result_card": {
-			"intro": "带封面大图与底部深色渐变压暗层的视觉结果卡片，白色标题与说明文字叠在图片底部，左上角可放带状态色圆点的胶囊徽标。点击图片纹理或卡片返回 true（鼠标悬停有轻微按压缩放反馈）。不传图片时绘制主题弱化底色块（安全占位）。",
-			"code": "var clicked = cui_call(\"result_card\", [\"gen_img_1\", image_or_path, \"日落海景概念图\", {\"caption\": \"Flux Pro · 1024x768\", \"badge\": \"完成\", \"width\": 240, \"image_w\": 320, \"image_h\": 240}])",
+			"intro": "Visual result card with a large cover image and a dark bottom gradient overlay, with white title and caption text overlaid at the bottom and an optional status-dot capsule badge at the top-left. Returns true when the image texture or card is clicked (slight press-scale feedback on hover). Draws a muted theme background block as a safe placeholder when no image is given.",
+			"code": "var clicked = cui_call(\"result_card\", [\"gen_img_1\", image_or_path, \"Sunset Seascape Concept\", {\"caption\": \"Flux Pro · 1024x768\", \"badge\": \"Done\", \"width\": 240, \"image_w\": 320, \"image_h\": 240}])",
 			"opts": [
-				["args[0] (id)", "卡片唯一 id"],
-				["args[1] (image)", "封面来源：Image 对象、图片文件路径字符串（自动上传缓存为 cui_texture）或纹理整数句柄；传 null/\"\" 画占位色块"],
-				["args[2] (title)", "封面底部白色标题字符串"],
-				["opts.caption", "标题下方白色半透明副标题"],
-				["opts.badge", "左上角深色胶囊徽标文字"],
-				["opts.badge_tone", "徽标圆点色调，默认 \"success\""],
-				["opts.image_w / opts.image_h", "图片原始像素宽高，设置后按容器比例居中裁剪不拉伸；0 则拉伸"],
-				["opts.width", "卡片宽度 cui_size，默认 fill 上限 320"],
-				["opts.aspect", "高宽比（height/width），默认 1.25"],
-				["返回值", "bool：卡片本帧是否被点击"],
+				["args[0] (id)", "Unique card id"],
+				["args[1] (image)", "Cover source: Image object, image file path string (auto-uploaded and cached as cui_texture), or integer texture handle; pass null/\"\" to draw a placeholder block"],
+				["args[2] (title)", "White title string at the bottom of the cover"],
+				["opts.caption", "Semi-transparent white subtitle below the title"],
+				["opts.badge", "Dark capsule badge text at the top-left"],
+				["opts.badge_tone", "Badge dot tone, default \"success\""],
+				["opts.image_w / opts.image_h", "Original image pixel width and height; once set, center-crops to container aspect ratio without stretching; 0 stretches"],
+				["opts.width", "Card width cui_size, default fill capped at 320"],
+				["opts.aspect", "Aspect ratio (height/width), default 1.25"],
+				["Returns", "bool: whether the card was clicked this frame"],
 			],
 		},
 		"swipe_item": {
-			"intro": "移动端风格横向滑动操作行：begin 与 end 之间放前景行内容（label、图标、按钮等），用户左右拖动（或触控板横向滑动）露出底层动作区。封装层会把触控板平滑滚轮与 Pan 手势的滚动相位（FINGERS / 停顿后 MOMENTUM / 复位 WHEEL）经 cui_input_scroll_phase 传给 CUI，用于仲裁横向滑动与纵向父容器滚动。松手或长滑触发动作，end 返回被触发的动作编码：0..left_count-1 表示左侧动作，100+i 表示右侧第 i 个动作，-1 表示未触发。",
-			"code": "cui_call(\"swipe_item_begin\", [\"mail_1\", [{\"icon\": \"check\", \"label\": \"归档\", \"tone\": \"success\"}], [{\"icon\": \"trash\", \"label\": \"删除\", \"tone\": \"danger\"}]])\nview.label(\"主题：本周产品周报###mail_lbl\")\nvar action = cui_call(\"swipe_item_end\", [])\nif action >= 100:\n    print(\"删除\", action - 100)",
+			"intro": "Mobile-style horizontal swipe action row: place foreground row content (label, icons, buttons, etc.) between begin and end; the user drags left/right (or swipes horizontally on a trackpad) to reveal the underlying action area. The wrapper forwards trackpad smooth-wheel and Pan gesture scroll phases (FINGERS / MOMENTUM after pause / reset WHEEL) via cui_input_scroll_phase to CUI to arbitrate horizontal swipes vs vertical parent scrolling. Releasing or a long swipe triggers an action; end returns the triggered action code: 0..left_count-1 for left actions, 100+i for the i-th right action, -1 for none.",
+			"code": "cui_call(\"swipe_item_begin\", [\"mail_1\", [{\"icon\": \"check\", \"label\": \"Archive\", \"tone\": \"success\"}], [{\"icon\": \"trash\", \"label\": \"Delete\", \"tone\": \"danger\"}]])\nview.label(\"Subject: Weekly Product Report###mail_lbl\")\nvar action = cui_call(\"swipe_item_end\", [])\nif action >= 100:\n    print(\"Deleted\", action - 100)",
 			"opts": [
-				["args[0] (id)", "行唯一 id（内部会自动 push_id/pop_id）"],
-				["args[1] (left)", "左滑露出的左侧动作数组：{\"icon\", \"label\", \"tone\"} 字典或纯文字字符串"],
-				["args[2] (right)", "右滑露出的右侧动作数组，格式同上"],
-				["swipe_item_end", "无参数，返回 int 动作编码（-1 无，0..L-1 左侧索引，100.. 右侧 100+索引）"],
-				["配对规则", "begin 返回 void 并始终打开容器，handler 自动压入作用域栈；手动调用 swipe_item_end 会从栈弹出并闭合，漏调时帧末自动闭合"],
+				["args[0] (id)", "Unique row id (automatically push_id/pop_id internally)"],
+				["args[1] (left)", "Left-side action array revealed on swipe: {\"icon\", \"label\", \"tone\"} dicts or plain text strings"],
+				["args[2] (right)", "Right-side action array revealed on swipe, same format as above"],
+				["swipe_item_end", "No arguments, returns int action code (-1 none, 0..L-1 left index, 100.. right 100+index)"],
+				["Pairing Rules", "begin returns void and always opens the container; handler pushes onto the scope stack automatically. Calling swipe_item_end manually pops and closes it; if omitted, it auto-closes at end of frame"],
 			],
 		},
 		"toc": {
-			"intro": "与滚动区域联动的目录导航条：左侧有随阅读进度增长的细进度轨和当前章节标记，右侧列出最多 64 个章节标题，点击目录项会平滑滚动对应 scroll_id 的滚动区到该锚点。anchor 必须与滚动区内部调用 cui_toc_anchor 的名字一致。",
-			"code": "# 在与 scroll_begin 相同的父作用域中、scroll_end 之后调用：\nview.scroll_begin({\"id\": \"doc_scroll\", \"width\": 360, \"height\": 240})\ncui_call(\"toc_anchor\", [\"sec1\"])\nview.heading(\"第一节\", 3)\nview.text(\"正文……\")\nview.scroll_end()\nvar active = cui_call(\"toc\", [\"doc_scroll\", [{\"title\": \"第一节\", \"anchor\": \"sec1\", \"level\": 0}]])",
+			"intro": "Table-of-contents navigation rail linked to a scroll area: a thin progress track on the left that grows with reading progress and marks the current section, plus up to 64 section titles on the right. Clicking a TOC item smoothly scrolls the scroll area with the matching scroll_id to that anchor. anchor must match the name passed to cui_toc_anchor inside the scroll area.",
+			"code": "# Call after scroll_end in the same parent scope as scroll_begin:\nview.scroll_begin({\"id\": \"doc_scroll\", \"width\": 360, \"height\": 240})\ncui_call(\"toc_anchor\", [\"sec1\"])\nview.heading(\"Section 1\", 3)\nview.text(\"Body text...\")\nview.scroll_end()\nvar active = cui_call(\"toc\", [\"doc_scroll\", [{\"title\": \"Section 1\", \"anchor\": \"sec1\", \"level\": 0}]])",
 			"opts": [
-				["args[0] (scroll_id)", "目标滚动区 id 字符串（须与 scroll_begin 的 opts.id 一致，并在同一父作用域内调用）"],
-				["args[1] (items)", "目录项字典数组：{\"title\": 显示标题, \"anchor\": 锚点字符串, \"level\": 缩进层级 0..4(每级 12px)}"],
-				["toc_anchor", "cui_call(\"toc_anchor\", [anchor]) 放在滚动区内部各章节标题处，画一个 0 高度的锚点标记"],
-				["返回值", "toc 返回当前激活章节下标 int（0 起始）；toc_anchor 返回 true"],
+				["args[0] (scroll_id)", "Target scroll area id string (must match opts.id of scroll_begin and be called in the same parent scope)"],
+				["args[1] (items)", "TOC item dictionary array: {\"title\": display title, \"anchor\": anchor string, \"level\": indent level 0..4 (12px per level)}"],
+				["toc_anchor", "cui_call(\"toc_anchor\", [anchor]) placed at each section heading inside the scroll area, drawing a zero-height anchor marker"],
+				["Returns", "toc returns the active section index int (0-based); toc_anchor returns true"],
 			],
 		},
 		"user_menu": {
-			"intro": "用户账户菜单触发器加弹出菜单作用域。触发按钮画头像、状态点、姓名、邮箱副行与上下箭头；点击后弹出带大号身份头部的浮层菜单，begin 返回 true 时在浮层内继续绘制菜单项。仅当菜单真正打开时压入作用域。",
-			"code": "var opened = cui_call(\"user_menu_begin\", [\"林小满\", {\"detail\": \"xiaoman@example.com\", \"status\": \"online\", \"placement\": \"bottom\", \"width\": 248}])\nif opened:\n    view.button(\"个人资料###um_p1\", {\"variant\": \"ghost\"})\n    view.separator()\n    view.button(\"退出登录###um_logout\", {\"variant\": \"ghost\"})\ncui_call(\"user_menu_end\", [])",
+			"intro": "User account menu trigger button plus popup menu scope. The trigger draws avatar, status dot, name, email subline, and up/down arrows; clicking opens a floating menu with a large identity header, and when begin returns true you draw menu items inside it. Pushes a scope only when the menu is actually open.",
+			"code": "var opened = cui_call(\"user_menu_begin\", [\"Lin Xiaoman\", {\"detail\": \"xiaoman@example.com\", \"status\": \"online\", \"placement\": \"bottom\", \"width\": 248}])\nif opened:\n    view.button(\"Profile###um_p1\", {\"variant\": \"ghost\"})\n    view.separator()\n    view.button(\"Sign Out###um_logout\", {\"variant\": \"ghost\"})\ncui_call(\"user_menu_end\", [])",
 			"opts": [
-				["args[0] (name)", "用户名（用于头像首字母、标题和内部身份 id）"],
-				["opts.detail", "名字下方副行文字（如邮箱），同时出现在弹出菜单头部"],
-				["opts.status", "头像状态点：\"online\"/\"busy\"/\"away\" 或其他灰色"],
-				["opts.avatar / opts.image", "可选头像图片（Image 对象或文件路径），替代首字母"],
-				["opts.compact", "bool，true 只显示紧凑头像按钮（菜单在下方打开），默认 false 完整姓名行"],
-				["opts.placement", "弹出位置枚举名或整数：\"bottom_start\"(0，注意 C 把 0 当默认)/\"bottom\"/\"bottom_end\"/\"top_start\" 等；非 compact 默认 top_start，compact 默认 bottom_end"],
-				["opts.width", "弹出菜单宽度像素，默认 248"],
-				["返回值与配对", "user_menu_begin 返回 bool（菜单是否打开，仅 true 时推入作用域）；user_menu_end 无参数返回 true，闭合浮层"],
+				["args[0] (name)", "User name (used for avatar initials, title, and internal identity id)"],
+				["opts.detail", "Subline text below the name (such as email), also shown in the popup menu header"],
+				["opts.status", "Avatar status dot: \"online\"/\"busy\"/\"away\" or gray for other strings"],
+				["opts.avatar / opts.image", "Optional avatar image (Image object or file path) replacing initials"],
+				["opts.compact", "bool, true shows only a compact avatar button (menu opens below), default false full name row"],
+				["opts.placement", "Popup placement enum name or integer: \"bottom_start\"(0; note C treats 0 as default)/\"bottom\"/\"bottom_end\"/\"top_start\" etc.; non-compact defaults to top_start, compact to bottom_end"],
+				["opts.width", "Popup menu width in pixels, default 248"],
+				["Returns & Pairing", "user_menu_begin returns bool (whether menu is open; pushes scope only on true); user_menu_end takes no arguments and returns true, closing the popup"],
 			],
 		},
 		"theme_switcher": {
-			"intro": "紧凑的图标分段主题切换器，包含太阳（浅色）、月亮（深色），可选显示器（跟随系统）图标。选择浅色或深色立即切换主题并同步 CuiView 的 dark_mode；选择第 3 段（mode=2 跟随系统）时按 DisplayServer.is_dark_mode() 解析并跟随系统深浅色。封装按 state_key 推入独立 cui_push_id 作用域，避免同页多个切换器共享 CUI 内部 \"##theme-switcher\" 节点 ID 而碰撞叠画。mode 持久保存在 state_key 指定的 int_state 键中（默认 \"theme_switcher:mode\"）。",
-			"code": "var r = cui_call(\"theme_switcher\", [1, true])\nprint(\"当前模式:\", r[\"mode\"], \"本帧变化:\", r[\"changed\"])",
+			"intro": "Compact icon segmented theme switcher with sun (light) and moon (dark), plus an optional monitor (system) icon. Choosing light or dark switches the theme immediately and syncs CuiView's dark_mode; choosing the 3rd segment (mode=2, system) resolves DisplayServer.is_dark_mode() and follows system light/dark. The wrapper pushes an isolated cui_push_id scope per state_key so multiple switchers on one page do not collide and overdraw on the shared CUI internal \"##theme-switcher\" node ID. mode is persisted in the int_state key named by state_key (default \"theme_switcher:mode\").",
+			"code": "var r = cui_call(\"theme_switcher\", [1, true])\nprint(\"Current mode:\", r[\"mode\"], \"Changed this frame:\", r[\"changed\"])",
 			"opts": [
-				["args[0] (mode)", "初始模式整数：0 浅色、1 深色、2 跟随系统；省略时默认取当前视图明暗状态"],
-				["args[1] (with_system)", "bool，是否包含第 3 个“跟随系统”按钮，默认 true"],
-				["args[2] (state_key)", "可选自定义状态键字符串，默认 \"theme_switcher:mode\""],
-				["返回值", "Dictionary：{\"mode\": 当前模式(0/1/2), \"value\": 同 mode, \"changed\": 本帧是否切换}。注意：mode=2 时 CUI 不自动应用系统主题，由应用自行处理"],
+				["args[0] (mode)", "Initial mode int: 0 light, 1 dark, 2 system; when omitted defaults to current view light/dark state"],
+				["args[1] (with_system)", "bool, whether to include the 3rd \"system\" button, default true"],
+				["args[2] (state_key)", "Optional custom state key string, default \"theme_switcher:mode\""],
+				["Returns", "Dictionary: {\"mode\": current mode (0/1/2), \"value\": same as mode, \"changed\": whether switched this frame}. Note: at mode=2 CUI does not apply the system theme automatically; the app handles it"],
 			],
 		},
 		"theme_toggle": {
-			"intro": "太阳/月亮单图标按钮，点击时带形变动画切换浅色与深色主题（内部调用 cui_theme_toggle 与 cui_set_theme）。handler 会同步 CuiView 的 dark_mode 属性，使 CUI 内部配色与视图背景保持一致。返回本帧是否点击。",
-			"code": "var clicked = cui_call(\"theme_toggle\", [])\n# 当前是否深色也可通过 view.is_dark_mode() 查询",
+			"intro": "Sun/moon single-icon button that toggles light and dark themes with a morph animation on click (internally calls cui_theme_toggle and cui_set_theme). The handler syncs CuiView's dark_mode property so CUI internal colors and view background stay consistent. Returns whether clicked this frame.",
+			"code": "var clicked = cui_call(\"theme_toggle\", [])\n# Current dark state can also be queried via view.is_dark_mode()",
 			"opts": [
-				["参数", "无参数（传空数组 [] 即可）"],
-				["返回值", "bool：本帧按钮是否被点击（主题在点击时已自动切换）"],
+				["Parameters", "No parameters (pass an empty array [])"],
+				["Returns", "bool: whether the button was clicked this frame (theme switches automatically on click)"],
 			],
 		},
 	}
@@ -467,21 +467,21 @@ func preview(page_id: String, view) -> void:
 	match page_id:
 		"avatar":
 			view.row_begin({"width": 560, "gap": 20, "align": "center", "wrap": true})
-			view.cui_call("avatar", ["林小满", {"size": 48, "status": "online"}])
+			view.cui_call("avatar", ["Lin Xiaoman", {"size": 48, "status": "online"}])
 			view.cui_call("avatar", ["Kate Zhao", {"size": 48, "status": "busy", "square": true}])
 			view.cui_call("avatar", ["Tomas", {"size": 48, "status": "away"}])
-			view.cui_call("avatar", ["离线用户", {"size": 48}])
-			view.cui_call("avatar", ["图片头像", {"size": 56, "image": _get_demo_image(), "status": "online"}])
+			view.cui_call("avatar", ["Offline User", {"size": 48}])
+			view.cui_call("avatar", ["Image Avatar", {"size": 56, "image": _get_demo_image(), "status": "online"}])
 			view.cui_call("avatar", ["Mini", {"size": 28, "status": "online"}])
 			view.row_end()
-			view.secondary("首字母头像按姓名稳定配色；右下角绿/红/黄点分别表示 online / busy / away。")
+			view.secondary("Initials avatars use stable name-based colors; green/red/yellow dots at bottom-right indicate online / busy / away respectively.")
 
 		"avatar_group":
 			view.cui_call("avatar_group", [["Alice", "Bobby", "Chen", "Dora", "Ethan", "Fiona"], 4, 36])
 			view.gap(16)
-			view.cui_call("avatar_group", [["张三", "李四", "王五"], 5, 28])
+			view.cui_call("avatar_group", [["Alice Zhang", "Bob Li", "Cindy Wang"], 5, 28])
 			view.gap(16)
-			view.muted("第一组共 6 人、max_visible=4，其余折叠为 +2；悬停无展开但头像组整体显示。")
+			view.muted("First group has 6 people with max_visible=4, remaining fold into +2; no hover expansion, group shown as a whole.")
 
 		"icon":
 			view.row_begin({"width": 560, "gap": 22, "wrap": true, "align": "center"})
@@ -501,27 +501,27 @@ func preview(page_id: String, view) -> void:
 			view.row_end()
 
 		"banner":
-			var b1_text = "你的团队空间将在 7 天后升级到专业版，新功能预览已开放"
-			var r1 = view.cui_call("banner", [b1_text, true, {"tone": "info", "icon": "sparkles", "action": "查看详情", "dismissible": true}])
+			var b1_text = "Your team space upgrades to Pro in 7 days; new feature preview is open"
+			var r1 = view.cui_call("banner", [b1_text, true, {"tone": "info", "icon": "sparkles", "action": "View Details", "dismissible": true}])
 			view.gap(10)
-			var b2_text = "检测到 3 个后台任务失败，请及时检查运行日志"
-			var r2 = view.cui_call("banner", [b2_text, true, {"tone": "warning", "icon": "warning", "action": "查看日志", "dismissible": true}])
+			var b2_text = "3 background tasks failed; check runtime logs promptly"
+			var r2 = view.cui_call("banner", [b2_text, true, {"tone": "warning", "icon": "warning", "action": "View Logs", "dismissible": true}])
 			view.gap(10)
-			view.cui_call("banner", ["账户密码已成功更新，所有其他设备已退出登录", true, {"tone": "success", "icon": "circle_check", "dismissible": false}])
+			view.cui_call("banner", ["Account password updated; signed out on all other devices", true, {"tone": "success", "icon": "circle_check", "dismissible": false}])
 			view.gap(12)
 			view.row_begin({"width": 560, "gap": 12})
-			if view.button("重置可关闭横幅###banner_reset", {"variant": "outline", "size": "sm"}):
+			if view.button("Reset Dismissible Banners###banner_reset", {"variant": "outline", "size": "sm"}):
 				view.clear_state("banner:open:" + b1_text)
 				view.clear_state("banner:open:" + b2_text)
-			view.secondary("动作点击 b1=%s b2=%s，open 状态 b1=%s b2=%s" % [str(r1["action"]), str(r2["action"]), str(r1["open"]), str(r2["open"])])
+			view.secondary("Action clicked b1=%s b2=%s, open b1=%s b2=%s" % [str(r1["action"]), str(r2["action"]), str(r1["open"]), str(r2["open"])])
 			view.row_end()
 
 		"empty_state":
 			view.box_begin({"width": 560, "bg": "surface", "border": 1, "border_color": "border", "radius": 14})
-			var clicked = view.cui_call("empty_state", ["没有找到匹配的文件", {"icon": "inbox", "description": "试试更换搜索关键词或清除筛选条件，也可以直接上传新文件。", "action": "上传文件"}])
+			var clicked = view.cui_call("empty_state", ["No matching files found", {"icon": "inbox", "description": "Try different keywords or clear filters, or upload a new file directly.", "action": "Upload File"}])
 			view.box_end()
 			if clicked:
-				view.secondary("用户点击了“上传文件”按钮！")
+				view.secondary("User clicked the \"Upload File\" button!")
 
 		"skeleton":
 			view.box_begin({"width": 560, "gap": 10})
@@ -556,7 +556,7 @@ func preview(page_id: String, view) -> void:
 			view.cui_call("skeleton", ["55%", 22])
 			view.cui_call("skeleton", ["fill", 12])
 			view.cui_call("skeleton_group_end", [])
-			view.muted("上组 dither=true 点阵扫光，下组 dither=false 普通流光；组内骨架共享同一道扫光。")
+			view.muted("Top group dither=true dot-matrix sweep, bottom group dither=false regular shimmer; skeletons in a group share one sweep.")
 
 		"spinner":
 			var styles = ["arc", "comet", "dot_matrix", "fill_drain", "radar", "ripple", "upload", "download", "transfer", "orbit", "bounce", "scan", "pulse", "spiral", "plasma"]
@@ -583,16 +583,16 @@ func preview(page_id: String, view) -> void:
 			view.row_end()
 			view.gap(10)
 			view.row_begin({"width": 560, "gap": 16, "align": "center"})
-			view.button("加载中按钮###loader_btn", {"loading": true})
+			view.button("Loading Button###loader_btn", {"loading": true})
 			view.cui_call("loader", [{"style": "pulse", "size": 20, "color": "danger"}])
 			view.cui_call("loader", [{"style": "bars", "size": 20, "color": "#14b8a6"}])
-			view.muted("小尺寸彩色 loader 常用于局部异步状态提示")
+			view.muted("Small colored loaders are often used for inline async status hints")
 			view.row_end()
 
 		"status_spinner":
 			var phase = int(Time.get_ticks_msec() / 2800) % 4
 			var statuses = ["busy", "success", "busy", "error"]
-			var labels = ["自动保存草稿", "部署生产环境", "同步远端仓库", "索引知识库"]
+			var labels = ["Autosave Draft", "Deploy Prod", "Sync Repo", "Index Docs"]
 			view.row_begin({"width": 560, "gap": 26, "align": "center"})
 			for i in range(4):
 				var st = statuses[(phase + i) % 4]
@@ -601,13 +601,13 @@ func preview(page_id: String, view) -> void:
 				view.secondary(labels[i] if labels[i].length() < 8 else st)
 				view.row_end()
 			view.row_end()
-			view.muted("每 2.8 秒自动轮播状态：busy 转圈 -> success/error 对勾叉号停留后溶解；第 2 个示例 keep=true 常驻。")
+			view.muted("Cycles status every 2.8s: busy spinner -> success/error check or cross dissolves after a pause; 2nd example has keep=true and stays visible.")
 
 		"status_tag":
 			var tags = [
-				["排队中", "pending"], ["进行中", "in_progress"], ["已提交", "submitted"],
-				["审核中", "in_review"], ["已通过", "success"], ["已失败", "failed"],
-				["已过期", "expired"], ["定制标签", "custom"],
+				["Queued", "pending"], ["In Progress", "in_progress"], ["Submitted", "submitted"],
+				["In Review", "in_review"], ["Approved", "success"], ["Failed", "failed"],
+				["Expired", "expired"], ["Custom Tag", "custom"],
 			]
 			view.row_begin({"width": 580, "gap": 10, "wrap": true})
 			for t in tags:
@@ -621,26 +621,26 @@ func preview(page_id: String, view) -> void:
 			view.gap(12)
 			view.row_begin({"width": 560, "gap": 14, "align": "center"})
 			if _rem_tag_alive:
-				if view.cui_call("status_tag", ["可移除标签（点我删除）", "success", {"removable": true}]):
+				if view.cui_call("status_tag", ["Removable Tag (click to delete)", "success", {"removable": true}]):
 					_rem_tag_alive = false
 					_rem_tag_clicked = true
 			else:
-				view.muted("标签已移除")
-			if view.button("恢复标签###stag_reset", {"variant": "outline", "size": "sm"}):
+				view.muted("Tag removed")
+			if view.button("Restore Tag###stag_reset", {"variant": "outline", "size": "sm"}):
 				_rem_tag_alive = true
-			view.muted("上次点击移除=" + str(_rem_tag_clicked))
+			view.muted("Last click removed=" + str(_rem_tag_clicked))
 			view.row_end()
 
 		"progress_ring":
 			view.row_begin({"width": 560, "gap": 40, "align": "center"})
-			view.cui_call("progress_ring", ["上传##ring1", 0.68, 104])
+			view.cui_call("progress_ring", ["Upload##ring1", 0.68, 104])
 			var t = Time.get_ticks_msec() / 1000.0
 			var anim_v = 0.5 + 0.5 * sin(t * 1.4)
-			view.cui_call("progress_ring", ["实时##ring2", anim_v, 104])
+			view.cui_call("progress_ring", ["Live##ring2", anim_v, 104])
 			view.cui_call("progress_ring", ["##ring_hidden", 0.92, 80])
-			view.cui_call("progress_ring", ["完成##ring3", 1.0, 96])
+			view.cui_call("progress_ring", ["Done##ring3", 1.0, 96])
 			view.row_end()
-			view.muted("value 取值 0..1；第三个环 label 为 \"##ring_hidden\"（只作 id 不画底部文字）。")
+			view.muted("value ranges 0..1; the third ring label is \"##ring_hidden\" (id only, no bottom text).")
 
 		"level_meter":
 			var t = Time.get_ticks_msec() / 1000.0
@@ -652,7 +652,7 @@ func preview(page_id: String, view) -> void:
 			view.row_begin({"width": 560, "gap": 40, "align": "center"})
 			view.row_begin({"gap": 18, "align": "end"})
 			var cleared = view.cui_call("level_meter", ["demo_fb_meter_v", lv, {"scale": true, "segmented": true, "length": 170, "thickness": 10}])
-			view.muted("点击电平表清削波：\n" + str(cleared))
+			view.muted("Click meter to clear clip:\n" + str(cleared))
 			view.row_end()
 			view.column_begin({"width": 320, "gap": 18})
 			view.cui_call("level_meter", ["demo_fb_meter_h1", [lv[0], lv[1]], {"horizontal": true, "scale": false, "length": 280, "thickness": 12}])
@@ -663,32 +663,32 @@ func preview(page_id: String, view) -> void:
 
 		"meter":
 			view.column_begin({"width": 540, "gap": 16})
-			view.cui_call("meter", ["CPU 配额", 42, 100, "%"])
-			view.cui_call("meter", ["内存占用（>75% 变黄）", 13.2, 16.0, "GB"])
-			view.cui_call("meter", ["磁盘空间（>90% 变红）", 932, 1000, "GB"])
-			view.cui_call("meter", ["带宽峰值", 4.8, 10.0, "Gbps"])
+			view.cui_call("meter", ["CPU Quota", 42, 100, "%"])
+			view.cui_call("meter", ["Memory Usage (>75% yellow)", 13.2, 16.0, "GB"])
+			view.cui_call("meter", ["Disk Space (>90% red)", 932, 1000, "GB"])
+			view.cui_call("meter", ["Peak Bandwidth", 4.8, 10.0, "Gbps"])
 			view.column_end()
 
 		"metric":
 			view.row_begin({"width": 580, "gap": 14, "wrap": true})
-			view.cui_call("metric", ["月活跃用户", "48.2K", {"delta": 12.5, "icon": "users", "width": 180, "spark": [20, 24, 23, 30, 36, 41, 48]}])
-			view.cui_call("metric", ["接口 P95 延迟", "128 ms", {"delta": -9.6, "lower_is_better": true, "icon": "zap", "width": 180, "spark": [210, 195, 180, 166, 150, 128]}])
-			view.cui_call("metric", ["错误率", "2.4%", {"delta": 1.8, "icon": "alert", "width": 180, "spark": [1.1, 1.0, 1.4, 1.9, 1.6, 2.4], "color": "danger"}])
+			view.cui_call("metric", ["Monthly Active Users", "48.2K", {"delta": 12.5, "icon": "users", "width": 180, "spark": [20, 24, 23, 30, 36, 41, 48]}])
+			view.cui_call("metric", ["API P95 Latency", "128 ms", {"delta": -9.6, "lower_is_better": true, "icon": "zap", "width": 180, "spark": [210, 195, 180, 166, 150, 128]}])
+			view.cui_call("metric", ["Error Rate", "2.4%", {"delta": 1.8, "icon": "alert", "width": 180, "spark": [1.1, 1.0, 1.4, 1.9, 1.6, 2.4], "color": "danger"}])
 			view.row_end()
 
 		"counter":
-			var val = view.slider("demo_fb_counter_slider", "调整数值", 0.0, 999999.0, 48210.0, {"width": 480, "show_value": true})
+			var val = view.slider("demo_fb_counter_slider", "Adjust Value", 0.0, 999999.0, 48210.0, {"width": 480, "show_value": true})
 			view.cui_call("counter", ["demo_fb_counter_main", val, {"group_thousands": true, "size": 46, "color": "accent"}])
 			view.cui_call("counter", ["demo_fb_counter_dec", val * 1.25, {"format": "%.2f", "size": 30, "font": "mono"}])
 			var t = Time.get_ticks_msec() / 1000.0
 			view.cui_call("counter", ["demo_fb_counter_live", 500000.0 + 400000.0 * sin(t), {"group_thousands": true, "size": 36}])
-			view.muted("第三行为自动连续滚动数字，观察每位数字独立的滚轮过渡。")
+			view.muted("The third row is an automatically rolling counter; watch each digit wheel transition independently.")
 
 		"readout":
 			view.row_begin({"width": 580, "gap": 30, "wrap": true, "align": "end"})
-			view.cui_call("readout", ["CPU 频率", "4.85", {"unit": "GHz", "detail": "负载正常", "size": "md", "accent": true}])
-			view.cui_call("readout", ["显存温度", "78.4", {"unit": "°C", "detail": "接近阈值", "tone": "warning", "size": "lg"}])
-			view.cui_call("readout", ["队列积压", "128", {"unit": "条", "size": "sm", "tone": "danger"}])
+			view.cui_call("readout", ["CPU Frequency", "4.85", {"unit": "GHz", "detail": "Load normal", "size": "md", "accent": true}])
+			view.cui_call("readout", ["VRAM Temp", "78.4", {"unit": "°C", "detail": "Near threshold", "tone": "warning", "size": "lg"}])
+			view.cui_call("readout", ["Queue Backlog", "128", {"unit": "items", "size": "sm", "tone": "danger"}])
 			view.row_end()
 
 		"countdown":
@@ -697,7 +697,7 @@ func preview(page_id: String, view) -> void:
 			view.cui_call("countdown", ["demo_fb_cd_main", remain, {}])
 			view.gap(16)
 			view.cui_call("countdown", ["demo_fb_cd_compact", remain, {"compact": true, "hide_days": true}])
-			view.muted("上半为标准四格翻牌倒计时（每秒滚动），下半为 compact + hide_days 紧凑模式。")
+			view.muted("Top: standard four-tile flip countdown (rolls every second); bottom: compact + hide_days mode.")
 
 		"dot_display":
 			view.column_begin({"width": 560, "gap": 16})
@@ -706,7 +706,7 @@ func preview(page_id: String, view) -> void:
 			view.cui_call("dot_display", ["#1A  DEPARTURE   NOW BOARDING  GATE 12  ", {"pitch": 3.5, "color": "#22c55e", "marquee": true, "width": 480}])
 			view.cui_call("dot_display", ["PURE DOTS", {"pitch": 4, "no_dim": true, "color": "accent"}])
 			view.column_end()
-			view.muted("第 3 行开启 marquee=true 与固定 width=480，超长文本横向跑马灯滚动。")
+			view.muted("3rd row sets marquee=true with fixed width=480, scrolling overflowing text like a marquee.")
 
 		"ticker":
 			var items = [
@@ -715,148 +715,148 @@ func preview(page_id: String, view) -> void:
 				{"label": "TSLA", "value": "412.15", "delta": 4.12},
 				{"label": "BTC/USD", "value": "96420.5", "delta": 1.85},
 				{"label": "ETH/USD", "value": "3420.0", "delta": -1.26},
-				{"label": "沪深300", "value": "3988.2", "delta": 0.64},
+				{"label": "CSI 300", "value": "3988.2", "delta": 0.64},
 				{"label": "USD/CNY", "value": "7.14", "delta": 0.0},
 			]
 			view.box_begin({"width": 580, "bg": "surface", "border": 1, "border_color": "border", "radius": 10, "clip": true})
 			view.cui_call("ticker", ["demo_fb_ticker", items, {"speed": 70, "height": 44}])
 			view.box_end()
-			view.muted("鼠标移入行情带悬停可暂停滚动；左右边缘自带渐隐效果。")
+			view.muted("Hover over the ticker tape to pause scrolling; left and right edges have built-in fade masks.")
 
 		"selection_ring":
 			view.box_begin({"width": 540, "gap": 18})
-			view.button("未被选中的普通按钮###sr_b1", {"width": 200})
-			view.button("Kate 选中了这块卡片###sr_b2", {"width": 280, "variant": "primary"})
+			view.button("Unselected Button###sr_b1", {"width": 200})
+			view.button("Kate Selected This Card###sr_b2", {"width": 280, "variant": "primary"})
 			view.cui_call("selection_ring", ["#ec4899", {"name": "Kate", "radius": 10}])
-			view.button("李雷选中的操作项###sr_b3", {"width": 240, "variant": "outline"})
-			view.cui_call("selection_ring", ["accent", {"name": "李雷"}])
+			view.button("Item Selected by Li Lei###sr_b3", {"width": 240, "variant": "outline"})
+			view.cui_call("selection_ring", ["accent", {"name": "Li Lei"}])
 			view.box_end()
-			view.muted("selection_ring 叠加在刚绘制的上一个组件外缘，不占用额外布局空间。")
+			view.muted("selection_ring overlays the outer edge of the previously drawn widget without taking extra layout space.")
 
 		"presence":
 			view.row_begin({"width": 560, "gap": 30, "align": "center"})
 			view.cui_call("presence", ["demo_fb_pres1", [
 				{"name": "Alice Wang", "color": "#6366f1"},
 				{"name": "Bob Li", "color": "#10b981"},
-				{"name": "陈晨", "color": "#f59e0b"},
+				{"name": "Chen Chen", "color": "#f59e0b"},
 				{"name": "Kate", "idle": true},
 				{"name": "Diana", "color": "#ec4899"},
 				{"name": "Ethan"},
 			], 5, 34])
-			view.muted("悬停左侧头像组：成员会展开间距，离开的成员变暗")
+			view.muted("Hover the avatar group on the left: members spread apart and away members dim")
 			view.row_end()
 
 		"presence_pill":
 			view.column_begin({"width": 560, "gap": 16})
 			view.cui_call("presence_pill", ["demo_fb_pp1", [
-				{"name": "周舟", "speaking": true, "tone": "accent"},
+				{"name": "Zhou Zhou", "speaking": true, "tone": "accent"},
 				{"name": "Alice", "tone": "teal"},
 				{"name": "Boris", "tone": "violet"},
-				{"name": "小明", "away": true},
+				{"name": "Xiao Ming", "away": true},
 			], {"size": 28}])
 			view.cui_call("presence_pill", ["demo_fb_pp2", [
 				{"name": "Rachel", "speaking": false, "color": "#22c55e"},
 				{"name": "Momo", "speaking": false},
 			], {"size": 24, "max_visible": 4}])
-			view.muted("第 1 个胶囊中“周舟” speaking=true，头像带光环且胶囊左侧展开声浪条。")
+			view.muted("In the 1st capsule \"Zhou Zhou\" has speaking=true, showing an avatar halo and wave bars on the capsule left.")
 			view.column_end()
 
 		"selection_bar":
 			view.row_begin({"width": 540, "gap": 14, "wrap": true})
 			for i in range(4):
-				view.checkbox("demo_fb_selbar:sel:" + str(i), "文件 " + str(i + 1), i < 2)
+				view.checkbox("demo_fb_selbar:sel:" + str(i), "File " + str(i + 1), i < 2)
 			view.row_end()
 			view.gap(8)
 			view.box_begin({"id": "demo_fb_selbar_anchor", "width": 520, "pad": 12, "bg": "surface", "border": 1, "radius": 10})
-			view.secondary("批量操作栏锚点卡片（勾选上方复选框查看浮动条）")
+			view.secondary("Batch action bar anchor card (check boxes above to see the floating bar)")
 			view.box_end()
 			var acts = [
-				{"icon": "download", "label": "下载"},
-				{"icon": "tag", "label": "加标签"},
-				{"icon": "trash", "label": "删除", "tone": "danger"},
+				{"icon": "download", "label": "Download"},
+				{"icon": "tag", "label": "Tag"},
+				{"icon": "trash", "label": "Delete", "tone": "danger"},
 			]
-			var r = view.cui_call("selection_bar", ["demo_fb_selbar", 0, acts, {"item_count": 4, "count_format": "已选 %d 项"}])
+			var r = view.cui_call("selection_bar", ["demo_fb_selbar", 0, acts, {"item_count": 4, "count_format": "%d selected"}])
 			if int(r["action"]) != -1:
 				_selbar_last = int(r["action"])
 			view.gap(72)
-			view.secondary("最近非空 action 码：" + str(_selbar_last) + "（0..2 动作下标，-2 已清除）；当前选中数：" + str(r["count"]))
+			view.secondary("Last non-empty action code: " + str(_selbar_last) + " (0..2 action index, -2 cleared); current selected: " + str(r["count"]))
 
 		"checklist":
 			var steps = [
-				{"title": "创建第一个工作区", "description": "工作区用于组织你的团队、项目与权限。", "done": true},
-				{"title": "邀请 2 位团队成员", "description": "通过邮箱邀请同事加入协作，实时同步编辑。", "action": "立即邀请", "done": false},
-				{"title": "配置自动化集成", "description": "连接 GitHub 或 Slack 接收实时通知。", "action": "配置集成", "done": false},
+				{"title": "Create your first workspace", "description": "Workspaces organize your team, projects, and permissions.", "done": true},
+				{"title": "Invite 2 team members", "description": "Invite colleagues by email to collaborate with real-time sync.", "action": "Invite Now", "done": false},
+				{"title": "Set up automation integrations", "description": "Connect GitHub or Slack for real-time notifications.", "action": "Set Up", "done": false},
 			]
 			view.box_begin({"width": 540})
-			var r = view.cui_call("checklist", ["demo_fb_checklist", steps, {"title": "快速上手指南"}])
+			var r = view.cui_call("checklist", ["demo_fb_checklist", steps, {"title": "Quick Start Guide"}])
 			view.box_end()
 			view.gap(8)
 			view.row_begin({"width": 540, "gap": 14, "align": "center"})
-			if view.button("重置勾选状态###cl_reset", {"variant": "outline", "size": "sm"}):
+			if view.button("Reset Checks###cl_reset", {"variant": "outline", "size": "sm"}):
 				for i in range(3):
 					view.clear_state("demo_fb_checklist:step:" + str(i))
-			view.secondary("已完成 %d / 3 步，本帧动作步骤索引：%d（圆圈可点击翻转完成态）" % [int(r["done_count"]), int(r["action"])])
+			view.secondary("Completed %d / 3 steps, action step index this frame: %d (click circles to toggle done)" % [int(r["done_count"]), int(r["action"])])
 			view.row_end()
 
 		"expandable_card":
 			view.column_begin({"width": 560, "gap": 14})
-			var b1 = view.cui_call("expandable_card_begin", ["智能告警规则", false, {"description": "配置触发阈值、通知渠道与静默时段", "icon": "bell", "badge": "推荐", "badge_tone": "accent", "state_key": "demo_fb_ec1"}])
+			var b1 = view.cui_call("expandable_card_begin", ["Smart Alert Rules", false, {"description": "Configure trigger thresholds, notification channels, and quiet hours", "icon": "bell", "badge": "Recommended", "badge_tone": "accent", "state_key": "demo_fb_ec1"}])
 			if b1:
-				view.secondary("当前阈值：错误率 > 2% 持续 5 分钟时触发电话与邮件告警。")
+				view.secondary("Current threshold: error rate > 2% for 5 minutes triggers phone and email alerts.")
 				view.row_begin({"gap": 10})
-				view.button("测试告警###ec_t1", {"size": "sm"})
-				view.button("编辑规则###ec_t2", {"size": "sm", "variant": "outline"})
+				view.button("Test Alert###ec_t1", {"size": "sm"})
+				view.button("Edit Rule###ec_t2", {"size": "sm", "variant": "outline"})
 				view.row_end()
 			view.cui_call("expandable_card_end", [])
-			var b2 = view.cui_call("expandable_card_begin", ["存储与配额详情", true, {"description": "查看当前实例的磁盘用量与扩容计划", "icon": "dashboard", "state_key": "demo_fb_ec2"}])
+			var b2 = view.cui_call("expandable_card_begin", ["Storage & Quota Details", true, {"description": "View current instance disk usage and expansion plan", "icon": "dashboard", "state_key": "demo_fb_ec2"}])
 			if b2:
-				view.secondary("已使用 128 GB / 共 500 GB，剩余空间充足。下次账单周期自动续期。")
-				view.progress(0.256, {"width": 500, "label": "磁盘用量", "show_value": true})
+				view.secondary("Used 128 GB of 500 GB total; plenty of space left. Auto-renews next billing cycle.")
+				view.progress(0.256, {"width": 500, "label": "Disk Usage", "show_value": true})
 			view.cui_call("expandable_card_end", [])
 			view.column_end()
-			view.muted("点击卡片头部展开或收起；第二张初始 open=true，状态键可用 view.get_ui_state(\"demo_fb_ec1\") 查询。")
+			view.muted("Click a card header to expand or collapse; the second starts open=true, state key queryable via view.get_ui_state(\"demo_fb_ec1\").")
 
 		"expandable_text":
-			var long_txt = "CUI 是一个专为实时应用设计的 C 语言立即模式 UI 库，所有控件都在每帧的构建阶段声明，无需维护繁琐的控件树生命周期。它的布局引擎采用弹性伸缩与固有尺寸测量相结合的方式，支持行、列、网格与层叠容器，并内置弹簧物理动画、焦点管理、键盘导航与完整的无障碍语义树。无论你是在开发游戏编辑器、音频工作站、3D 工具链还是数据密集型桌面软件，CUI 都能以极小的运行时开销提供细腻流畅的交互体验。这一整段说明文字用于演示 expandable_text 在折叠两行时末行底部的柔和渐隐效果，以及点击 Show more 后平滑展开全文的过渡动画。"
+			var long_txt = "CUI is an immediate-mode C UI library designed for real-time applications. All widgets are declared during each frame's build phase, so there is no tedious widget-tree lifecycle to maintain. Its layout engine combines flexible sizing with intrinsic measurement, supporting rows, columns, grids, and layered containers, with built-in spring physics animations, focus management, keyboard navigation, and a full accessibility semantic tree. Whether you are building a game editor, audio workstation, 3D toolchain, or data-intensive desktop software, CUI delivers smooth, refined interactions with minimal runtime overhead. This paragraph demonstrates the soft fade-out at the bottom of the last line when expandable_text is collapsed to two lines, and the smooth transition to full text after clicking Show more."
 			view.box_begin({"width": 560})
 			var toggled = view.cui_call("expandable_text", ["demo_fb_et1", long_txt, {"lines": 2, "fade_to": "background"}])
 			view.box_end()
-			view.secondary("本帧是否点击切换链接：" + str(toggled))
+			view.secondary("Toggle link clicked this frame: " + str(toggled))
 
 		"result_card":
 			view.row_begin({"width": 560, "gap": 20, "align": "start"})
-			var c1 = view.cui_call("result_card", ["demo_fb_rc1", _get_demo_image(), "暮色山海生成图", {"caption": "Diffusion v4 · 320x240", "badge": "生成完成", "badge_tone": "success", "width": 260, "aspect": 1.15, "image_w": 320, "image_h": 240}])
-			var c2 = view.cui_call("result_card", ["demo_fb_rc2", _get_demo_image(), "构图裁剪示例", {"caption": "aspect=1.35，1:1 原图居中裁切", "badge": "排队 12s", "badge_tone": "warning", "width": 240, "aspect": 1.35, "image_w": 320, "image_h": 240}])
+			var c1 = view.cui_call("result_card", ["demo_fb_rc1", _get_demo_image(), "Twilight Mountain & Sea Render", {"caption": "Diffusion v4 · 320x240", "badge": "Generated", "badge_tone": "success", "width": 260, "aspect": 1.15, "image_w": 320, "image_h": 240}])
+			var c2 = view.cui_call("result_card", ["demo_fb_rc2", _get_demo_image(), "Aspect Crop Example", {"caption": "aspect=1.35, center-cropped from 1:1", "badge": "Queued 12s", "badge_tone": "warning", "width": 240, "aspect": 1.35, "image_w": 320, "image_h": 240}])
 			view.row_end()
-			view.secondary("点击卡片返回 clicked：" + str(c1 or c2))
+			view.secondary("Click card to return clicked: " + str(c1 or c2))
 
 		"swipe_item":
-			view.muted("用鼠标在行内容上按住向左或向右拖动，松手触发动作（长滑直接触发首个动作）：")
+			view.muted("Press and drag left or right on row content, release to trigger action (a long swipe triggers the first action directly):")
 			view.box_begin({"width": 560, "pad": 8, "gap": 8, "bg": "surface", "border": 1, "radius": 12})
-			var left_acts = [{"icon": "check", "label": "完成", "tone": "success"}]
-			var right_acts = [{"icon": "bell", "label": "稍后提醒", "tone": "warning"}, {"icon": "trash", "label": "删除", "tone": "danger"}]
+			var left_acts = [{"icon": "check", "label": "Done", "tone": "success"}]
+			var right_acts = [{"icon": "bell", "label": "Remind Later", "tone": "warning"}, {"icon": "trash", "label": "Delete", "tone": "danger"}]
 			for i in range(3):
 				view.cui_call("swipe_item_begin", ["demo_fb_swipe_" + str(i), left_acts, right_acts])
 				view.cui_call("icon", ["mail", 20, "muted"])
 				view.column_begin({"gap": 2})
-				view.label("产品设计评审纪要 第 " + str(i + 1) + " 期")
-				view.muted("今天 14:00 · 项目协作群")
+				view.label("Product Design Review Notes #" + str(i + 1))
+				view.muted("Today 14:00 · Product Collaboration Group")
 				view.column_end()
 				var act = int(view.cui_call("swipe_item_end", []))
 				if act != -1:
 					_swipe_last = act
 			view.box_end()
-			view.secondary("最近一次触发的动作码：" + str(_swipe_last) + "（-1 未触发；0 左侧完成；100=右侧提醒，101=右侧删除）")
+			view.secondary("Last triggered action code: " + str(_swipe_last) + " (-1 none; 0 left done; 100=right remind, 101=right delete)")
 
 		"toc":
 			view.row_begin({"width": 580, "gap": 20, "align": "start"})
 			view.scroll_begin({"id": "demo_fb_toc_scroll", "width": 380, "height": 260, "pad": 6, "gap": 6})
 			var sections = [
-				["intro", "快速开始", "安装扩展后在项目中创建 CuiView 节点，即可在帧回调里使用立即模式 API 声明界面。所有组件都围绕轻量上下文指针构建，无需手动 new 控件对象。"],
-				["layout", "布局系统", "行、列、网格与层叠盒模型支持固定像素、自适应 fit 与剩余填充 grow。配合弹性盒伸缩比例可以实现响应式桌面面板与工具栏。"],
-				["theme", "主题与色彩", "内置明暗两套主题与强调色板，支持通过 token 名引用颜色。修改主题后所有控件自动平滑过渡背景、边框与文字颜色。"],
-				["input", "输入与焦点", "键盘 Tab 导航、鼠标捕获、文本输入法（IME）候选框定位均已内建。焦点环仅在键盘导航时显示，保持鼠标点击界面干净。"],
-				["anim", "动画系统", "弹簧动画与补间曲线内置于核心，控件尺寸折叠、圆环进度和数字滚动都共享统一的时间步长与 reduced motion 无障碍降级。"],
+				["intro", "Quick Start", "Create a CuiView node in your project after installing the extension to declare UI with immediate-mode APIs inside frame callbacks. All widgets are built around a lightweight context pointer with no manual widget allocation."],
+				["layout", "Layout System", "Row, column, grid, and layer box models support fixed pixels, intrinsic fit, and remaining grow. Combined with flex stretch ratios, they build responsive desktop panels and toolbars."],
+				["theme", "Themes & Colors", "Built-in light and dark themes with accent palettes and color references by token name. Changing the theme smoothly transitions backgrounds, borders, and text colors across all widgets."],
+				["input", "Input & Focus", "Keyboard Tab navigation, mouse capture, and IME candidate window positioning for text input are built in. Focus rings appear only during keyboard navigation, keeping mouse-driven UI clean."],
+				["anim", "Animation System", "Spring physics and easing curves are built into the core. Widget size collapse, ring progress, and rolling digits share a unified time step and reduced-motion accessibility fallback."],
 			]
 			for s in sections:
 				view.cui_call("toc_anchor", [s[0]])
@@ -864,39 +864,39 @@ func preview(page_id: String, view) -> void:
 				view.text(s[2] + s[2].substr(0, 20), {"width": 350, "size": 13})
 			view.scroll_end()
 			var toc_items = [
-				{"title": "快速开始", "anchor": "intro", "level": 0},
-				{"title": "布局系统", "anchor": "layout", "level": 0},
-				{"title": "弹性尺寸", "anchor": "layout", "level": 1},
-				{"title": "主题与色彩", "anchor": "theme", "level": 0},
-				{"title": "输入与焦点", "anchor": "input", "level": 0},
-				{"title": "动画系统", "anchor": "anim", "level": 0},
+				{"title": "Quick Start", "anchor": "intro", "level": 0},
+				{"title": "Layout System", "anchor": "layout", "level": 0},
+				{"title": "Flexible Sizing", "anchor": "layout", "level": 1},
+				{"title": "Themes & Colors", "anchor": "theme", "level": 0},
+				{"title": "Input & Focus", "anchor": "input", "level": 0},
+				{"title": "Animation System", "anchor": "anim", "level": 0},
 			]
 			var active = int(view.cui_call("toc", ["demo_fb_toc_scroll", toc_items]))
 			view.column_begin({"width": 130, "gap": 8})
-			view.secondary("当前激活\n下标：" + str(active))
-			view.muted("滚动左侧或点击右侧目录试试")
+			view.secondary("Active\nindex: " + str(active))
+			view.muted("Try scrolling left or clicking the TOC on the right")
 			view.column_end()
 			view.row_end()
 
 		"user_menu":
 			view.row_begin({"width": 560, "gap": 30, "align": "start"})
 			view.box_begin({"width": 270})
-			var opened = view.cui_call("user_menu_begin", ["林小满", {"detail": "xiaoman@example.com", "status": "online", "placement": "bottom", "width": 248}])
+			var opened = view.cui_call("user_menu_begin", ["Lin Xiaoman", {"detail": "xiaoman@example.com", "status": "online", "placement": "bottom", "width": 248}])
 			if opened:
-				view.button("个人资料###um_p1", {"variant": "ghost", "icon": "user", "width": "fill"})
-				view.button("偏好设置###um_p2", {"variant": "ghost", "icon": "settings", "width": "fill"})
+				view.button("Profile###um_p1", {"variant": "ghost", "icon": "user", "width": "fill"})
+				view.button("Preferences###um_p2", {"variant": "ghost", "icon": "settings", "width": "fill"})
 				view.separator()
-				view.button("退出登录###um_p3", {"variant": "ghost", "icon": "log_out", "width": "fill"})
+				view.button("Sign Out###um_p3", {"variant": "ghost", "icon": "log_out", "width": "fill"})
 			view.cui_call("user_menu_end", [])
 			view.box_end()
 			var opened2 = view.cui_call("user_menu_begin", ["Admin", {"compact": true, "placement": "bottom_end", "width": 220}])
 			if opened2:
-				view.button("切换账号###um_c1", {"variant": "ghost", "width": "fill"})
-				view.button("退出###um_c2", {"variant": "ghost", "width": "fill"})
+				view.button("Switch Account###um_c1", {"variant": "ghost", "width": "fill"})
+				view.button("Log Out###um_c2", {"variant": "ghost", "width": "fill"})
 			view.cui_call("user_menu_end", [])
 			view.column_begin({"width": 200, "gap": 6})
-			view.secondary("左侧：完整姓名触发器\n右侧：compact 纯头像")
-			view.muted("点击头像或姓名行弹出菜单（菜单展开时才压入 begin/end 作用域）")
+			view.secondary("Left: full name trigger\nRight: compact avatar-only")
+			view.muted("Click avatar or name row to open menu (begin/end scope pushed only while menu is expanded)")
 			view.column_end()
 			view.row_end()
 
@@ -906,23 +906,23 @@ func preview(page_id: String, view) -> void:
 			var def1 = 1 if view.is_dark_mode() else 0
 			var r1 = view.cui_call("theme_switcher", [def1, true, "theme_switcher:mode_a"])
 			view.column_begin({"gap": 2})
-			view.secondary("含系统模式（3 段）当前 mode=" + str(r1["mode"]))
-			view.muted("0=浅色  1=深色  2=跟随系统（系统深色当前为 " + str(DisplayServer.is_dark_mode()) + "）")
+			view.secondary("With system mode (3 segments), current mode=" + str(r1["mode"]))
+			view.muted("0=Light  1=Dark  2=System (system dark currently " + str(DisplayServer.is_dark_mode()) + ")")
 			view.column_end()
 			view.row_end()
 			view.row_begin({"width": "fill", "gap": 18, "align": "center"})
 			var r2 = view.cui_call("theme_switcher", [def1, false, "theme_switcher:mode_b"])
 			view.column_begin({"gap": 2})
-			view.secondary("仅明暗（2 段）当前 mode=" + str(r2["mode"]))
-			view.muted("不含显示器图标；点击立即切换当前 CuiView 主题")
+			view.secondary("Light/dark only (2 segments), current mode=" + str(r2["mode"]))
+			view.muted("No monitor icon; clicking switches the current CuiView theme immediately")
 			view.column_end()
 			view.row_end()
-			view.muted("当前视图解析后的 dark_mode = " + str(view.is_dark_mode()) + "。两个实例状态键与节点 ID 独立；非跟随系统模式下明暗主题随 CUI 全局主题同步。")
+			view.muted("Resolved dark_mode of current view = " + str(view.is_dark_mode()) + ". Both instances have independent state keys and node IDs; outside system mode, light/dark syncs with the global CUI theme.")
 			view.column_end()
 
 		"theme_toggle":
 			view.row_begin({"width": 560, "gap": 18, "align": "center"})
 			var clicked = view.cui_call("theme_toggle", [])
-			view.heading("当前为" + ("深色" if view.is_dark_mode() else "浅色") + "主题", 3)
+			view.heading("Current Theme: " + ("Dark" if view.is_dark_mode() else "Light"), 3)
 			view.row_end()
-			view.secondary("点击太阳/月亮图标按钮会在明暗主题间做形变切换，本次点击返回：" + str(clicked))
+			view.secondary("Click the sun/moon icon button to morph between light and dark themes; click result this time: " + str(clicked))

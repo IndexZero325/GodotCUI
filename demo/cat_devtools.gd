@@ -1,31 +1,31 @@
 extends RefCounted
 
 func category_name() -> String:
-	return "开发者工具"
+	return "Developer Tools"
 
 func items() -> Array:
 	return [
-		{"id": "api_explorer", "cat": "开发者工具", "title": "API 端点浏览器 api_explorer", "method": "api_explorer", "brief": "按标签分组的 REST 接口目录与参数详情", "methods": ["api_explorer"]},
-		{"id": "blame", "cat": "开发者工具", "title": "Git Blame 溯源 blame", "method": "blame", "brief": "代码行级提交归属与提交块悬停信息", "methods": ["blame"]},
-		{"id": "commit_graph", "cat": "开发者工具", "title": "提交分支图 commit_graph", "method": "commit_graph", "brief": "分支泳道、合并线与提交列表", "methods": ["commit_graph"]},
-		{"id": "event_track", "cat": "开发者工具", "title": "时间点轨道 event_track", "method": "event_track", "brief": "可增删拖拽的时间标记点轨道", "methods": ["event_track"]},
-		{"id": "feature_flags", "cat": "开发者工具", "title": "特性开关矩阵 feature_flags", "method": "feature_flags", "brief": "多环境开关、灰度比例与过滤", "methods": ["feature_flags"]},
-		{"id": "format_bar", "cat": "开发者工具", "title": "文本格式工具条 format_bar", "method": "format_bar", "brief": "颜色、粗体、样式、对齐与列表浮动条", "methods": ["format_bar"]},
-		{"id": "graph_view", "cat": "开发者工具", "title": "依赖关系图 graph_view", "method": "graph_view", "brief": "自动分层节点与带标签连线", "methods": ["graph_view"]},
-		{"id": "keymap", "cat": "开发者工具", "title": "键盘快捷键图 keymap", "method": "keymap", "brief": "可视化键盘按键绑定与冲突检测", "methods": ["keymap"]},
-		{"id": "pipeline", "cat": "开发者工具", "title": "CI 流水线 pipeline", "method": "pipeline", "brief": "阶段与作业状态、耗时及选中联动", "methods": ["pipeline"]},
-		{"id": "problems", "cat": "开发者工具", "title": "问题诊断列表 problems", "method": "problems", "brief": "编译器/静态检查诊断分组与严重级过滤", "methods": ["problems"]},
-		{"id": "query_builder", "cat": "开发者工具", "title": "可视化查询构造 query_builder", "method": "query_builder", "brief": "嵌套条件组规则编辑及文本/匹配计算", "methods": ["query_builder", "query_match", "query_text", "query_op_name"]},
-		{"id": "regex_tester", "cat": "开发者工具", "title": "正则测试器 regex_tester", "method": "regex_tester", "brief": "正则匹配高亮计数与纯函数 regex_search", "methods": ["regex_tester", "regex_search"]},
-		{"id": "request_bar", "cat": "开发者工具", "title": "HTTP 请求栏 request_bar", "method": "request_bar", "brief": "请求方法、URL 输入与发送/取消按钮", "methods": ["request_bar"]},
-		{"id": "response_status", "cat": "开发者工具", "title": "响应状态行 response_status", "method": "response_status", "brief": "状态码徽章、耗时与传输大小一行摘要", "methods": ["response_status"]},
-		{"id": "response_actions", "cat": "开发者工具", "title": "回答操作条 response_actions", "method": "response_actions", "brief": "复制、重新生成、点赞点踩与分享", "methods": ["response_actions"]},
-		{"id": "schedule_picker", "cat": "开发者工具", "title": "定时计划选择 schedule_picker", "method": "schedule_picker", "brief": "Cron 可视化编辑、下次执行预览", "methods": ["schedule_picker"]},
-		{"id": "stack_trace", "cat": "开发者工具", "title": "堆栈跟踪 stack_trace", "method": "stack_trace", "brief": "异常堆栈帧、内嵌源码与库帧折叠", "methods": ["stack_trace"]},
-		{"id": "test_explorer", "cat": "开发者工具", "title": "测试资源管理器 test_explorer", "method": "test_explorer", "brief": "测试套件树、运行结果统计与运行按钮", "methods": ["test_explorer"]},
-		{"id": "trace_view", "cat": "开发者工具", "title": "性能追踪视图 trace_view", "method": "trace_view", "brief": "多泳道 span 时间轴、依赖连线与标记", "methods": ["trace_view", "trace_sort", "trace_span_rect"]},
-		{"id": "cron_tools", "cat": "开发者工具", "title": "Cron 描述与下次运行 cron_describe", "method": "cron_describe", "brief": "Cron 自然语言描述与下次触发时间计算", "methods": ["cron_describe", "cron_next"]},
-		{"id": "url_tools", "cat": "开发者工具", "title": "URL 参数工具 url_params", "method": "url_params", "brief": "URL 查询参数解析与重新编码拼装", "methods": ["url_params", "url_set_params"]},
+		{"id": "api_explorer", "cat": "Developer Tools", "title": "API Explorer", "method": "api_explorer", "brief": "REST endpoint catalog grouped by tag with parameter details", "methods": ["api_explorer"]},
+		{"id": "blame", "cat": "Developer Tools", "title": "Git Blame", "method": "blame", "brief": "Line-level commit attribution with commit block hover details", "methods": ["blame"]},
+		{"id": "commit_graph", "cat": "Developer Tools", "title": "Commit Graph", "method": "commit_graph", "brief": "Branch lanes, merge lines, and commit list", "methods": ["commit_graph"]},
+		{"id": "event_track", "cat": "Developer Tools", "title": "Event Track", "method": "event_track", "brief": "Timeline track with addable, draggable, and removable markers", "methods": ["event_track"]},
+		{"id": "feature_flags", "cat": "Developer Tools", "title": "Feature Flags", "method": "feature_flags", "brief": "Multi-environment toggles, rollout percentages, and filtering", "methods": ["feature_flags"]},
+		{"id": "format_bar", "cat": "Developer Tools", "title": "Format Bar", "method": "format_bar", "brief": "Floating bar for color, bold, styles, alignment, and lists", "methods": ["format_bar"]},
+		{"id": "graph_view", "cat": "Developer Tools", "title": "Dependency Graph", "method": "graph_view", "brief": "Auto-layered nodes with labeled edges", "methods": ["graph_view"]},
+		{"id": "keymap", "cat": "Developer Tools", "title": "Keymap", "method": "keymap", "brief": "Visual keyboard bindings with conflict detection", "methods": ["keymap"]},
+		{"id": "pipeline", "cat": "Developer Tools", "title": "CI Pipeline", "method": "pipeline", "brief": "Stage and job status, duration, and selection sync", "methods": ["pipeline"]},
+		{"id": "problems", "cat": "Developer Tools", "title": "Problems", "method": "problems", "brief": "Compiler and linter diagnostics grouped with severity filters", "methods": ["problems"]},
+		{"id": "query_builder", "cat": "Developer Tools", "title": "Query Builder", "method": "query_builder", "brief": "Nested condition group editing with text and match evaluation", "methods": ["query_builder", "query_match", "query_text", "query_op_name"]},
+		{"id": "regex_tester", "cat": "Developer Tools", "title": "Regex Tester", "method": "regex_tester", "brief": "Regex match highlighting, match count, and pure regex_search function", "methods": ["regex_tester", "regex_search"]},
+		{"id": "request_bar", "cat": "Developer Tools", "title": "Request Bar", "method": "request_bar", "brief": "Request method, URL input, and Send/Cancel buttons", "methods": ["request_bar"]},
+		{"id": "response_status", "cat": "Developer Tools", "title": "Response Status", "method": "response_status", "brief": "Single-line summary of status badge, latency, and payload size", "methods": ["response_status"]},
+		{"id": "response_actions", "cat": "Developer Tools", "title": "Response Actions", "method": "response_actions", "brief": "Copy, regenerate, thumbs up/down, and share", "methods": ["response_actions"]},
+		{"id": "schedule_picker", "cat": "Developer Tools", "title": "Schedule Picker", "method": "schedule_picker", "brief": "Visual Cron editor with upcoming run preview", "methods": ["schedule_picker"]},
+		{"id": "stack_trace", "cat": "Developer Tools", "title": "Stack Trace", "method": "stack_trace", "brief": "Exception stack frames, inline source, and collapsed library frames", "methods": ["stack_trace"]},
+		{"id": "test_explorer", "cat": "Developer Tools", "title": "Test Explorer", "method": "test_explorer", "brief": "Test suite tree, result counts, and run buttons", "methods": ["test_explorer"]},
+		{"id": "trace_view", "cat": "Developer Tools", "title": "Trace View", "method": "trace_view", "brief": "Multi-lane span timeline with dependency links and markers", "methods": ["trace_view", "trace_sort", "trace_span_rect"]},
+		{"id": "cron_tools", "cat": "Developer Tools", "title": "Cron Tools", "method": "cron_describe", "brief": "Cron natural-language description and next run calculation", "methods": ["cron_describe", "cron_next"]},
+		{"id": "url_tools", "cat": "Developer Tools", "title": "URL Tools", "method": "url_params", "brief": "URL query parameter parsing and re-encoded serialization", "methods": ["url_params", "url_set_params"]},
 	]
 
 func docs() -> Dictionary:
@@ -38,29 +38,29 @@ func docs() -> Dictionary:
 func _docs_part1() -> Dictionary:
 	return {
 		"api_explorer": {
-			"intro": "API 浏览器 api_explorer 将 REST 接口按 tag 分组展示，提供搜索过滤、方法颜色徽章、弃用标记以及展开后的参数列表（位置、类型、必填星号与说明）。选中下标默认由组件内部维护，也可通过 opts.selected 指定初始值并由封装层持久保存。点击 Try it 按钮会在结果中返回 try_it 下标。",
+			"intro": "API Explorer displays REST endpoints grouped by tag, with search filtering, method color badges, deprecated markers, and an expanded parameter list (location, type, required asterisk, and description). The selected index is maintained internally by default; opts.selected can set the initial value and is persisted by the wrapper. Clicking Try it returns the endpoint index in try_it.",
 			"code": """var eps = [
-    {"method": "GET", "path": "/users/{id}", "summary": "获取单个用户资料", "tag": "Users", "params": [
-        {"name": "id", "in": "path", "type": "string", "required": true, "description": "用户唯一 ID"}
+    {"method": "GET", "path": "/users/{id}", "summary": "Fetch a single user profile", "tag": "Users", "params": [
+        {"name": "id", "in": "path", "type": "string", "required": true, "description": "Unique user ID"}
     ]},
-    {"method": "POST", "path": "/users", "summary": "创建新用户", "tag": "Users", "params": [
+    {"method": "POST", "path": "/users", "summary": "Create a new user", "tag": "Users", "params": [
         {"name": "email", "in": "body", "type": "string", "required": true}
     ]},
-    {"method": "GET", "path": "/health", "summary": "健康检查（旧版）", "tag": "System", "deprecated": true}
+    {"method": "GET", "path": "/health", "summary": "Health check (legacy)", "tag": "System", "deprecated": true}
 ]
 var r = cui_call("api_explorer", ["api1", eps, {"width": 560, "selected": 0}])
 print(r.selected, r.try_it)""",
 			"opts": [
-				["args[0] (id)", "组件唯一 id 字符串"],
-				["args[1] (endpoints)", "接口数组 [{method, path, summary?, tag?, deprecated?, params?}]；params 元素为 {name, in: \"path\"/\"query\"/\"header\"/\"body\", type, required?, description?}"],
-				["opts.width", "宽度 cui_size（数值、\"fill\" 等），默认 fill"],
-				["opts.height", "高度点数：0 自动适应内容（默认），负值 fill，正数固定像素"],
-				["opts.selected", "初始选中接口下标（默认 -1 表示未选中），状态保存在 C++ `<id>:selected`"],
-				["返回值", "Dictionary：{selected: 当前选中下标或 -1, try_it: 本帧点击 Try it 的接口下标或 -1}"],
+				["args[0] (id)", "Unique component id string"],
+				["args[1] (endpoints)", "Endpoint array [{method, path, summary?, tag?, deprecated?, params?}]; each params item is {name, in: \"path\"/\"query\"/\"header\"/\"body\", type, required?, description?}"],
+				["opts.width", "Width cui_size (number, \"fill\", etc.), default fill"],
+				["opts.height", "Height in points: 0 fits content (default), negative fills, positive sets fixed pixels"],
+				["opts.selected", "Initial selected endpoint index (-1 by default for none); state stored in C++ at `<id>:selected`"],
+				["Returns", "Dictionary: {selected: current selected index or -1, try_it: endpoint index where Try it was clicked this frame or -1}"],
 			],
 		},
 		"blame": {
-			"intro": "blame 为一段代码逐行绘制版本归属侧栏，相邻属于同一提交的行合并为一个块，显示作者、提交短哈希与时间年龄。支持代码语法高亮（opts.lang），悬停块显示提交摘要，点击侧栏块返回对应 commit 下标。行数组 lines 与提交下标数组 line_commit 一一对应。",
+			"intro": "blame draws a version attribution gutter for a code snippet, merging adjacent lines from the same commit into one block showing author, short commit hash, and age. Supports syntax highlighting (opts.lang); hovering a block shows the commit summary, and clicking a gutter block returns the commit index. The lines and line_commit arrays correspond one-to-one.",
 			"code": """var lines = ["int add(int a, int b) {", "    return a + b;", "}"]
 var line_commit = [0, 1, 0]
 var commits = [
@@ -70,18 +70,18 @@ var commits = [
 var r = cui_call("blame", ["bl1", lines, line_commit, commits, {"width": 560, "lang": "c", "now": 1735689600}])
 print(r.clicked, r.hovered)""",
 			"opts": [
-				["args[0] (id)", "组件唯一 id 字符串"],
-				["args[1] (lines)", "源代码行字符串数组（也支持 PackedStringArray）"],
-				["args[2] (line_commit)", "与 lines 等长的整数数组，每行对应 commits 中的下标；缺省元素补 0"],
-				["args[3] (commits)", "提交数组 [{hash, author, summary, time}]，time 为 Unix 秒时间戳"],
-				["opts.width / opts.height", "宽度 cui_size 与高度点数（默认 360，负值 fill）"],
-				["opts.lang", "语法高亮语言，如 \"c\"、\"cpp\"、\"python\"、\"js\"，不传则纯文本"],
-				["opts.now / opts.first_line", "计算年龄的基准 Unix 秒（0 用系统时钟）；首行行号（默认 1）"],
-				["返回值", "Dictionary：{clicked: 本帧点击的 commit 下标或 -1, hovered: 悬停的 commit 下标或 -1}"],
+				["args[0] (id)", "Unique component id string"],
+				["args[1] (lines)", "Source code line strings (PackedStringArray also supported)"],
+				["args[2] (line_commit)", "Integer array matching the lines length with a commits index per line; missing entries default to 0"],
+				["args[3] (commits)", "Commit array [{hash, author, summary, time}], where time is a Unix timestamp in seconds"],
+				["opts.width / opts.height", "Width cui_size and height in points (default 360, negative fills)"],
+				["opts.lang", "Syntax highlighting language such as \"c\", \"cpp\", \"python\", \"js\"; plain text if omitted"],
+				["opts.now / opts.first_line", "Reference Unix time in seconds for age calculation (0 uses system clock); first line number (default 1)"],
+				["Returns", "Dictionary: {clicked: commit index clicked this frame or -1, hovered: hovered commit index or -1}"],
 			],
 		},
 		"commit_graph": {
-			"intro": "commit_graph 绘制版本历史分支图：左侧为彩色分支泳道与连线，右侧列出提交说明、作者、时间以及 refs 标签（如 main、tag）。commits 按从新到旧的顺序传入，parent 指定父提交在该数组中的行下标（最多 2 个父行，可表现合并节点）。支持点击、双击/Enter 激活与键盘上下选择。",
+			"intro": "commit_graph draws a version history branch graph: colored branch lanes and edges on the left, with commit messages, authors, dates, and refs labels (such as main and tags) on the right. Pass commits from newest to oldest; parent gives parent row indices in that array (up to 2 parent rows for merge nodes). Supports click, double-click/Enter activation, and Up/Down keyboard selection.",
 			"code": """var commits = [
     {"hash": "111aaa", "message": "release: v1.3", "author": "Lin", "date": "1h ago", "refs": "main, tag: v1.3", "parent": [1]},
     {"hash": "222bbb", "message": "merge feature/login", "author": "Chen", "date": "3h ago", "refs": "", "parent": [3, 2]},
@@ -92,68 +92,68 @@ print(r.clicked, r.hovered)""",
 var r = cui_call("commit_graph", ["cg1", commits, {"width": 560, "height": 230}])
 print(r.clicked, r.activated, r.selected)""",
 			"opts": [
-				["args[0] (id)", "组件唯一 id 字符串"],
-				["args[1] (commits)", "提交数组 [{hash, message, author?, date?, refs?, parent?: [p0, p1]}]；parent 为父提交行下标，省略或 -1 表示无"],
-				["opts.width / opts.height", "宽度 cui_size 与高度点数（默认 320，负值 fill）"],
-				["opts.selected", "初始选中行下标（默认 -1），封装层按 `<id>:selected` 持久保存"],
-				["返回值", "Dictionary：{clicked: 单击行或 -1, activated: 双击/Enter 行或 -1, hovered: 悬停行或 -1, selected: 当前选中行}"]
+				["args[0] (id)", "Unique component id string"],
+				["args[1] (commits)", "Commit array [{hash, message, author?, date?, refs?, parent?: [p0, p1]}]; parent holds parent row indices, omitted or -1 for none"],
+				["opts.width / opts.height", "Width cui_size and height in points (default 320, negative fills)"],
+				["opts.selected", "Initial selected row index (default -1), persisted by the wrapper at `<id>:selected`"],
+				["Returns", "Dictionary: {clicked: clicked row or -1, activated: double-clicked/Enter row or -1, hovered: hovered row or -1, selected: current selected row}"]
 			],
 		},
 		"event_track": {
-			"intro": "event_track 在一条时间轴上绘制一组时间点圆点，适合标注事件、部署、异常发生时刻。用户可点击空白处添加点（受 no_add 控制）、拖动移动点、双击或按 Delete 移除点（受 no_remove 控制）。时间点数组由封装层按 id 在 C++ 侧跨帧持久保存，返回值 times 与 count 反映最新结果。",
+			"intro": "event_track draws a set of time-point dots on a timeline, suitable for marking events, deployments, and incidents. Users can click empty space to add a point (controlled by no_add), drag points to move them, and double-click or press Delete to remove points (controlled by no_remove). The time array is persisted across frames in C++ by the wrapper keyed by id; the returned times and count reflect the latest state.",
 			"code": """var r = cui_call("event_track", ["et1", [8, 15, 23, 41, 67, 88], 64, 0, 120, {"width": 560, "step": 1, "format": "%.0f"}])
 if r.changed:
     print("times=", r.times, "added=", r.added, "removed=", r.removed)""",
 			"opts": [
-				["args[0] (id)", "组件唯一 id 字符串；时间缓冲保存在 C++ 内部，同一 id 跨帧共享"],
-				["args[1] (times)", "初始时间数值数组（仅首次创建时读取，除非 opts.reset=true）"],
-				["args[2] (capacity)", "最多可容纳的时间点数量（默认 64，不小于初始数量）"],
-				["args[3] / args[4] (min, max)", "轨道数值范围 min 与 max"],
-				["opts.width / opts.step", "宽度 cui_size 与吸附步长（0 不吸附，默认 0）"],
-				["opts.units / opts.format / opts.label_step", "刻度单位 \"number\" 或 \"hours\"（0/1）、标签格式（默认 \"%.0f\"）与标签间距（0 自动）"],
-				["opts.no_add / no_remove / no_axis", "禁止添加、禁止删除、隐藏底部刻度轴"],
-				["opts.selected / opts.reset", "初始选中点下标（状态键 `<id>:selected`）；reset=true 时按 args[1] 重建缓冲"],
-				["返回值", "Dictionary：{changed, added, removed, selected, dragging, count, times: 当前全部时间值数组}"],
+				["args[0] (id)", "Unique component id string; the time buffer is stored internally in C++ and shared across frames for the same id"],
+				["args[1] (times)", "Initial time value array (read only on first creation unless opts.reset=true)"],
+				["args[2] (capacity)", "Maximum number of time points (default 64, at least the initial count)"],
+				["args[3] / args[4] (min, max)", "Track value range min and max"],
+				["opts.width / opts.step", "Width cui_size and snap step (0 disables snapping, default 0)"],
+				["opts.units / opts.format / opts.label_step", "Tick units \"number\" or \"hours\" (0/1), label format (default \"%.0f\") and label spacing (0 for auto)"],
+				["opts.no_add / no_remove / no_axis", "Disable adding points, disable removing points, and hide the bottom axis"],
+				["opts.selected / opts.reset", "Initial selected point index (state key `<id>:selected`); reset=true rebuilds the buffer from args[1]"],
+				["Returns", "Dictionary: {changed, added, removed, selected, dragging, count, times: array of all current time values}"],
 			],
 		},
 		"feature_flags": {
-			"intro": "feature_flags 以表格形式管理一组特性开关在多个部署环境（如 dev、staging、prod）中的开启状态。每个环境一列开关，开启后可通过弹出面板调整灰度发布百分比 rollout；顶部输入框按 key 或 description 过滤。开关与比例数据在封装层持久保存并原地更新。",
+			"intro": "feature_flags manages a set of feature toggles across multiple deployment environments (such as dev, staging, and prod) in a table. Each environment gets a column of switches; once enabled, the rollout percentage can be adjusted in a popup panel. The top input filters by key or description. Toggle and rollout data are persisted by the wrapper and updated in place.",
 			"code": """var flags = [
-    {"key": "new_checkout", "description": "新版结账流程", "on": [true, true, false], "rollout": [100, 50, 0]},
-    {"key": "dark_mode_v2", "description": "新版深色主题", "on": true, "rollout": 25},
-    {"key": "ai_autofill", "description": "AI 自动填充表单", "on": [false, true, true], "rollout": [0, 100, 100]}
+    {"key": "new_checkout", "description": "New checkout flow", "on": [true, true, false], "rollout": [100, 50, 0]},
+    {"key": "dark_mode_v2", "description": "New dark theme", "on": true, "rollout": 25},
+    {"key": "ai_autofill", "description": "AI form autofill", "on": [false, true, true], "rollout": [0, 100, 100]}
 ]
-var r = cui_call("feature_flags", ["ff1", flags, ["开发", "预发", "生产"], {"width": 560}])
+var r = cui_call("feature_flags", ["ff1", flags, ["Dev", "Staging", "Prod"], {"width": 560}])
 print(r.flag, r.env, r.states)""",
 			"opts": [
-				["args[0] (id)", "组件唯一 id 字符串"],
-				["args[1] (flags)", "开关数组 [{key, description, on: bool 或 bool 数组, rollout: int 或 int 数组(0..100)}]；修改在 C++ 侧持久化"],
-				["args[2] (envs)", "环境名称字符串数组，顺序对应 on/rollout 下标，最多 8 个"],
-				["opts.width / opts.height", "宽度 cui_size 与高度点数（0 自动适应）"],
-				["opts.reset", "为 true 时用 args[1] 重置所有开关和 rollout 状态"],
-				["返回值", "Dictionary：{flag: 本帧变更的开关下标或 -1, env: 变更的环境列或 -1, states: 全部开关当前 {key, on, rollout} 快照数组}"],
+				["args[0] (id)", "Unique component id string"],
+				["args[1] (flags)", "Flag array [{key, description, on: bool or bool array, rollout: int or int array (0..100)}]; changes are persisted on the C++ side"],
+				["args[2] (envs)", "Environment name strings ordered to match on/rollout indices, up to 8"],
+				["opts.width / opts.height", "Width cui_size and height in points (0 fits content automatically)"],
+				["opts.reset", "When true, resets all toggle and rollout states from args[1]"],
+				["Returns", "Dictionary: {flag: changed flag index this frame or -1, env: changed environment column or -1, states: snapshot array of current {key, on, rollout} for all flags}"],
 			],
 		},
 		"format_bar": {
-			"intro": "format_bar 是一条富文本选区格式浮动样式工具条（悬浮药丸外观、行内布局），包含文字颜色网格、粗体、下划线、链接、文字样式菜单（Header/Title/Subtitle/Normal 或自定义 styles）、字号读数、对齐与列表弹出选择、删除确认以及更多菜单按钮。格式结构体在封装层内持久持有并被原地修改，flags 按位报告本帧动作。",
+			"intro": "format_bar is a floating style toolbar for rich-text selection formatting (pill-shaped floating bar with inline layout), containing a text color grid, bold, underline, link, a text style menu (Header/Title/Subtitle/Normal or custom styles), font size readout, alignment and list popups, delete confirmation, and a more menu button. The format struct is held persistently by the wrapper and modified in place; flags reports actions triggered in the current frame as a bitmask.",
 			"code": """var r = cui_call("format_bar", ["fmt1", {"style": 3, "size": 16, "footer_keys": ""}])
 if r.changed:
-    print("新格式: ", r.format)
+    print("New format: ", r.format)
 if r.link_clicked:
-    print("点击了链接按钮")""",
+    print("Link button clicked")""",
 			"opts": [
-				["args[0] (id)", "组件唯一 id 字符串"],
-				["args[1] (opts)", "选项 Dictionary（无单独 format 参数，格式状态内部持久持有）"],
-				["opts.format / style / size / bold", "首次创建时的初始格式（{color, bold, underline, link, style, size, align, list}）或顶层 style/size/bold 快捷键；默认 style=0, size=44"],
-				["opts.styles", "自定义样式数组 [{name, size, preview_size?, font?}]；不传用内置 4 种样式"],
-				["opts.colors", "颜色 tone 数组（如 [\"neutral\", \"rose\", \"danger\", \"accent\"]）；不传用内置 8 色"],
-				["opts.footer / footer_keys / delete_question", "样式菜单底部说明文字、右侧快捷键提示（\"\" 隐藏）、删除确认问题"],
-				["opts.no_delete / opts.no_more / opts.reset_format", "隐藏删除按钮、隐藏 \"...\" 按钮；reset_format=true 用初始 opts 重建格式状态"],
-				["返回值", "Dictionary：{flags: int 位掩码(CUI_FORMAT_CHANGED=1, LINK=2, DELETE=4, MORE=8), changed, link_clicked, delete_confirmed, more_clicked, format: {color, bold, underline, link, style, size, align, list}}"],
+				["args[0] (id)", "Unique component id string"],
+				["args[1] (opts)", "Options Dictionary (no separate format argument; format state is persisted internally)"],
+				["opts.format / style / size / bold", "Initial format on creation ({color, bold, underline, link, style, size, align, list}) or top-level style/size/bold shortcuts; default style=0, size=44"],
+				["opts.styles", "Custom style array [{name, size, preview_size?, font?}]; omit to use the 4 built-in styles"],
+				["opts.colors", "Color tone array (such as [\"neutral\", \"rose\", \"danger\", \"accent\"]); omit to use the 8 built-in colors"],
+				["opts.footer / footer_keys / delete_question", "Footer text at the bottom of the style menu, right-aligned shortcut hint (\"\" hides it), and delete confirmation question"],
+				["opts.no_delete / opts.no_more / opts.reset_format", "Hide delete button and hide \"...\" button; reset_format=true rebuilds format state from initial opts"],
+				["Returns", "Dictionary: {flags: int bitmask (CUI_FORMAT_CHANGED=1, LINK=2, DELETE=4, MORE=8), changed, link_clicked, delete_confirmed, more_clicked, format: {color, bold, underline, link, style, size, align, list}}"],
 			],
 		},
 		"graph_view": {
-			"intro": "graph_view 绘制自动分层的依赖关系图（如模块依赖、任务 DAG），节点带标题、可选副标题 detail 与主题色调 tone，连线支持箭头、中点标签、实线/虚线/点线样式及粗细倍数。默认从左向右分层，top_down=true 改为从上到下；支持拖拽平移、缩放、点击与双击选择。",
+			"intro": "graph_view draws an automatically layered dependency graph (such as module dependencies or a task DAG). Nodes have a title, optional detail subtitle, and theme tone; edges support arrows, midpoint labels, solid/dashed/dotted styles, and width multipliers. Layout flows left to right by default, or top to bottom with top_down=true; supports panning by dragging, zooming, click, and double-click selection.",
 			"code": """var nodes = [
     {"label": "API Gateway", "detail": "entry", "tone": "accent"},
     {"label": "Auth Service", "detail": "go", "tone": "info"},
@@ -169,38 +169,38 @@ var edges = [
 var r = cui_call("graph_view", ["gv1", nodes, edges, {"width": 560, "height": 280}])
 print(r.clicked, r.selected)""",
 			"opts": [
-				["args[0] (id)", "组件唯一 id 字符串"],
-				["args[1] (nodes)", "节点数组 [{label, detail?, tone?}]，tone 支持主题色调名或 0..8 整数"],
-				["args[2] (edges)", "连线数组 [{from, to, weight?, label?, style?, tone?}]；weight 为线宽倍数(0 视为 1)，style 为 \"solid\"/\"dashed\"/\"dotted\""],
-				["opts.width / opts.height", "宽度 cui_size 与高度点数（默认 360）"],
-				["opts.top_down", "为 true 时图层从上到下堆叠，默认 false 从左到右"],
-				["opts.selected / opts.plain", "初始选中节点下标（持久键 `<id>:selected`）；plain=true 去掉外框背景与边框"],
-				["返回值", "Dictionary：{clicked: 单击节点或 -1, activated: 双击/Enter 节点或 -1, hovered: 悬停节点或 -1, selected: 当前选中节点}"]
+				["args[0] (id)", "Unique component id string"],
+				["args[1] (nodes)", "Node array [{label, detail?, tone?}]; tone accepts a theme tone name or an integer 0..8"],
+				["args[2] (edges)", "Edge array [{from, to, weight?, label?, style?, tone?}]; weight is the stroke width multiplier (0 treated as 1) and style is \"solid\"/\"dashed\"/\"dotted\""],
+				["opts.width / opts.height", "Width cui_size and height in points (default 360)"],
+				["opts.top_down", "When true, layers stack top to bottom; default false lays out left to right"],
+				["opts.selected / opts.plain", "Initial selected node index (persistent key `<id>:selected`); plain=true removes the outer background and border"],
+				["Returns", "Dictionary: {clicked: clicked node or -1, activated: double-clicked/Enter node or -1, hovered: hovered node or -1, selected: current selected node}"]
 			],
 		},
 		"keymap": {
-			"intro": "keymap 绘制一块交互式键盘，将快捷键绑定显示在对应按键帽上，顶部有修饰键（Shift/Ctrl/Alt/Super）切换按钮和分类图例。点击修饰键或按下实体键盘修饰键可切换显示的修饰键组合；绑定中出现重复组合会累计到 conflicts。返回的 clicked 为按键枚举值（CUI_KEY_*）。",
+			"intro": "keymap draws an interactive keyboard displaying shortcut bindings on their keycaps, with modifier toggle buttons (Shift/Ctrl/Alt/Super) and a category legend at the top. Clicking a modifier button or pressing a physical modifier key toggles the displayed modifier combination; duplicate combinations in bindings are counted in conflicts. Returned clicked is a key enum value (CUI_KEY_*).",
 			"code": """var bindings = [
-    {"key": "s", "mods": "ctrl", "action": "保存文件", "category": 0},
-    {"key": "k", "mods": "ctrl+shift", "action": "打开命令面板", "category": 1},
-    {"key": "p", "mods": "ctrl", "action": "快速打开文件", "category": 1},
-    {"key": "b", "mods": "ctrl", "action": "切换侧边栏", "category": 2}
+    {"key": "s", "mods": "ctrl", "action": "Save File", "category": 0},
+    {"key": "k", "mods": "ctrl+shift", "action": "Open Command Palette", "category": 1},
+    {"key": "p", "mods": "ctrl", "action": "Quick Open File", "category": 1},
+    {"key": "b", "mods": "ctrl", "action": "Toggle Sidebar", "category": 2}
 ]
-var r = cui_call("keymap", ["km1", bindings, {"width": 560, "categories": ["文件", "编辑", "视图"], "mods": "ctrl"}])
+var r = cui_call("keymap", ["km1", bindings, {"width": 560, "categories": ["File", "Edit", "View"], "mods": "ctrl"}])
 print("clicked key=", r.clicked, "conflicts=", r.conflicts)""",
 			"opts": [
-				["args[0] (id)", "组件唯一 id 字符串"],
-				["args[1] (bindings)", "绑定数组 [{combo?: {mods, key}, key, mods, action, category?}]：key 可传 CUI_KEY_* 整数或 \"s\"/\"f5\"/\"enter\"/\"tab\"/\"space\" 等名称；mods 可传位掩码整数(Shift=1,Ctrl=2,Alt=4,Super=8)或 \"ctrl+shift\" 字符串/数组"],
-				["opts.width", "键盘整体宽度 cui_size，默认 fill"],
-				["opts.categories", "分类名称字符串数组，对应 binding.category 下标"],
-				["opts.mods", "初始修饰键位掩码或字符串（如 \"ctrl\"、\"ctrl+shift\"），后续点击状态持久保存在 `<id>:mods`"],
-				["opts.no_function_row", "为 true 时隐藏顶部 F1-F12 功能键行"],
-				["返回值", "Dictionary：{clicked: 本帧点击的按键 CUI_KEY_* 整数（未点击为 0 CUI_KEY_NONE）, conflicts: 重复绑定组合的数量}"],
+				["args[0] (id)", "Unique component id string"],
+				["args[1] (bindings)", "Binding array [{combo?: {mods, key}, key, mods, action, category?}]: key accepts a CUI_KEY_* integer or a name such as \"s\"/\"f5\"/\"enter\"/\"tab\"/\"space\"; mods accepts a bitmask integer (Shift=1, Ctrl=2, Alt=4, Super=8) or a \"ctrl+shift\" string/array"],
+				["opts.width", "Overall keyboard width cui_size, default fill"],
+				["opts.categories", "Category name strings matching binding.category indices"],
+				["opts.mods", "Initial modifier bitmask or string (such as \"ctrl\", \"ctrl+shift\"); subsequent toggle state persisted at `<id>:mods`"],
+				["opts.no_function_row", "When true, hides the top F1-F12 function key row"],
+				["Returns", "Dictionary: {clicked: clicked key CUI_KEY_* integer this frame (0 CUI_KEY_NONE if none), conflicts: number of duplicate binding combinations}"],
 			],
 		},
 		"pipeline": {
-			"intro": "pipeline 展示 CI/CD 流水线各阶段（stage）与其中作业（job）的执行状态：通过、失败、运行中、跳过、取消、待运行，并显示耗时与总耗时。横向排列各阶段列，窄面板自动转为纵向。点击作业卡片会更新 selected 并返回 clicked 下标；allow_failure=true 的失败作业不会拖垮阶段状态。",
-			"code": """var stages = ["构建", "测试", "部署"]
+			"intro": "pipeline shows execution status for CI/CD stages and their jobs: passed, failed, running, skipped, canceled, and pending, along with job and total durations. Stage columns are arranged horizontally and automatically switch to vertical on narrow panels. Clicking a job card updates selected and returns its index in clicked; failed jobs with allow_failure=true do not fail the stage.",
+			"code": """var stages = ["Build", "Test", "Deploy"]
 var jobs = [
     {"name": "compile-linux", "stage": 0, "status": "passed", "duration": 42.5},
     {"name": "compile-win", "stage": 0, "status": "passed", "duration": 55.1},
@@ -211,74 +211,74 @@ var jobs = [
 var r = cui_call("pipeline", ["pl1", stages, jobs, {"width": 560}])
 print(r.clicked, r.selected)""",
 			"opts": [
-				["args[0] (id)", "组件唯一 id 字符串"],
-				["args[1] (stages)", "阶段名称字符串数组（也支持 PackedStringArray）"],
-				["args[2] (jobs)", "作业数组 [{name, stage: 阶段下标, status, duration, allow_failure?}]；status 为 \"pending\"/\"running\"/\"passed\"/\"failed\"/\"skipped\"/\"canceled\" 或 0..5，duration 秒（负值表示未运行）"],
-				["opts.width", "整体宽度 cui_size（默认 fill）"],
-				["opts.selected", "初始选中作业下标（默认 -1），持久保存在 `<id>:selected` 并在点击时更新"],
-				["返回值", "Dictionary：{clicked: 本帧点击/Enter/Space 选中的作业下标或 -1, hovered: 悬停作业下标或 -1, selected: 当前选中作业下标}"],
+				["args[0] (id)", "Unique component id string"],
+				["args[1] (stages)", "Stage name strings (PackedStringArray also supported)"],
+				["args[2] (jobs)", "Job array [{name, stage: stage index, status, duration, allow_failure?}]; status is \"pending\"/\"running\"/\"passed\"/\"failed\"/\"skipped\"/\"canceled\" or 0..5, duration in seconds (negative means not run)"],
+				["opts.width", "Overall width cui_size (default fill)"],
+				["opts.selected", "Initial selected job index (default -1), persisted at `<id>:selected` and updated on click"],
+				["Returns", "Dictionary: {clicked: job index selected via click/Enter/Space this frame or -1, hovered: hovered job index or -1, selected: current selected job index}"],
 			],
 		},
 		"problems": {
-			"intro": "problems 是代码编辑器风格的诊断问题面板，将编译错误或警告按文件分组并带缩进树形行，显示严重级图标、消息、行列号和规则来源代码。顶部工具栏可按 Error/Warning/Info/Hint 切换过滤并用文本搜索消息。支持虚拟列表滚动、键盘选择、Enter/双击激活。",
+			"intro": "problems is a code-editor-style diagnostics panel that groups compiler errors and warnings by file into indented tree rows, showing severity icons, messages, line/column numbers, and rule source codes. The top toolbar toggles Error/Warning/Info/Hint filters and searches messages by text. Supports virtualized scrolling, keyboard selection, and Enter/double-click activation.",
 			"code": """var diags = [
     {"severity": "error", "message": "use of undeclared identifier 'foo'", "file": "src/main.cpp", "line": 42, "column": 11, "source": "clang", "code": "undeclared_var_use"},
     {"severity": "warning", "message": "unused variable 'count'", "file": "src/main.cpp", "line": 18, "column": 9, "source": "gcc", "code": "-Wunused-variable"},
-    {"severity": "info", "message": "建议将魔法数字提取为常量", "file": "src/math.cpp", "line": 7, "column": 3, "source": "clang-tidy"},
-    {"severity": "hint", "message": "可使用 nullptr 替代 0", "file": "", "line": 0}
+    {"severity": "info", "message": "Consider extracting magic numbers into constants", "file": "src/math.cpp", "line": 7, "column": 3, "source": "clang-tidy"},
+    {"severity": "hint", "message": "Consider using nullptr instead of 0", "file": "", "line": 0}
 ]
 var r = cui_call("problems", ["pb1", diags, {"width": 560, "height": 240}])
 print(r.selected, r.activated, r.shown)""",
 			"opts": [
-				["args[0] (id)", "组件唯一 id 字符串"],
-				["args[1] (diags)", "诊断数组 [{severity: \"error\"/\"warning\"/\"info\"/\"hint\" 或 0..3, message, file?, line?, column?, source?, code?}]；file 为空归入 \"No file\"，line/column 为 1 起（0 不显示）"],
-				["opts.width / opts.height", "宽度 cui_size 与高度点数（默认 300，负值 fill）"],
-				["opts.no_toolbar", "为 true 隐藏顶部的严重级开关与过滤输入框"],
-				["返回值", "Dictionary：{selected: 当前选中诊断下标或 -1, activated: 本帧打开(Enter/双击)的下标或 -1, shown: 当前过滤后显示的数量}"],
+				["args[0] (id)", "Unique component id string"],
+				["args[1] (diags)", "Diagnostic array [{severity: \"error\"/\"warning\"/\"info\"/\"hint\" or 0..3, message, file?, line?, column?, source?, code?}]; an empty file groups under \"No file\", line/column are 1-based (0 hides them)"],
+				["opts.width / opts.height", "Width cui_size and height in points (default 300, negative fills)"],
+				["opts.no_toolbar", "When true, hides the severity toggles and filter input at the top"],
+				["Returns", "Dictionary: {selected: current selected diagnostic index or -1, activated: index opened this frame (Enter/double-click) or -1, shown: number of diagnostics visible after filtering}"],
 			],
 		},
 		"query_builder": {
-			"intro": "query_builder 提供可视化条件规则编辑器：顶层为条件组（全部满足 and 或任意满足 or），下面可嵌套子分组并添加字段规则（字段下拉、操作符下拉、值输入/选择）。本封装将节点数组跨帧持久保存，并在返回值里给出最新的 nodes（可直接传给纯函数 query_text 和 query_match）以及 query_op_name 操作符名称查询。",
+			"intro": "query_builder provides a visual condition rule editor: a root condition group (all/and or any/or) with nested subgroups and field rules (field dropdown, operator dropdown, value input/select). This wrapper persists the node array across frames and returns the latest nodes (which can be passed directly to the pure functions query_text and query_match) plus query_op_name for operator names.",
 			"code": """var fields = [
-    {"name": "状态", "type": "choice", "choices": ["open", "closed", "merged"]},
-    {"name": "标题", "type": "text"},
-    {"name": "评论数", "type": "number"},
-    {"name": "已归档", "type": "bool"}
+    {"name": "Status", "type": "choice", "choices": ["open", "closed", "merged"]},
+    {"name": "Title", "type": "text"},
+    {"name": "Comments", "type": "number"},
+    {"name": "Archived", "type": "bool"}
 ]
 var init_nodes = [
     {"depth": 0, "group": true, "any": false},
     {"depth": 1, "group": false, "field": 0, "op": 0, "value": "open"},
-    {"depth": 1, "group": false, "field": 1, "op": 2, "value": "登录"}
+    {"depth": 1, "group": false, "field": 1, "op": 2, "value": "login"}
 ]
 var qr = cui_call("query_builder", ["qb1", fields, init_nodes, {"width": 560, "max_depth": 3}])
 var text = cui_call("query_text", [fields, qr.nodes])
-var hit = cui_call("query_match", [fields, qr.nodes, ["open", "修复登录失败", "3", "false"]])
+var hit = cui_call("query_match", [fields, qr.nodes, ["open", "Fix login failure", "3", "false"]])
 print(text, hit, cui_call("query_op_name", ["text", 2]))""",
 			"opts": [
-				["args[0] (id)", "组件唯一 id 字符串"],
-				["args[1] (fields)", "字段定义 [{name, type: \"text\"/\"number\"/\"choice\"/\"bool\" 或 0..3, choices?: 字符串数组}]"],
-				["args[2] (nodes)", "初始条件节点数组 [{depth, group: bool, any: bool, field, op, value}]，仅首次创建或 opts.reset=true 时生效"],
-				["opts.width / opts.max_depth / opts.read_only", "宽度 cui_size、分组最大嵌套深度（默认 3）与只读开关"],
-				["opts.capacity / opts.reset", "节点数组最大容量（默认 max(64, 初始数*2)）；reset=true 用 args[2] 重建"],
-				["query_builder 返回值", "{changed: bool, count: int, nodes: 最新节点数组（可直接传给 query_text / query_match）}"],
-				["query_text(fields, nodes, cap?) -> String", "将条件树格式化为可读文本表达式"],
-				["query_match(fields, nodes, values) -> bool", "给定一条记录的各字段文本值 values（与 fields 顺序对应，如 \"1\"、\"true\"、\"open\"），判断是否符合条件"],
-				["query_op_name(type, op) -> String/null", "返回指定字段类型（\"text\"/\"number\"/\"choice\"/\"bool\"）第 op 个操作符的英文名称（text 0..5 为 is/is not/contains/does not contain/starts with/ends with，number 0..5 为 =/!=/>/>=/</<=，choice 为 is/is not，bool 为 is true/is false）；越界返回 null"],
+				["args[0] (id)", "Unique component id string"],
+				["args[1] (fields)", "Field definitions [{name, type: \"text\"/\"number\"/\"choice\"/\"bool\" or 0..3, choices?: string array}]"],
+				["args[2] (nodes)", "Initial condition node array [{depth, group: bool, any: bool, field, op, value}], applied only on first creation or when opts.reset=true"],
+				["opts.width / opts.max_depth / opts.read_only", "Width cui_size, maximum group nesting depth (default 3), and read-only toggle"],
+				["opts.capacity / opts.reset", "Maximum node array capacity (default max(64, initial_count*2)); reset=true rebuilds from args[2]"],
+				["query_builder returns", "{changed: bool, count: int, nodes: latest node array (can be passed directly to query_text / query_match)}"],
+				["query_text(fields, nodes, cap?) -> String", "Formats the condition tree into a readable text expression"],
+				["query_match(fields, nodes, values) -> bool", "Given text values for each field of a record (ordered like fields, such as \"1\", \"true\", \"open\"), evaluates whether the record matches the conditions"],
+				["query_op_name(type, op) -> String/null", "Returns the English operator name for field type (\"text\"/\"number\"/\"choice\"/\"bool\") at index op (text 0..5: is/is not/contains/does not contain/starts with/ends with; number 0..5: =/!=/>/>=/</<=; choice: is/is not; bool: is true/is false); returns null when out of range"],
 			],
 		},
 		"regex_tester": {
-			"intro": "regex_tester 提供正则表达式测试界面：上方正则输入框带 icase/multiline/dotall 三个标志切换按钮，下方测试文本中实时高亮所有匹配项并列出匹配详情，支持按捕获组筛选。两个编辑缓冲与 flags 在 C++ 侧按 id 持久保存；同时封装纯函数 regex_search 供逻辑代码直接查找单次匹配。",
+			"intro": "regex_tester provides a regular expression testing interface: a regex input box at the top with icase/multiline/dotall flag toggles, and live highlighting of all matches in the test text below with a match detail list and capture group filtering. Both edit buffers and flags are persisted in C++ by id; the pure regex_search function is also exposed for single-match lookup in logic code.",
 			"code": """var r = cui_call("regex_tester", ["rx1", "\\\\b(error|warn)\\\\b", "info: ok\\nerror: db down\\nwarn: retry\\nERROR: timeout", {"width": 560, "height": 140}])
 var m = cui_call("regex_search", ["(?<code>[0-9]{3})", 0, "status=404", -1, 0])
 print(r.valid, r.matches, m.found, m.start, m.end)""",
 			"opts": [
-				["args[0] (id)", "组件唯一 id 字符串"],
-				["args[1] / args[2] (pattern, text)", "初始正则字符串与初始测试文本（仅首次创建时写入缓冲；之后用户在界面内编辑）"],
-				["opts.width / opts.height", "宽度 cui_size 与测试文本区高度（默认 180）"],
-				["opts.flags", "初始正则标志：整数位掩码（icase=1, multiline=2, dotall=4）或字符串/数组如 \"icase multiline\"；后续切换持久保存在 `<id>:flags`"],
-				["opts.pattern_cap / opts.text_cap", "两个编辑缓冲的字节容量（默认 1024 与 16384，tstate 键 `<id>:pattern` 与 `<id>:text`）"],
-				["regex_tester 返回值", "{valid: bool, matches: int, error: String（有效时为空串）, pattern, text, flags} 反映当前缓冲内容"],
-				["regex_search(pattern, flags, text, len=-1, from=0)", "纯函数：返回 {result: 1 匹配/0 无/-1 模式非法/-2 超时, found, start, end(字节偏移), groups: 捕获组数, group_starts, group_ends(10 元素数组, 0 起始字节偏移, -1 未参与), group_names(10 元素命名组名数组), error}；len<0 自动取整串长度"],
+				["args[0] (id)", "Unique component id string"],
+				["args[1] / args[2] (pattern, text)", "Initial regex string and initial test text (written to buffers only on first creation; user edits in the UI afterwards)"],
+				["opts.width / opts.height", "Width cui_size and test text area height (default 180)"],
+				["opts.flags", "Initial regex flags: integer bitmask (icase=1, multiline=2, dotall=4) or string/array such as \"icase multiline\"; subsequent toggles persisted at `<id>:flags`"],
+				["opts.pattern_cap / opts.text_cap", "Byte capacities of the two edit buffers (default 1024 and 16384, tstate keys `<id>:pattern` and `<id>:text`)"],
+				["regex_tester returns", "{valid: bool, matches: int, error: String (empty when valid), pattern, text, flags} reflecting current buffer contents"],
+				["regex_search(pattern, flags, text, len=-1, from=0)", "Pure function: returns {result: 1 match/0 no match/-1 invalid pattern/-2 timeout, found, start, end (byte offsets), groups: capture group count, group_starts, group_ends (10-element arrays, 0-based byte offsets, -1 for non-participating groups), group_names (10-element named group name array), error}; len<0 uses the full string length"],
 			],
 		},
 	}
@@ -286,67 +286,67 @@ print(r.valid, r.matches, m.found, m.start, m.end)""",
 func _docs_part2() -> Dictionary:
 	return {
 		"request_bar": {
-			"intro": "request_bar 是 API 调试客户端风格的请求行：左侧为 HTTP 方法下拉框（GET/POST/PUT/PATCH/DELETE/HEAD/OPTIONS），中间为 URL 输入框（回车直接发送），右侧为 Send 按钮；opts.loading=true 时按钮变为 Cancel 且回车不发送。方法选择与 URL 文本在封装层按 id 持久保存，编辑结果随返回值给出。",
+			"intro": "request_bar is an API client-style request row: HTTP method dropdown on the left (GET/POST/PUT/PATCH/DELETE/HEAD/OPTIONS), URL input in the middle (Enter sends directly), and Send button on the right. When opts.loading=true, the button becomes Cancel and Enter does not send. Method selection and URL text are persisted by the wrapper per id and returned with the results.",
 			"code": """var r = cui_call("request_bar", ["req1", "get", "https://api.example.com/v1/users?page=1", {"width": 560, "placeholder": "https://..."}])
 if r.send:
-    print("发送请求: ", r.method, r.url)
+    print("Sending request: ", r.method, r.url)
 if r.cancel:
-    print("取消请求")""",
+    print("Request canceled")""",
 			"opts": [
-				["args[0] (id)", "组件唯一 id 字符串"],
-				["args[1] (method)", "初始请求方法：0..6 整数（GET=0, POST=1, PUT=2, PATCH=3, DELETE=4, HEAD=5, OPTIONS=6）或 \"get\"/\"post\" 等名称；持久状态键 `<id>:method`"],
-				["args[2] (url)", "初始 URL 字符串（仅首次写入缓冲；持久 tstate 键 `<id>:url`，可用 view.get_ui_state(`<id>:url`) 读取）"],
-				["opts.width / opts.loading / opts.placeholder", "宽度 cui_size、是否在途（按钮变 Cancel）、输入框占位文字"],
-				["opts.cap / opts.url", "URL 缓冲字节容量（默认 2048）或 opts 方式提供的初始 URL（当 args[2] 省略时生效）"],
-				["返回值", "Dictionary：{send: 本帧点击 Send 或按回车, cancel: 本帧点击 Cancel, changed: 方法或 URL 本帧被修改, method: 当前方法整数, url: 当前 URL 字符串}"],
+				["args[0] (id)", "Unique component id string"],
+				["args[1] (method)", "Initial request method: integer 0..6 (GET=0, POST=1, PUT=2, PATCH=3, DELETE=4, HEAD=5, OPTIONS=6) or name such as \"get\"/\"post\"; persistent state key `<id>:method`"],
+				["args[2] (url)", "Initial URL string (written to buffer only once; persistent tstate key `<id>:url`, readable via view.get_ui_state(`<id>:url`))"],
+				["opts.width / opts.loading / opts.placeholder", "Width cui_size, whether a request is in flight (button becomes Cancel), and input placeholder text"],
+				["opts.cap / opts.url", "URL buffer byte capacity (default 2048) or initial URL supplied via opts (used when args[2] is omitted)"],
+				["Returns", "Dictionary: {send: Send clicked or Enter pressed this frame, cancel: Cancel clicked this frame, changed: method or URL modified this frame, method: current method integer, url: current URL string}"],
 			],
 		},
 		"response_status": {
-			"intro": "response_status 在单独一行内紧凑展示一次 HTTP 响应的三要素：按状态码着色并带小圆点的状态徽章（含标准英文原因短语，如 404 Not Found）、请求耗时（小于 1 秒显示 ms，否则显示 s）以及格式化后的响应体大小（如 12.4 KB）。常与 request_bar 搭配组成迷你接口调试器。",
+			"intro": "response_status compactly displays three pieces of HTTP response information on one line: a status badge colored by status code with a small dot (including the standard English reason phrase such as 404 Not Found), request latency (ms under 1 second, otherwise s), and formatted response body size (such as 12.4 KB). Pairs well with request_bar to form a mini API debugger.",
 			"code": """cui_call("response_status", [200, 0.042, 15360])
 cui_call("response_status", [404, 0.118, 312])
 cui_call("response_status", [503, -1, -1])""",
 			"opts": [
-				["args[0] (status)", "HTTP 状态码整数：2xx 绿色、3xx 蓝色、4xx 琥珀色、5xx 红色；<=0 显示 \"No response\" 中性徽章"],
-				["args[1] (seconds)", "耗时秒数（如 0.042 显示 \"42 ms\"）；负值隐藏耗时"],
-				["args[2] (bytes)", "响应字节数（自动格式化 KB/MB）；负值隐藏大小"],
-				["返回值", "bool：成功绘制返回 true（未在构建帧内调用返回 false）"],
+				["args[0] (status)", "HTTP status code integer: 2xx green, 3xx blue, 4xx amber, 5xx red; <=0 shows a neutral \"No response\" badge"],
+				["args[1] (seconds)", "Duration in seconds (e.g. 0.042 displays \"42 ms\"); negative hides duration"],
+				["args[2] (bytes)", "Response size in bytes (automatically formatted as KB/MB); negative hides size"],
+				["Returns", "bool: returns true on successful draw (false when called outside a build frame)"],
 			],
 		},
 		"response_actions": {
-			"intro": "response_actions 是 AI 回答或长文本下方的操作按钮行：复制按钮（复制 opts.copy_text 并返回 copy 标志）、重新生成、点赞、点踩、分享。点赞与点踩互斥切换，状态由封装层 `vote` 指针（-1 踩 / 0 无 / 1 赞）按 id 持久保存。可通过选项分别隐藏复制、重新生成或分享按钮。",
-			"code": """var r = cui_call("response_actions", ["ra1", {"copy_text": "这是要复制的回答正文内容"}])
+			"intro": "response_actions is an action button row below an AI response or long text: copy (copies opts.copy_text and returns the copy flag), regenerate, thumbs up, thumbs down, and share. Up and down votes toggle exclusively; state is persisted by the wrapper per id via the vote pointer (-1 down / 0 none / 1 up). Copy, regenerate, and share buttons can be hidden individually via options.",
+			"code": """var r = cui_call("response_actions", ["ra1", {"copy_text": "This is the response text to copy"}])
 if r.copy:
-    print("已点击复制")
+    print("Copy clicked")
 if r.vote != 0:
-    print("当前投票: ", r.vote)""",
+    print("Current vote: ", r.vote)""",
 			"opts": [
-				["args[0] (id)", "组件唯一 id 字符串"],
-				["args[1] (opts)", "选项 Dictionary"],
-				["opts.copy_text", "点击复制按钮时复制的文本；不传或为 null 则不显示复制按钮"],
-				["opts.vote", "初始投票值（1 赞 / -1 踩 / 0 无，默认 0），状态持久保存在 `<id>:vote`"],
-				["opts.no_regenerate / opts.no_share", "为 true 时分别隐藏 Regenerate 或 Share 图标按钮"],
-				["返回值", "Dictionary：{flags: 位掩码(CUI_RESPONSE_COPY=1, REGENERATE=2, UP=4, DOWN=8, SHARE=16), copy, regenerate, up, down, share: 对应动作本帧是否触发, vote: 更新后的投票值 -1/0/1}"],
+				["args[0] (id)", "Unique component id string"],
+				["args[1] (opts)", "Options Dictionary"],
+				["opts.copy_text", "Text copied when the copy button is clicked; omit or pass null to hide the copy button"],
+				["opts.vote", "Initial vote value (1 up / -1 down / 0 none, default 0), persisted at `<id>:vote`"],
+				["opts.no_regenerate / opts.no_share", "When true, hides the Regenerate or Share icon button respectively"],
+				["Returns", "Dictionary: {flags: bitmask (CUI_RESPONSE_COPY=1, REGENERATE=2, UP=4, DOWN=8, SHARE=16), copy, regenerate, up, down, share: whether each action triggered this frame, vote: updated vote value -1/0/1}"],
 			],
 		},
 		"schedule_picker": {
-			"intro": "schedule_picker 是 Cron 定时表达式的可视化编辑器：顶部 Minutes/Hourly/Daily/Weekly/Monthly/Custom 模式切换，下方按模式给出分钟步长、执行小时、星期勾选或自定义表达式输入框，底部列出接下来的若干次触发时间（本地时区或 UTC）。cron 字符串缓冲由封装层按 id 持久保存。",
+			"intro": "schedule_picker is a visual Cron expression editor: Minutes/Hourly/Daily/Weekly/Monthly/Custom mode tabs at the top, mode-specific minute step, hour, weekday checkboxes, or custom expression input below, and a list of upcoming trigger times (local time or UTC) at the bottom. The cron string buffer is persisted by the wrapper per id.",
 			"code": """var r = cui_call("schedule_picker", ["sp1", "0 9 * * MON-FRI", {"width": 560, "next_count": 3}])
 if r.changed:
-    print("cron 改为: ", r.cron, "有效=", r.valid)
-print("下次运行 Unix 秒: ", r.next)""",
+    print("Cron changed to: ", r.cron, "valid=", r.valid)
+print("Next run Unix time: ", r.next)""",
 			"opts": [
-				["args[0] (id)", "组件唯一 id 字符串"],
-				["args[1] (cron)", "初始 5 段 Cron 表达式（分 时 日 月 周），写入持久 tstate 缓冲 `<id>:cron`；也支持 args[1] 省略时从 opts.cron 读取"],
-				["opts.width", "宽度 cui_size，默认 fill"],
-				["opts.now", "计算下次运行的起始 Unix 秒时间戳（0 使用系统当前时间，默认 0）"],
-				["opts.utc", "为 true 时按 UTC 时区展示下次运行时间，默认 false（本地时区）"],
-				["opts.next_count / opts.cap", "列出未来触发的次数（默认 3，0 隐藏列表）与 cron 缓冲容量（默认 256，最小 64）"],
-				["返回值", "Dictionary：{changed: 本帧 cron 是否被修改, valid: 当前表达式是否合法, next: 下次运行的 Unix 秒（无则 0）, cron: 当前缓冲中的表达式字符串}"],
+				["args[0] (id)", "Unique component id string"],
+				["args[1] (cron)", "Initial 5-field Cron expression (minute hour day month weekday), written to persistent tstate buffer `<id>:cron`; can also be read from opts.cron when args[1] is omitted"],
+				["opts.width", "Width cui_size, default fill"],
+				["opts.now", "Starting Unix timestamp in seconds for computing the next run (0 uses current system time, default 0)"],
+				["opts.utc", "When true, shows next run times in UTC; default false (local time zone)"],
+				["opts.next_count / opts.cap", "Number of upcoming triggers to list (default 3, 0 hides the list) and cron buffer capacity (default 256, minimum 64)"],
+				["Returns", "Dictionary: {changed: whether cron changed this frame, valid: whether the current expression is valid, next: next run Unix timestamp in seconds (0 if none), cron: current expression string in the buffer}"],
 			],
 		},
 		"stack_trace": {
-			"intro": "stack_trace 展示异常或崩溃的调用栈帧列表，标题和消息以错误色显示在顶部。自有代码帧（external=false）可展开查看附近源码上下文（带行号和 opts.lang 语法高亮），连续的库/运行时帧（external=true）自动折叠成 \"N library frames\" 一行点击展开。窄面板自动简化文件路径显示。",
+			"intro": "stack_trace displays a list of exception or crash stack frames with title and message in error color at the top. Application frames (external=false) expand to show nearby source context (with line numbers and opts.lang syntax highlighting); consecutive library/runtime frames (external=true) collapse into a clickable \"N library frames\" row. Narrow panels simplify file paths automatically.",
 			"code": """var frames = [
     {"function": "handleRequest", "file": "src/server.cpp", "line": 128, "column": 9, "external": false, "source": ["void handleRequest(Req *r) {", "    auto user = loadUser(r->id);", "    user->notify();", "}"], "source_first": 126},
     {"function": "dispatch", "file": "src/router.cpp", "line": 64, "column": 5, "external": false},
@@ -356,16 +356,16 @@ print("下次运行 Unix 秒: ", r.next)""",
 var r = cui_call("stack_trace", ["stk1", frames, {"width": 560, "title": "NullPointerException", "message": "user is nullptr", "lang": "cpp"}])
 print(r.clicked)""",
 			"opts": [
-				["args[0] (id)", "组件唯一 id 字符串"],
-				["args[1] (frames)", "栈帧数组 [{function?, file?, line?, column?, external?, source?: 源码行字符串数组, source_first?: source[0] 的行号}]；function 为空显示 <anonymous>，line/column 为 0 不显示"],
-				["opts.width", "整体宽度 cui_size（默认 fill）"],
-				["opts.title / opts.message", "顶部错误标题（红色中等字重）与错误消息描述"],
-				["opts.lang", "源码片段语法高亮语言（如 \"cpp\"、\"python\"、\"js\"）"],
-				["返回值", "Dictionary：{clicked: 本帧点击的栈帧下标（0..count-1），未点击为 -1}"],
+				["args[0] (id)", "Unique component id string"],
+				["args[1] (frames)", "Stack frame array [{function?, file?, line?, column?, external?, source?: source line strings, source_first?: line number of source[0]}]; empty function shows <anonymous>, line/column of 0 are hidden"],
+				["opts.width", "Overall width cui_size (default fill)"],
+				["opts.title / opts.message", "Top error title (medium-weight red text) and error message description"],
+				["opts.lang", "Syntax highlighting language for source snippets (such as \"cpp\", \"python\", \"js\")"],
+				["Returns", "Dictionary: {clicked: clicked stack frame index this frame (0..count-1), or -1 if none}"],
 			],
 		},
 		"test_explorer": {
-			"intro": "test_explorer 是 IDE 测试面板：以树形列出测试套件（depth=0）与子测试（depth=1 等），套件行自动汇总其下测试的状态统计，右侧显示耗时、失败原因图标提示以及单行运行按钮。顶部有 Run all 按钮、按 Passed/Failed/Skipped 状态过滤开关和名称搜索框。",
+			"intro": "test_explorer is an IDE-style test panel listing test suites (depth=0) and child tests (depth=1, etc.) in a tree. Suite rows automatically aggregate their test status counts; duration, failure reason tooltip icon, and an inline run button appear on the right. The top bar has a Run all button, Passed/Failed/Skipped status filter toggles, and a name search box.",
 			"code": """var items = [
     {"name": "AuthSuite", "depth": 0},
     {"name": "test_login_success", "depth": 1, "status": "passed", "duration": 0.012},
@@ -378,50 +378,50 @@ print(r.clicked)""",
 var r = cui_call("test_explorer", ["te1", items, {"width": 560, "height": 280}])
 print("run=", r.run, "run_all=", r.run_all, "pass/fail=", r.passed, r.failed)""",
 			"opts": [
-				["args[0] (id)", "组件唯一 id 字符串"],
-				["args[1] (items)", "条目数组 [{name, depth, status, duration?, message?}]：depth 0 为顶层套件，套件下有测试时其自身 status 被忽略；status 为 \"pending\"/\"running\"/\"passed\"/\"failed\"/\"skipped\"/\"canceled\" 或 0..5"],
-				["opts.width / opts.height", "宽度 cui_size 与高度点数（默认 320，负值 fill）"],
-				["返回值", "Dictionary：{selected: 选中项下标或 -1, activated: 本帧激活(Enter/双击)下标或 -1, run: 本帧按下运行按钮的项下标或 -1, run_all: 是否点击 Run all, passed, failed, skipped, total: 非套件测试的统计数}"],
+				["args[0] (id)", "Unique component id string"],
+				["args[1] (items)", "Item array [{name, depth, status, duration?, message?}]: depth 0 is a top-level suite whose own status is ignored when it has child tests; status is \"pending\"/\"running\"/\"passed\"/\"failed\"/\"skipped\"/\"canceled\" or 0..5"],
+				["opts.width / opts.height", "Width cui_size and height in points (default 320, negative fills)"],
+				["Returns", "Dictionary: {selected: selected item index or -1, activated: item index activated this frame (Enter/double-click) or -1, run: item index whose run button was pressed this frame or -1, run_all: whether Run all was clicked, passed, failed, skipped, total: counts for non-suite tests}"],
 			],
 		},
 		"trace_view": {
-			"intro": "trace_view 是 Chrome Tracing / Perfetto 风格的多泳道性能时间轴：左侧为轨道名称列（点击折叠轨道只留顶行），上方时间标尺、markers 垂直标记线、跨泳道依赖曲线 links，支持拖拽平移、滚轮缩放、框选测量（Shift+拖拽）与选中 span。spans 需按 (track, depth, start) 排序，可先用纯函数 trace_sort 排序（注意链接 from/to 下标以排序后顺序为准）。",
+			"intro": "trace_view is a multi-lane performance timeline in the style of Chrome Tracing / Perfetto: track names on the left (click to collapse a track to its top row), time ruler above, vertical marker lines, cross-lane dependency curves (links), with drag panning, scroll zooming, marquee measurement (Shift+drag), and span selection. spans must be sorted by (track, depth, start); use the pure trace_sort function first (link from/to indices refer to the sorted order).",
 			"code": """var raw = [
     {"name": "http", "start": 0.005, "end": 0.09, "track": 0, "depth": 0},
     {"name": "db_query", "start": 0.02, "end": 0.05, "track": 1, "depth": 0},
     {"name": "render", "start": 0.01, "end": 0.04, "track": 0, "depth": 1}
 ]
 var spans = cui_call("trace_sort", [raw])
-var r = cui_call("trace_view", ["tv1", [{"name": "主线程"}, {"name": "数据库"}], spans, {"width": 560, "height": 220, "markers": [{"name": "GC", "time": 0.06, "tone": "warning"}], "links": [{"from": 0, "to": 2, "tone": "info"}]}])
+var r = cui_call("trace_view", ["tv1", [{"name": "Main Thread"}, {"name": "Database"}], spans, {"width": 560, "height": 220, "markers": [{"name": "GC", "time": 0.06, "tone": "warning"}], "links": [{"from": 0, "to": 2, "tone": "info"}]}])
 var rc = cui_call("trace_span_rect", ["tv1", spans[r.selected if r.selected >= 0 else 0]])
 print(r.selected, r.hover_time, rc)""",
 			"opts": [
-				["args[0] (id)", "组件唯一 id 字符串"],
-				["args[1] (tracks)", "泳道数组 [{name, collapsed?}]；collapsed 点击折叠状态由封装层按 id 持久保存"],
-				["args[2] (spans)", "span 数组 [{name, start, end, track, depth?, color_key?}]；必须按 track/depth/start 排序（可用 trace_sort 或 opts.sort_spans=true）"],
-				["opts.width / height / row_height", "宽度 cui_size、整体高度（默认 320）与行高（默认 20）"],
-				["opts.markers / opts.links", "markers: [{name, time, tone?}]；links: [{from, to, tone?, width?, dashed?}]（from/to 为传入 spans 的下标）"],
-				["opts.colors / clock_epoch / utc / gutter_width", "自定义 span 颜色数组；clock_epoch 非零时标尺按 Unix 时钟显示配合 utc；左侧轨道列宽（0 自动 150/96）"],
-				["opts.selected / view / sort_spans / reset_tracks / reset_view", "初始选中 span 下标（持久 `<id>:selected`）、初始视口 `{start, end, scroll, mark_start, mark_end}`、是否调用前排序；重置持久状态开关"],
-				["返回值", "Dictionary：{selection_changed, view_changed, hovered, hovered_link, hovered_track, has_hover_time, hover_time, selected, trace_id: 视图 cui_id, view: 当前视口 Dictionary}"],
-				["trace_sort(spans) -> Array", "纯函数：返回按 (track, depth, start, -end) 排好序的 span Dictionary 数组"],
-				["trace_span_rect(trace, span) -> Dictionary", "返回某 span 在最新布局中绘制矩形 {x, y, w, h}（不可见/折叠返回全 0）；trace 传 trace_view 的 id 字符串或返回的 trace_id 整数；仅传 1 个参数 span 时用最近组件 id"],
+				["args[0] (id)", "Unique component id string"],
+				["args[1] (tracks)", "Track array [{name, collapsed?}]; collapsed state toggled by clicking is persisted by the wrapper per id"],
+				["args[2] (spans)", "span array [{name, start, end, track, depth?, color_key?}]; must be sorted by track/depth/start (use trace_sort or opts.sort_spans=true)"],
+				["opts.width / height / row_height", "Width cui_size, overall height (default 320), and row height (default 20)"],
+				["opts.markers / opts.links", "markers: [{name, time, tone?}]; links: [{from, to, tone?, width?, dashed?}] (from/to are indices into the passed spans)"],
+				["opts.colors / clock_epoch / utc / gutter_width", "Custom span color array; when clock_epoch is non-zero, the ruler shows Unix clock time combined with utc; left track column width (0 auto-selects 150/96)"],
+				["opts.selected / view / sort_spans / reset_tracks / reset_view", "Initial selected span index (persisted at `<id>:selected`), initial viewport `{start, end, scroll, mark_start, mark_end}`, whether to sort before calling, and flags to reset persisted state"],
+				["Returns", "Dictionary: {selection_changed, view_changed, hovered, hovered_link, hovered_track, has_hover_time, hover_time, selected, trace_id: view cui_id, view: current viewport Dictionary}"],
+				["trace_sort(spans) -> Array", "Pure function: returns an array of span Dictionaries sorted by (track, depth, start, -end)"],
+				["trace_span_rect(trace, span) -> Dictionary", "Returns the drawn rectangle {x, y, w, h} of a span in the latest layout (all zeros if invisible/collapsed); trace accepts the trace_view id string or returned trace_id integer; when called with only the span argument, uses the most recent component id"],
 			],
 		},
 		"cron_tools": {
-			"intro": "cron_describe 与 cron_next 是 Cron 表达式的纯计算辅助：前者把 5 段表达式（支持 *、列表、区间、步长和 JAN-DEC/SUN-SAT 名称）翻译成简洁英文描述（如 \"Every weekday at 09:30\"，无效表达式返回空字符串），后者计算指定时间之后下一次匹配时刻。两者都不需要绘制 UI，可随时在业务逻辑中调用。",
+			"intro": "cron_describe and cron_next are pure computation helpers for Cron expressions: the former translates a 5-field expression (supporting *, lists, ranges, steps, and JAN-DEC/SUN-SAT names) into a concise English description (such as \"Every weekday at 09:30\", returning an empty string when invalid), and the latter computes the next matching time after a given moment. Neither draws UI, so both can be called anytime in business logic.",
 			"code": """var desc = cui_call("cron_describe", ["*/15 9-17 * * MON-FRI"])
 var r = cui_call("cron_next", ["0 9 * * MON-FRI", 1735660800, 480])
-# r.next 为下一次工作日 09:30（UTC+8，即 utc_offset=480）的 Unix 秒
+# r.next is the Unix timestamp of the next weekday at 09:30 (UTC+8, i.e. utc_offset=480)
 print(desc, r.ok, r.next)""",
 			"opts": [
-				["cron_describe(cron) -> String", "参数为 Cron 字符串（需 CuiView 上下文存在）；返回英文自然语言描述，表达式非法时返回空字符串 \"\""],
-				["cron_next(cron, after, utc_offset) -> Dictionary", "after 为起始 Unix 秒（省略时取当前系统时间），utc_offset 为相对 UTC 东偏分钟数（如 UTC+8 传 480，默认 0）"],
-				["cron_next 返回值", "{ok: 是否在未来五年内找到下次运行时间（非法表达式或无触发也返回 false）, next: 下次运行的 Unix 秒}"],
+				["cron_describe(cron) -> String", "Takes a Cron string (requires an existing CuiView context); returns a natural-language English description, or an empty string \"\""],
+				["cron_next(cron, after, utc_offset) -> Dictionary", "after is the starting Unix timestamp in seconds (defaults to current system time when omitted); utc_offset is minutes east of UTC (e.g. 480 for UTC+8, default 0)"],
+				["cron_next returns", "{ok: whether a next run time was found within the next five years (also false for invalid expressions or no trigger), next: next run Unix timestamp in seconds}"],
 			],
 		},
 		"url_tools": {
-			"intro": "url_params 与 url_set_params 用于在 HTTP 请求 URL 与键值参数表之间双向同步（与 request_bar 配合尤其方便）：url_params 从 ? 到 # 之间提取查询串并做百分号解码（+ 转空格），url_set_params 将 enabled=true 且 key 非空的键值对重新编码写回 URL 并保留原路径与 # 片段。",
+			"intro": "url_params and url_set_params synchronize HTTP request URLs and key-value parameter tables in both directions (especially convenient with request_bar): url_params extracts the query string between ? and # and percent-decodes it (converting + to space), while url_set_params re-encodes pairs with enabled=true and non-empty keys back into the URL, preserving the original path and # fragment.",
 			"code": """var p = cui_call("url_params", ["https://api.example.com/search?q=hello+world&page=2#top", 64])
 # p.pairs == [{key: "q", value: "hello world", enabled: true, ...}, ...]
 var s = cui_call("url_set_params", ["https://api.example.com/search#top", [
@@ -430,10 +430,10 @@ var s = cui_call("url_set_params", ["https://api.example.com/search#top", [
 ], 2048])
 print(s.ok, s.url)""",
 			"opts": [
-				["url_params(url, cap?) -> Dictionary", "url 为完整地址字符串；cap 为最大解析对数（默认 64，也可传 {\"cap\": 64}）"],
-				["url_params 返回值", "{count: 实际写入的对数, pairs: [{key, value, enabled: true, secret: false}] 数组}"],
-				["url_set_params(url, pairs, cap?) -> Dictionary", "url 为原地址（base 与 fragment 保留）；pairs 为 [{key, value, enabled?}]（enabled 默认 true，仅写 enabled 且 key 非空的项）；cap 为输出缓冲字节数（默认 2048）"],
-				["url_set_params 返回值", "{ok: 是否全部编码成功（缓冲不足返回 false）, url: 生成的新 URL 字符串}"],
+				["url_params(url, cap?) -> Dictionary", "url is the full URL string; cap is the maximum number of pairs to parse (default 64, can also pass {\"cap\": 64})"],
+				["url_params returns", "{count: number of pairs actually written, pairs: array of {key, value, enabled: true, secret: false}}"],
+				["url_set_params(url, pairs, cap?) -> Dictionary", "url is the original URL (base and fragment preserved); pairs is [{key, value, enabled?}] (enabled defaults to true; only entries with enabled=true and non-empty key are written); cap is output buffer size in bytes (default 2048)"],
+				["url_set_params returns", "{ok: whether all encoding succeeded (false when buffer is too small), url: generated new URL string}"],
 			],
 		},
 	}
@@ -446,23 +446,23 @@ func preview(page_id: String, view) -> void:
 	match page_id:
 		"api_explorer":
 			var eps = [
-				{"method": "GET", "path": "/users/{id}", "summary": "获取单个用户资料与权限信息", "tag": "Users", "params": [
-					{"name": "id", "in": "path", "type": "string", "required": true, "description": "用户唯一标识"},
-					{"name": "expand", "in": "query", "type": "string", "required": false, "description": "额外展开的关联字段"}
+				{"method": "GET", "path": "/users/{id}", "summary": "Fetch a user profile and permissions", "tag": "Users", "params": [
+					{"name": "id", "in": "path", "type": "string", "required": true, "description": "Unique user identifier"},
+					{"name": "expand", "in": "query", "type": "string", "required": false, "description": "Related fields to include"}
 				]},
-				{"method": "POST", "path": "/users", "summary": "创建新用户并发送邀请邮件", "tag": "Users", "params": [
-					{"name": "email", "in": "body", "type": "string", "required": true, "description": "登录邮箱"},
+				{"method": "POST", "path": "/users", "summary": "Create a new user and send an invitation email", "tag": "Users", "params": [
+					{"name": "email", "in": "body", "type": "string", "required": true, "description": "Login email"},
 					{"name": "X-Request-Id", "in": "header", "type": "string", "required": false}
 				]},
-				{"method": "PUT", "path": "/orders/{id}", "summary": "更新订单状态", "tag": "Orders", "params": [
+				{"method": "PUT", "path": "/orders/{id}", "summary": "Update order status", "tag": "Orders", "params": [
 					{"name": "id", "in": "path", "type": "string", "required": true},
 					{"name": "status", "in": "body", "type": "string", "required": true}
 				]},
-				{"method": "GET", "path": "/v1/legacy/list", "summary": "旧版分页列表接口", "tag": "Legacy", "deprecated": true}
+				{"method": "GET", "path": "/v1/legacy/list", "summary": "Legacy paginated list endpoint", "tag": "Legacy", "deprecated": true}
 			]
 			var r = view.cui_call("api_explorer", ["demo_dev_api_main", eps, {"width": 560, "height": 300}])
 			view.gap(8)
-			view.secondary("当前选中接口下标：%s（点开接口可查看参数与 Try it 按钮）" % str(r.get("selected", -1)))
+			view.secondary("Selected endpoint index: %s (expand an endpoint to view parameters and the Try it button)" % str(r.get("selected", -1)))
 
 		"blame":
 			var lines = [
@@ -477,48 +477,48 @@ func preview(page_id: String, view) -> void:
 			]
 			var line_commit = [0, 0, 1, 2, 3, 1, 2, 2]
 			var commits = [
-				{"hash": "9f8e7d6c5b", "author": "林晓", "summary": "chore: tune default timeout", "time": 1735100000},
+				{"hash": "9f8e7d6c5b", "author": "Lin Xiao", "summary": "chore: tune default timeout", "time": 1735100000},
 				{"hash": "4a3b2c1d0e", "author": "Chen Mo", "summary": "refactor: extract retry constant", "time": 1735300000},
-				{"hash": "7c6d5e4f3a", "author": "王远", "summary": "feat: add fetch_data entry", "time": 1735500000}
+				{"hash": "7c6d5e4f3a", "author": "Wang Yuan", "summary": "feat: add fetch_data entry", "time": 1735500000}
 			]
 			var r = view.cui_call("blame", ["demo_dev_blame_main", lines, line_commit, commits, {"width": 560, "height": 250, "lang": "c", "now": 1735689600}])
 			view.gap(6)
-			view.secondary("点击左侧色块定位提交：本帧 clicked=%s，悬停 commit=%s" % [str(r.get("clicked", -1)), str(r.get("hovered", -1))])
+			view.secondary("Click a color block on the left to locate its commit: clicked=%s, hovered commit=%s" % [str(r.get("clicked", -1)), str(r.get("hovered", -1))])
 
 		"commit_graph":
 			var commits = [
-				{"hash": "a91f003", "message": "chore(release): bump v2.4.0", "author": "林晓", "date": "2 hours ago", "refs": "main, tag: v2.4.0", "parent": [1]},
+				{"hash": "a91f003", "message": "chore(release): bump v2.4.0", "author": "Lin Xiao", "date": "2 hours ago", "refs": "main, tag: v2.4.0", "parent": [1]},
 				{"hash": "b72c881", "message": "Merge branch 'feat/metrics'", "author": "Chen", "date": "5 hours ago", "refs": "", "parent": [2, 3]},
-				{"hash": "c30d412", "message": "fix: cache invalidation race", "author": "林晓", "date": "8 hours ago", "refs": "", "parent": [4]},
+				{"hash": "c30d412", "message": "fix: cache invalidation race", "author": "Lin Xiao", "date": "8 hours ago", "refs": "", "parent": [4]},
 				{"hash": "d55e990", "message": "feat: add metrics exporter", "author": "Wang", "date": "1 day ago", "refs": "feat/metrics", "parent": [4]},
-				{"hash": "e11b334", "message": "init: project scaffold", "author": "林晓", "date": "3 days ago", "refs": "", "parent": []}
+				{"hash": "e11b334", "message": "init: project scaffold", "author": "Lin Xiao", "date": "3 days ago", "refs": "", "parent": []}
 			]
 			var r = view.cui_call("commit_graph", ["demo_dev_cg_main", commits, {"width": 560, "height": 250}])
 			view.gap(6)
-			view.secondary("单击/双击行查看响应：clicked=%s activated=%s selected=%s" % [str(r.get("clicked", -1)), str(r.get("activated", -1)), str(r.get("selected", -1))])
+			view.secondary("Click or double-click a row: clicked=%s activated=%s selected=%s" % [str(r.get("clicked", -1)), str(r.get("activated", -1)), str(r.get("selected", -1))])
 
 		"event_track":
 			var r = view.cui_call("event_track", ["demo_dev_ev_main", [6.0, 14.0, 27.5, 39.0, 52.0, 83.0], 64, 0.0, 100.0, {"width": 560, "step": 0.5, "format": "%.1f"}])
 			view.gap(10)
 			view.code("count=%d  times=%s" % [int(r.get("count", 0)), str(r.get("times", []))])
-			view.secondary("点击轨道空白处新增时间点，拖动圆点移动（吸附 step=0.5），双击或选中后按 Delete 删除。")
+			view.secondary("Click empty space on the track to add a time point, drag dots to move them (snapping to step=0.5), double-click or select and press Delete to remove.")
 
 		"feature_flags":
 			var flags = [
-				{"key": "checkout_redesign", "description": "新版结算页交互流程", "on": [true, true, false], "rollout": [100, 50, 0]},
-				{"key": "ai_summary_card", "description": "AI 摘要卡片入口", "on": [true, true, true], "rollout": 20},
-				{"key": "legacy_report_api", "description": "旧报表接口兼容开关", "on": [false, false, false], "rollout": 0},
-				{"key": "realtime_collab", "description": "多人实时协同光标", "on": [true, false, false], "rollout": [100, 10, 0]}
+				{"key": "checkout_redesign", "description": "New checkout interaction flow", "on": [true, true, false], "rollout": [100, 50, 0]},
+				{"key": "ai_summary_card", "description": "AI summary card entry", "on": [true, true, true], "rollout": 20},
+				{"key": "legacy_report_api", "description": "Legacy report API compatibility toggle", "on": [false, false, false], "rollout": 0},
+				{"key": "realtime_collab", "description": "Real-time multiplayer cursors", "on": [true, false, false], "rollout": [100, 10, 0]}
 			]
 			var r = view.cui_call("feature_flags", ["demo_dev_ff_main", flags, ["Dev", "Staging", "Prod"], {"width": 560}])
 			view.gap(6)
-			view.secondary("点击开关立即生效；点 rollout 百分比弹窗调整灰度比例。本帧变更 flag=%s env=%s" % [str(r.get("flag", -1)), str(r.get("env", -1))])
+			view.secondary("Toggle switches take effect immediately; click a rollout percentage to adjust it in a popup. Changed this frame: flag=%s env=%s" % [str(r.get("flag", -1)), str(r.get("env", -1))])
 
 		"format_bar":
 			view.box_begin({"width": 560, "pad": 16, "bg": "surface_muted", "radius": 12, "gap": 12})
 			var r = view.cui_call("format_bar", ["demo_dev_fmt_main", {"style": 3, "size": 16, "bold": false, "footer_keys": ""}])
 			var f = r.get("format", {})
-			view.label("选中文字实时预览：CUI Format Bar 示例文本")
+			view.label("Live preview of selected text: CUI Format Bar sample text")
 			view.secondary("bold=%s underline=%s style=%s size=%s align=%s list=%s" % [str(f.get("bold", false)), str(f.get("underline", false)), str(f.get("style", 0)), str(f.get("size", 16)), str(f.get("align", 0)), str(f.get("list", 0))])
 			view.box_end()
 
@@ -541,22 +541,22 @@ func preview(page_id: String, view) -> void:
 			]
 			var r = view.cui_call("graph_view", ["demo_dev_gv_main", nodes, edges, {"width": 560, "height": 290}])
 			view.gap(6)
-			view.secondary("支持拖拽平移、滚轮缩放、点击选中节点：clicked=%s activated=%s selected=%s" % [str(r.get("clicked", -1)), str(r.get("activated", -1)), str(r.get("selected", -1))])
+			view.secondary("Supports drag panning, scroll zooming, and click selection: clicked=%s activated=%s selected=%s" % [str(r.get("clicked", -1)), str(r.get("activated", -1)), str(r.get("selected", -1))])
 
 		"keymap":
 			var bindings = [
-				{"key": "s", "mods": "ctrl", "action": "保存", "category": 0},
-				{"key": "s", "mods": "ctrl+shift", "action": "全部保存", "category": 0},
-				{"key": "p", "mods": "ctrl", "action": "快速打开", "category": 0},
-				{"key": "z", "mods": "ctrl", "action": "撤销", "category": 1},
-				{"key": "z", "mods": "ctrl+shift", "action": "重做", "category": 1},
-				{"key": "f", "mods": "ctrl", "action": "查找", "category": 1},
-				{"key": "b", "mods": "ctrl", "action": "侧边栏", "category": 2},
-				{"key": "f5", "mods": 0, "action": "运行调试", "category": 2}
+				{"key": "s", "mods": "ctrl", "action": "Save", "category": 0},
+				{"key": "s", "mods": "ctrl+shift", "action": "Save All", "category": 0},
+				{"key": "p", "mods": "ctrl", "action": "Quick Open", "category": 0},
+				{"key": "z", "mods": "ctrl", "action": "Undo", "category": 1},
+				{"key": "z", "mods": "ctrl+shift", "action": "Redo", "category": 1},
+				{"key": "f", "mods": "ctrl", "action": "Find", "category": 1},
+				{"key": "b", "mods": "ctrl", "action": "Sidebar", "category": 2},
+				{"key": "f5", "mods": 0, "action": "Run and Debug", "category": 2}
 			]
-			var r = view.cui_call("keymap", ["demo_dev_km_main", bindings, {"width": 560, "categories": ["文件", "编辑", "运行"], "mods": "ctrl"}])
+			var r = view.cui_call("keymap", ["demo_dev_km_main", bindings, {"width": 560, "categories": ["File", "Edit", "Run"], "mods": "ctrl"}])
 			view.gap(6)
-			view.secondary("点击顶部修饰键切换组合，或点击键帽查看动作：clicked key=%s，冲突组合数=%s" % [str(r.get("clicked", 0)), str(r.get("conflicts", 0))])
+			view.secondary("Click top modifier keys to toggle combinations, or click a keycap to inspect its action: clicked key=%s, conflicts=%s" % [str(r.get("clicked", 0)), str(r.get("conflicts", 0))])
 
 		"pipeline":
 			var stages = ["Build", "Test", "Package", "Deploy"]
@@ -572,7 +572,7 @@ func preview(page_id: String, view) -> void:
 			]
 			var r = view.cui_call("pipeline", ["demo_dev_pipe_main", stages, jobs, {"width": 560}])
 			view.gap(8)
-			view.secondary("点击作业方块可选中查看详情：clicked=%s hovered=%s selected=%s" % [str(r.get("clicked", -1)), str(r.get("hovered", -1)), str(r.get("selected", -1))])
+			view.secondary("Click a job block to select it and view details: clicked=%s hovered=%s selected=%s" % [str(r.get("clicked", -1)), str(r.get("hovered", -1)), str(r.get("selected", -1))])
 
 		"problems":
 			var diags = [
@@ -580,58 +580,58 @@ func preview(page_id: String, view) -> void:
 				{"severity": "error", "message": "no matching function for call to 'encode'", "file": "src/net/http.cpp", "line": 145, "column": 8, "source": "clang", "code": "ovl_no_viable_function"},
 				{"severity": "warning", "message": "unused variable 'tmp_buf'", "file": "src/net/http.cpp", "line": 31, "column": 11, "source": "gcc", "code": "-Wunused-variable"},
 				{"severity": "warning", "message": "implicit conversion loses integer precision", "file": "src/core/math.cpp", "line": 64, "column": 10, "source": "clang", "code": "-Wshorten-64-to-32"},
-				{"severity": "info", "message": "函数复杂度过高，建议拆分", "file": "src/core/math.cpp", "line": 12, "column": 1, "source": "lint"},
-				{"severity": "hint", "message": "可替换为 std::move 避免拷贝", "file": "src/app/main.cpp", "line": 9, "column": 20}
+				{"severity": "info", "message": "Function complexity is too high; consider splitting it", "file": "src/core/math.cpp", "line": 12, "column": 1, "source": "lint"},
+				{"severity": "hint", "message": "Use std::move to avoid copying", "file": "src/app/main.cpp", "line": 9, "column": 20}
 			]
 			var r = view.cui_call("problems", ["demo_dev_pb_main", diags, {"width": 560, "height": 250}])
 			view.gap(6)
-			view.secondary("顶部可切换严重级过滤与搜索：selected=%s activated=%s shown=%s" % [str(r.get("selected", -1)), str(r.get("activated", -1)), str(r.get("shown", 0))])
+			view.secondary("Toggle severity filters and search at the top: selected=%s activated=%s shown=%s" % [str(r.get("selected", -1)), str(r.get("activated", -1)), str(r.get("shown", 0))])
 
 		"query_builder":
 			var fields = [
-				{"name": "状态", "type": "choice", "choices": ["open", "closed", "merged"]},
-				{"name": "标题", "type": "text"},
-				{"name": "评论数", "type": "number"},
-				{"name": "已归档", "type": "bool"}
+				{"name": "Status", "type": "choice", "choices": ["open", "closed", "merged"]},
+				{"name": "Title", "type": "text"},
+				{"name": "Comments", "type": "number"},
+				{"name": "Archived", "type": "bool"}
 			]
 			var init_nodes = [
 				{"depth": 0, "group": true, "any": false},
 				{"depth": 1, "group": false, "field": 0, "op": 0, "value": "open"},
-				{"depth": 1, "group": false, "field": 1, "op": 2, "value": "登录"},
+				{"depth": 1, "group": false, "field": 1, "op": 2, "value": "login"},
 				{"depth": 1, "group": false, "field": 2, "op": 3, "value": "2"}
 			]
 			var qr = view.cui_call("query_builder", ["demo_dev_qb_main", fields, init_nodes, {"width": 560, "max_depth": 3}])
 			var qnodes = qr.get("nodes", [])
 			var qtext = view.cui_call("query_text", [fields, qnodes])
-			var m_a = view.cui_call("query_match", [fields, qnodes, ["open", "修复登录超时问题", "5", "false"]])
-			var m_b = view.cui_call("query_match", [fields, qnodes, ["closed", "修复登录超时问题", "5", "false"]])
-			view.code(qtext if String(qtext).length() > 0 else "(空查询)")
+			var m_a = view.cui_call("query_match", [fields, qnodes, ["open", "Fix login timeout", "5", "false"]])
+			var m_b = view.cui_call("query_match", [fields, qnodes, ["closed", "Fix login timeout", "5", "false"]])
+			view.code(qtext if String(qtext).length() > 0 else "(empty query)")
 			view.row_begin({"width": 560, "gap": 10, "align": "center"})
-			view.badge("记录 A 匹配" if m_a else "记录 A 不匹配", {"tone": "success" if m_a else "danger", "size": "sm"})
-			view.badge("记录 B 匹配" if m_b else "记录 B 不匹配", {"tone": "success" if m_b else "danger", "size": "sm"})
+			view.badge("Record A matches" if m_a else "Record A does not match", {"tone": "success" if m_a else "danger", "size": "sm"})
+			view.badge("Record B matches" if m_b else "Record B does not match", {"tone": "success" if m_b else "danger", "size": "sm"})
 			view.muted("text op[2] = " + str(view.cui_call("query_op_name", ["text", 2])))
 			view.row_end()
 
 		"regex_tester":
 			var r = view.cui_call("regex_tester", ["demo_dev_rx_main", "\\b(error|warn)\\b", "10:01 info  server started\n10:02 error  database unreachable\n10:03 warn   retrying (1/3)\n10:04 error  still failing", {"width": 560, "height": 130}])
-			var m = view.cui_call("regex_search", ["(?<year>[0-9]{4})-(?<month>[0-9]{2})", 0, "发布日期：2027-03-15", -1, 0])
+			var m = view.cui_call("regex_search", ["(?<year>[0-9]{4})-(?<month>[0-9]{2})", 0, "Release date: 2027-03-15", -1, 0])
 			view.gap(4)
-			view.secondary("组件 valid=%s matches=%s；纯函数 regex_search 日期匹配 found=%s [%s,%s] 命名组 month 范围=[%s,%s]" % [str(r.get("valid", false)), str(r.get("matches", 0)), str(m.get("found", false)), str(m.get("start", -1)), str(m.get("end", -1)), str(m.get("group_starts", [-1])[2]), str(m.get("group_ends", [-1])[2])])
+			view.secondary("Component valid=%s matches=%s; pure regex_search date match found=%s [%s,%s], named group month range=[%s,%s]" % [str(r.get("valid", false)), str(r.get("matches", 0)), str(m.get("found", false)), str(m.get("start", -1)), str(m.get("end", -1)), str(m.get("group_starts", [-1])[2]), str(m.get("group_ends", [-1])[2])])
 
 		"request_bar":
 			var r1 = view.cui_call("request_bar", ["demo_dev_req_get", 0, "https://api.example.com/v1/users?page=1&limit=20", {"width": 560}])
 			view.gap(10)
-			var r2 = view.cui_call("request_bar", ["demo_dev_req_post", "post", "https://api.example.com/v1/orders", {"width": 560, "placeholder": "输入请求地址..."}])
+			var r2 = view.cui_call("request_bar", ["demo_dev_req_post", "post", "https://api.example.com/v1/orders", {"width": 560, "placeholder": "Enter request URL..."}])
 			view.gap(8)
 			view.cui_call("response_status", [200 if r1.get("send", false) else 204, 0.084, 1284])
-			view.secondary("按回车或点击 Send 触发请求：GET send=%s method=%s，POST send=%s method=%s" % [str(r1.get("send", false)), str(r1.get("method", 0)), str(r2.get("send", false)), str(r2.get("method", 1))])
+			view.secondary("Press Enter or click Send to trigger requests: GET send=%s method=%s, POST send=%s method=%s" % [str(r1.get("send", false)), str(r1.get("method", 0)), str(r2.get("send", false)), str(r2.get("method", 1))])
 
 		"response_status":
 			var statuses = [200, 201, 204, 301, 400, 401, 404, 429, 500, 503, 0]
 			var row_status = statuses[_dev_resp_idx % statuses.size()]
 			view.row_begin({"width": 560, "gap": 8, "wrap": true})
 			for i in range(statuses.size()):
-				if view.button(str(statuses[i]) if statuses[i] > 0 else "无响应", {"variant": "primary" if i == (_dev_resp_idx % statuses.size()) else "outline", "size": "sm"}):
+				if view.button(str(statuses[i]) if statuses[i] > 0 else "No response", {"variant": "primary" if i == (_dev_resp_idx % statuses.size()) else "outline", "size": "sm"}):
 					_dev_resp_idx = i
 			view.row_end()
 			view.gap(14)
@@ -643,17 +643,17 @@ func preview(page_id: String, view) -> void:
 			view.box_end()
 
 		"response_actions":
-			var r1 = view.cui_call("response_actions", ["demo_dev_ra_full", {"copy_text": "CUI 是轻量级立即模式 C UI 库，适合嵌入各类宿主程序。"}])
+			var r1 = view.cui_call("response_actions", ["demo_dev_ra_full", {"copy_text": "CUI is a lightweight immediate-mode C UI library suitable for embedding in a wide range of host applications."}])
 			view.gap(10)
 			var r2 = view.cui_call("response_actions", ["demo_dev_ra_min", {"vote": 1, "no_regenerate": true, "no_share": true}])
 			view.gap(10)
-			view.secondary("完整操作条 vote=%s flags=%s；精简操作条（无复制/重生成/分享）vote=%s" % [str(r1.get("vote", 0)), str(r1.get("flags", 0)), str(r2.get("vote", 0))])
+			view.secondary("Full bar vote=%s flags=%s; compact bar (no copy/regenerate/share) vote=%s" % [str(r1.get("vote", 0)), str(r1.get("flags", 0)), str(r2.get("vote", 0))])
 
 		"schedule_picker":
 			var r = view.cui_call("schedule_picker", ["demo_dev_sched_main", "0 9 * * MON-FRI", {"width": 560, "next_count": 3}])
 			view.gap(8)
 			view.code("cron = " + str(r.get("cron", "")))
-			view.secondary("valid=%s changed=%s 下次触发 Unix 秒=%s（下方列表已格式化展示）" % [str(r.get("valid", false)), str(r.get("changed", false)), str(r.get("next", 0))])
+			view.secondary("valid=%s changed=%s next run Unix time=%s (formatted list shown below)" % [str(r.get("valid", false)), str(r.get("changed", false)), str(r.get("next", 0))])
 
 		"stack_trace":
 			var frames = [
@@ -665,7 +665,7 @@ func preview(page_id: String, view) -> void:
 			]
 			var r = view.cui_call("stack_trace", ["demo_dev_stk_main", frames, {"width": 560, "title": "Segmentation Fault", "message": "SIGSEGV: null pointer dereference in render_frame", "lang": "cpp"}])
 			view.gap(6)
-			view.secondary("点击帧行展开源码上下文，连续库帧已折叠；本帧点击栈帧下标 = %s" % str(r.get("clicked", -1)))
+			view.secondary("Click a frame row to expand source context; consecutive library frames are collapsed. Clicked index = %s" % str(r.get("clicked", -1)))
 
 		"test_explorer":
 			var items = [
@@ -679,7 +679,7 @@ func preview(page_id: String, view) -> void:
 			]
 			var r = view.cui_call("test_explorer", ["demo_dev_te_main", items, {"width": 560, "height": 280}])
 			view.gap(6)
-			view.secondary("passed=%d failed=%d skipped=%d total=%d | 点击单行运行按钮 run=%s Run all=%s" % [int(r.get("passed", 0)), int(r.get("failed", 0)), int(r.get("skipped", 0)), int(r.get("total", 0)), str(r.get("run", -1)), str(r.get("run_all", false))])
+			view.secondary("passed=%d failed=%d skipped=%d total=%d | Click a row run button run=%s Run all=%s" % [int(r.get("passed", 0)), int(r.get("failed", 0)), int(r.get("skipped", 0)), int(r.get("total", 0)), str(r.get("run", -1)), str(r.get("run_all", false))])
 
 		"trace_view":
 			var raw = [
@@ -696,10 +696,10 @@ func preview(page_id: String, view) -> void:
 				{"from": _dev_span_index(ordered_spans, "layout"), "to": _dev_span_index(ordered_spans, "paint"), "tone": "accent"},
 				{"from": _dev_span_index(ordered_spans, "db_query"), "to": _dev_span_index(ordered_spans, "http_request"), "tone": "info", "dashed": true}
 			]
-			var tracks = [{"name": "UI 主线程"}, {"name": "网络线程"}, {"name": "缓存 IO"}]
+			var tracks = [{"name": "UI Main Thread"}, {"name": "Network Thread"}, {"name": "Cache IO"}]
 			var r = view.cui_call("trace_view", ["demo_dev_trace_main", tracks, ordered_spans, {
 				"width": 560, "height": 250, "row_height": 20, "gutter_width": 105,
-				"markers": [{"name": "输入事件", "time": 0.001, "tone": "accent"}, {"name": "GC", "time": 0.021, "tone": "warning"}],
+				"markers": [{"name": "Input Event", "time": 0.001, "tone": "accent"}, {"name": "GC", "time": 0.021, "tone": "warning"}],
 				"links": links
 			}])
 			var sel_idx = int(r.get("selected", -1))
@@ -708,14 +708,14 @@ func preview(page_id: String, view) -> void:
 			var sp = ordered_spans[sel_idx]
 			var rect = view.cui_call("trace_span_rect", ["demo_dev_trace_main", sp])
 			view.gap(6)
-			view.secondary("选中 span=%s (%s)，矩形 x=%.1f y=%.1f w=%.1f h=%.1f；点击轨道名可折叠泳道" % [str(sel_idx), str(sp.get("name", "")), float(rect.get("x", 0)), float(rect.get("y", 0)), float(rect.get("w", 0)), float(rect.get("h", 0))])
+			view.secondary("Selected span=%s (%s), rect x=%.1f y=%.1f w=%.1f h=%.1f; click a track name to collapse the lane" % [str(sel_idx), str(sp.get("name", "")), float(rect.get("x", 0)), float(rect.get("y", 0)), float(rect.get("w", 0)), float(rect.get("h", 0))])
 
 		"cron_tools":
 			var presets = ["*/15 * * * *", "0 9 * * MON-FRI", "0 0 1 JAN *", "30 2 1,15 * *", "bad cron"]
 			view.row_begin({"width": 560, "gap": 8, "align": "center"})
-			if view.button("上一个表达式###demo_dev_cron_prev", {"variant": "outline", "size": "sm"}):
+			if view.button("Previous Expression###demo_dev_cron_prev", {"variant": "outline", "size": "sm"}):
 				_dev_cron_idx = (_dev_cron_idx + presets.size() - 1) % presets.size()
-			if view.button("下一个表达式###demo_dev_cron_next", {"variant": "outline", "size": "sm"}):
+			if view.button("Next Expression###demo_dev_cron_next", {"variant": "outline", "size": "sm"}):
 				_dev_cron_idx = (_dev_cron_idx + 1) % presets.size()
 			view.code(presets[_dev_cron_idx % presets.size()])
 			view.row_end()
@@ -724,8 +724,8 @@ func preview(page_id: String, view) -> void:
 			var desc = view.cui_call("cron_describe", [cur])
 			var r = view.cui_call("cron_next", [cur, 1735660800, 480])
 			view.box_begin({"width": 560, "pad": 14, "bg": "surface_muted", "radius": 10, "gap": 8})
-			view.label("自然语言描述：" + (String(desc) if String(desc).length() > 0 else "（无效表达式，返回空字符串）"))
-			view.secondary("自基准 1735660800（UTC+8，utc_offset=480）起下次触发：ok=%s，Unix 秒=%s" % [str(r.get("ok", false)), str(r.get("next", 0))])
+			view.label("Natural-language description: " + (String(desc) if String(desc).length() > 0 else "(invalid expression; returned an empty string)"))
+			view.secondary("Next trigger after base 1735660800 (UTC+8, utc_offset=480): ok=%s, Unix seconds=%s" % [str(r.get("ok", false)), str(r.get("next", 0))])
 			view.box_end()
 			view.gap(8)
 			for sample in ["0 9 * * MON-FRI", "*/10 8-20 * * *", "0 0 * * SUN"]:
@@ -735,7 +735,7 @@ func preview(page_id: String, view) -> void:
 		"url_tools":
 			var base_url = "https://api.example.com/v1/items?q=cui+ui&page=2#section-a"
 			var p = view.cui_call("url_params", [base_url, 64])
-			view.label("url_params 解析结果（共 %s 对）：" % str(p.get("count", 0)))
+			view.label("url_params result (%s pairs):" % str(p.get("count", 0)))
 			view.gap(4)
 			var pairs = p.get("pairs", [])
 			for pair in pairs:
@@ -744,17 +744,17 @@ func preview(page_id: String, view) -> void:
 				view.secondary(" = " + str(pair.get("value", "")))
 				view.row_end()
 			view.gap(10)
-			if view.button("切换写入 debug=true 参数###demo_dev_url_toggle", {"variant": "outline", "size": "sm"}):
+			if view.button("Toggle debug=true parameter###demo_dev_url_toggle", {"variant": "outline", "size": "sm"}):
 				_dev_url_extra = not _dev_url_extra
 			var write_pairs = [
-				{"key": "q", "value": "CUI 中文搜索", "enabled": true},
+				{"key": "q", "value": "CUI search", "enabled": true},
 				{"key": "debug", "value": "true", "enabled": _dev_url_extra},
 				{"key": "empty_off", "value": "1", "enabled": false}
 			]
 			var s = view.cui_call("url_set_params", [base_url, write_pairs, 2048])
 			view.gap(6)
 			view.code("url_set_params -> " + str(s.get("url", "")))
-			view.secondary("中文与空格会自动百分号编码并拼到 ? 后、# 片段前；debug 行 enabled=%s，未启用对不写入。" % str(_dev_url_extra))
+			view.secondary("Spaces and non-ASCII text are percent-encoded and placed after ? and before the # fragment; debug row enabled=%s, disabled pairs are omitted." % str(_dev_url_extra))
 
 func _dev_span_index(spans: Array, span_name: String) -> int:
 	for i in range(spans.size()):

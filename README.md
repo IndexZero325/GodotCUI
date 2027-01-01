@@ -2,6 +2,8 @@
 
 <div align="center">
 
+<img src="docs/images/banner.png" alt="Godot CUI banner" width="100%">
+
 # GodotCUI
 
 **A Complete Godot 4.7 GDExtension Wrapper for the [CUI](https://github.com/yappologistic/CUI) Immediate-Mode UI Library**
@@ -27,7 +29,7 @@ GodotCUI wraps CUI (a C immediate-mode UI library) as a standard Godot node, **`
 ## Features
 
 - **Complete UI component coverage**: Out of CUI's 632 exported C functions, **all 446 UI component functions are callable from GDScript** (40 native methods + 406 component-domain functions), covering everything from basic buttons and input boxes to data grids, 20+ chart types, node editors, kanban boards, dockable workspaces, code/Markdown/rich-text editors, and AI chat components.
-- **329 dedicated component documentation pages**: A built-in "component library docs" style demo app (23 categories, 329 component intro pages + 1 overview page, 330 pages in total). Each page includes a Chinese intro, a live interactive preview, sample call code, and an `opts` parameter table, with support for Chinese and English filtering.
+- **329 dedicated component documentation pages**: A built-in "component library docs" style demo app (23 categories, 329 component intro pages + 1 overview page, 330 pages in total). Each page is presented in English with an intro, a live interactive preview, sample call code, and an `opts` parameter table, with keyword filtering in the left sidebar.
 - **Chinese CJK and Godot font interoperability**: System CJK font fallback is loaded by default; `use_godot_fonts` uses a custom `cui_glyph_provider` hook so Godot's `TextServer` (FreeType hinting, grayscale antialiasing) supplies glyph bitmaps and advances, leaving CUI focused on layout and rendering.
 - **Color emoji and localized dates**: Color emoji are rendered natively through Godot's `TextServer` (FreeType + HarfBuzz) from the system font (Windows `seguiemj.ttf`), supporting COLR v1 gradients and v0 layering, composite glyphs, and skin-tone/ZWJ sequences, powering `emoji()`, `emoji_picker`, and canvas `draw_emoji`; calendars/date pickers support Chinese and English via `date_locale` and automatic locale detection through `TranslationServer`.
 - **Native Chinese input method (IME)**: Reuses Godot's IME pipeline; the candidate window automatically follows the CUI caret (accounting for HiDPI stretch scaling), and preedit text with selection highlight is drawn as an overlay on the CUI canvas.
@@ -69,10 +71,10 @@ Open and run directly in the **Godot Editor**:
 You can also run it directly from the command line:
 
 ```bash
-# 首次克隆若缺少 .godot 扩展配置，先执行一次导入生成 extension_list.cfg
+# On a fresh clone, run once to generate .godot extension configuration (extension_list.cfg)
 godot --headless --path . --import
 
-# 启动 329 组件文档式演示窗口（等价于编辑器按 F5）
+# Launch the 329-page component docs demo (equivalent to pressing F5 in the editor)
 godot --path .
 ```
 
@@ -96,18 +98,18 @@ var notify := true
 
 func _ready() -> void:
 	frame_callback = _build
-	text_changed.connect(func(id, text): print("输入：", id, " = ", text))
+	text_changed.connect(func(id, text): print("Input: ", id, " = ", text))
 
 func _build() -> void:
 	column_begin({ "pad": 20, "gap": 12 })
-	heading("你好，CUI", 1)
-	secondary("这是一个 Godot Control，渲染与输入都在 CUI 中完成。")
-	name_text = input("name", { "label": "姓名", "placeholder": "请输入…", "text": name_text })
-	notify = checkbox("notify", "启用通知", notify)
-	if button("确定", { "variant": "primary", "icon": "check" }):
-		print("点击了确定：", name_text)
-	badge("中文", { "tone": "success", "icon": "check" })
-	progress(0.6, { "label": "进度", "show_value": true, "tone": "accent" })
+	heading("Hello, CUI", 1)
+	secondary("This is a Godot Control; rendering and input run inside CUI.")
+	name_text = input("name", { "label": "Name", "placeholder": "Enter your name...", "text": name_text })
+	notify = checkbox("notify", "Enable notifications", notify)
+	if button("OK", { "variant": "primary", "icon": "check" }):
+		print("Confirmed: ", name_text)
+	badge("Ready", { "tone": "success", "icon": "check" })
+	progress(0.6, { "label": "Progress", "show_value": true, "tone": "accent" })
 	column_end()
 ```
 
@@ -117,17 +119,17 @@ Try components from the extension registry next (supports direct named calls `vi
 
 ```gdscript
 func _build() -> void:
-	# 直接命名方法：折线图
+	# Direct named method call: line chart
 	line_chart("lc_demo", [
-		{ "name": "营收", "values": [12, 18, 15, 24, 30, 42] },
-		{ "name": "成本", "values": [8, 11, 10, 14, 16, 19] },
+		{ "name": "Revenue", "values": [12, 18, 15, 24, 30, 42] },
+		{ "name": "Cost", "values": [8, 11, 10, 14, 16, 19] },
 	], { "width": 520, "height": 200, "area": true, "smooth": true })
 
-	# 等价写法：统一调度入口（segmented 参数为 id、选项数组、默认下标、opts）
-	var seg = cui_call("segmented", ["mode_seg", ["日", "周", "月"], 0, {}])
+	# Equivalent form: unified dispatch (segmented args: id, options, default index, opts)
+	var seg = cui_call("segmented", ["mode_seg", ["Day", "Week", "Month"], 0, {}])
 
-	# begin/end 子接口同样支持（漏写 end 时帧末自动补齐，但建议手动成对闭合）
-	var cols = [{ "title": "指标", "width": 140 }, { "title": "数值", "width": 100, "align": "right" }]
+	# begin/end sub-interfaces also work (missing end is closed at end of frame, but pair them manually)
+	var cols = [{ "title": "Metric", "width": 140 }, { "title": "Value", "width": 100, "align": "right" }]
 	cui_call("table_begin", ["t_demo", cols, { "striped": true }])
 	for row in [["Q1", 128], ["Q2", 256]]:
 		cui_call("table_row", [false])
@@ -141,8 +143,8 @@ func _build() -> void:
 Requirements: Windows x86_64, Godot 4.7, MinGW-w64 GCC 16.2 (default location `%USERPROFILE%\tools\mingw64`), Python 3 + SCons.
 
 ```bat
-build.bat                    :: 编辑器版 DLL（target=editor）
-build.bat template_release   :: 发布模板版 DLL（target=template_release）
+build.bat                    :: Editor DLL (target=editor)
+build.bat template_release   :: Release template DLL (target=template_release)
 ```
 
 `build.bat` sets up the MinGW PATH and clears conflicting `MINGW_PREFIX`/`MSYSTEM` variables, then actually runs:
@@ -163,7 +165,7 @@ CUI `cui.h`'s **632 `CUI_API` functions** are strictly divided into three non-ov
 | UI component-domain functions | 406 | **100% wrapped** as extension methods (405 canonical short names + `canvas_ex` alias, totaling 410 registered extension methods); every visual component has its own intro page |
 | Host infrastructure functions | 186 | `cui_app_*` standalone window loops, `cui_gl_*`/`cui_gpu_*`/`cui_sw_*` render backends, `cui_input_*` input injection, frame loops, and low-level buffer loading, etc., replaced by Godot's host loop, input bridge, and font/image systems |
 
-The demo's **23 categories · 329 component pages** are distributed as follows (filtering by Chinese or English method name in the left search box is most convenient):
+The demo's **23 categories · 329 component pages** are distributed as follows (filtering by component title or method name in the left search box is most convenient):
 
 | Category | Pages | Representative Components (Selection) |
 | --- | ---: | --- |
@@ -210,7 +212,7 @@ The demo's **23 categories · 329 component pages** are distributed as follows (
 The demo scene (`demo/main.tscn` + `demo/main.gd`) has a logical canvas of 1100×760 (physical 1375×950 at 1.25 stretch):
 
 - **Directory structure**: The original 37 pages are defined in `main.gd`, and the remaining 291 standalone pages come from 13 category scripts `demo/cat_<domain>.gd` (merged via `EXT_CATALOG_SCRIPTS` in `_load_ext_catalogs()` inside `_ready()`). Each `cat_*.gd` implements four interfaces — `category_name()`, `items()`, `docs()`, and `preview(page_id, view)` — using `"cat"` to specify the group and `"methods"` to declare the extension short method names covered by that page.
-- **Left navigation**: 216 logical points wide, with a `search` filter box at the top supporting real-time filtering by Chinese title or English method name, and a category-grouped scrolling list below with the currently selected item highlighted.
+- **Left navigation**: 216 logical points wide, with a `search` filter box at the top supporting real-time filtering by component title or English method name, and a category-grouped scrolling list below with the currently selected item highlighted.
 - **Top toolbar and status bar**: Switch `dark_mode`, 8 accent colors (neutral/purple/blue/green/amber/orange/coral/rose), `font_scale` (85%–130%), and `use_godot_fonts` in real time. The bottom status bar shows the latest interaction events, frame time, and other rendering metrics.
 - **Unified doc pages**: Breadcrumbs, title, intro, live preview card, GDScript code card, two-column `opts` parameter table, and cyclic previous/next page navigation at the bottom. The right-hand scroll area uses a separate `id` per page (`page_scroll_<page>`), so each page remembers its own scroll position independently.
 - **Script-driven**: Exposes members such as `get_page_ids()`, `go_to_page(page_id)`, `current_page`, `nav_rects`, `theme_button_rect`, `preview_rects`, and `page_render_counts` so test scripts can drive it directly.
@@ -219,19 +221,20 @@ The demo scene (`demo/main.tscn` + `demo/main.gd`) has a logical canvas of 1100�
 
 ```
 Godot SceneTree / Input / IME / AccessKit / TextServer
-                    │
-          CuiView : Control（src/cui_view*.cpp）
-                    │  _gui_input / _notification / _process / _draw
-          ┌─────────┴──────────┐
-          │   CuiView::Impl    │  PIMPL：状态池、FrameStrings、arena_blocks、
-          │  + 扩展组件注册表   │  ext_structs、ext_scopes、图片/终端/日志模型
-          └─────────┬──────────┘
-                    │  C API（cui.h）
-        CUI 立即模式核心（cui_begin_frame → frame_callback → end_frame）
-                    │  cui_draw_data（绘制命令）
-        cui_sw_render 软件光栅化（多线程、脏区增量）
-                    │  RGBA PackedByteArray → Image / ImageTexture
-                Control._draw() 贴图 + IME 预编辑叠加层
+                         |
+                 CuiView : Control (src/cui_view*.cpp)
+                         |  _gui_input / _notification / _process / _draw
+        +----------------v--------------------------------+
+        |  CuiView::Impl (PIMPL state, FrameStrings,       |
+        |  arena_blocks) + extension registry (ext_structs |
+        |  ext_scopes, image / terminal / log modules)     |
+        +----------------+-------------------------------+
+                         | C API (cui.h)
+           CUI immediate-mode core (cui_begin_frame -> frame_callback -> cui_end_frame)
+                         |  cui_draw_data (draw command list)
+           cui_sw_render software rasterizer (multithreaded, incremental)
+                         |  RGBA PackedByteArray -> Image / ImageTexture
+           Control._draw() texture + IME preedit overlay
 ```
 
 - **Two separate bridges, native and extension**: The 40 native base methods use strongly typed GDScript signatures + signals (`toggled`, `text_changed`, etc.); extension methods are batch-bound to `CuiView` in `_bind_methods` via a custom vararg `MethodBind` (`CuiExtMethodBind`), all forwarding uniformly to `cui_call` to look up and execute the handler. This keeps the native feel of `view.foo(...)` while avoiding thousands of lines of repetitive binding boilerplate.
@@ -266,31 +269,31 @@ Godot SceneTree / Input / IME / AccessKit / TextServer
 <summary><b>Project Directory Structure</b> (click to expand)</summary>
 
 ```
-src/                        C++ 扩展源码（顶层平铺，SConstruct 以 Glob("src/*.cpp") 编译）
-  cui_view.h                  公开 CuiView 类声明（唯一对外暴露的头）
-  cui_detail.h / .cpp         godot::cui_detail 通用解析/颜色/枚举/键位辅助、FrameStrings 与 opts 解析器
-  cui_view_impl.h             内部头：完整 CuiView::Impl 字段与方法声明
-  cui_view.cpp                构造/析构、生命周期转发、files_dropped 连接、_bind_methods
-  cui_view_props.cpp          属性 setter/getter、状态清理与 get_stats 等查询
-  cui_view_lifecycle.cpp      Impl 上下文 start/stop/重启、主题/本地化/减少动画、平台 iface 与窗口钩子
-  cui_view_fonts.cpp          字体加载（CJK/Emoji）与 Godot TextServer 字形提供器桥
-  cui_view_render.cpp         帧构建/软件渲染/纹理上传主流程与 IME 预编辑辅助
-  cui_view_input.cpp          鼠标/键盘/触摸/滚轮事件转发与通知处理
-  cui_view_widgets_*.cpp      基础/输入/媒体/桥接组件原生方法
-  cui_view_file_dialog.cpp    dropzone、文件拖放与原生文件对话框封装
-  cui_win_drag_drop.h/.cpp    Windows 原生 OLE IDropTarget 文件拖放悬停与精确落点桥（非 Win32 提供安全桩）
-  cui_view_accessibility.cpp  CUI 语义快照到 Godot AccessKit 的同步与动作回调
-  cui_ext.h / .cpp            扩展注册表、动态 vararg MethodBind、cui_call、arena 池、作用域栈与 canvas 桥
-  cui_ext_<domain>.cpp        13 个领域扩展实现（forms/charts/devtools/nodes_board_dock 等）
-  register_types.h/.cpp       GDExtension 入口注册
-addons/cui/                 cui.gdextension（引用 res://bin/*.dll）
-bin/                        编译产物 DLL
-demo/                       main.tscn / main.gd + 13 个分类目录脚本 cat_<domain>.gd
-docs/images/                README 展示截图（6 张 1375×950 PNG）
-tests/                      自动化测试与截图脚本
-third_party/cui/            CUI amalgamation（cui.c / cui.h / 许可证 / VERSION / THIRD_PARTY.md）
-godot-cpp/                  godot-cpp 4.7 绑定与静态库
-SConstruct / build.bat      构建配置与便捷脚本
+src/                        C++ extension source (flat layout; SConstruct compiles Glob("src/*.cpp"))
+  cui_view.h                  Public CuiView class declaration (only externally exposed header)
+  cui_detail.h / .cpp         godot::cui_detail helpers for parsing/color/enum/position, FrameStrings & opts parsing
+  cui_view_impl.h             Internal header: CuiView::Impl fields and method declarations
+  cui_view.cpp                Lifecycle/frame orchestration, files_dropped bridge, _bind_methods
+  cui_view_props.cpp          Property setters/getters, state cleanup, get_stats and other queries
+  cui_view_lifecycle.cpp      Impl start/stop, context restart/keepalive, delayed teardown, platform iface & window hooks
+  cui_view_fonts.cpp          Font loading (CJK/Emoji) and Godot TextServer glyph provider
+  cui_view_render.cpp         Frame scheduling / software render / texture upload, IME preedit overlay
+  cui_view_input.cpp          Mouse / touch / wheel / key event forwarding and notification handling
+  cui_view_widgets_*.cpp      Layout / form / media / overlay native base wrappers
+  cui_view_file_dialog.cpp    dropzone, file drop overlay, native file dialog wrapper
+  cui_win_drag_drop.h/.cpp    Windows native OLE IDropTarget file drop hover & exact drop pos (Win32 safety stubs)
+  cui_view_accessibility.cpp  CUI semantic snapshots to Godot AccessKit sync and action callbacks
+  cui_ext.h / .cpp            Extension registry, dynamic vararg MethodBind, cui_call, arena pool, open scopes, canvas bridge
+  cui_ext_<domain>.cpp        13 domain extension implementations (forms/charts/devtools/nodes_board_dock, etc.)
+  register_types.h/.cpp       GDExtension entry registration
+addons/cui/                   cui.gdextension (points to res://bin/*.dll)
+bin/                          Prebuilt DLLs
+demo/                         main.tscn / main.gd + 13 domain catalog scripts cat_<domain>.gd (all in English)
+docs/images/                  README banner (banner.png) and 6 demo screenshots (1375x950 PNG)
+tests/                        Automated test scripts
+third_party/cui/              CUI amalgamation (cui.c / cui.h / licenses / VERSION / THIRD_PARTY.md)
+godot-cpp/                    godot-cpp 4.7 compile-time static library
+SConstruct / build.bat        Build configuration and convenience script
 ```
 
 </details>

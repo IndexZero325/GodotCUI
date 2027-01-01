@@ -2,6 +2,8 @@
 
 <div align="center">
 
+<img src="docs/images/banner.png" alt="Godot CUI Banner" width="100%">
+
 # GodotCUI
 
 **[CUI](https://github.com/yappologistic/CUI) 立即模式 UI 库的 Godot 4.7 GDExtension 完整封装**
@@ -27,7 +29,7 @@ GodotCUI 把 CUI（C 语言立即模式 UI 库）封装为标准的 Godot 节点
 ## 特性亮点
 
 - **完整的 UI 组件覆盖**：CUI 的 632 个导出 C 函数中，**446 个 UI 组件函数全部可从 GDScript 调用**（40 个原生方法 + 406 个组件域函数），从基础按钮、输入框到数据网格、20+ 种图表、节点编辑器、看板、停靠工作区、代码/Markdown/富文本编辑器、AI 对话组件一应俱全。
-- **329 个组件独立文档页**：内置“组件库文档”式演示应用（23 大类、329 个组件介绍页 + 1 个概览页，共 330 页），每页都有中文简介、实时可交互预览、调用示例代码与 `opts` 参数表，支持中英文过滤。
+- **329 个组件独立文档页**：内置“组件库文档”式演示应用（23 大类、329 个组件介绍页 + 1 个概览页，共 330 页），每页都有中文简介、实时可交互预览、调用示例代码与 `opts` 参数表，支持按组件名或方法名搜索过滤。
 - **中文 CJK 与 Godot 字体互通**：默认加载系统 CJK 字体回退；`use_godot_fonts` 通过自定义 `cui_glyph_provider` 钩子让 Godot `TextServer`（FreeType hinting、灰度抗锯齿）提供字形位图与步进，CUI 专注布局与渲染。
 - **彩色 Emoji 与区域化日期**：彩色 Emoji 直接经 Godot `TextServer`（FreeType + HarfBuzz）原生渲染系统字体（Windows `seguiemj.ttf`），支持 COLR v1 渐变与 v0 分层、复合字形与肤色/ZWJ 序列，驱动 `emoji()`、`emoji_picker` 与画布 `draw_emoji`；日历/日期选择器支持中英文 `date_locale` 与 `TranslationServer` 区域自动识别。
 - **原生中文输入法（IME）**：复用 Godot IME 管线，候选窗自动跟随 CUI 光标（计入 HiDPI 拉伸缩放），预编辑文本与选区高亮叠加绘制在 CUI 画面上。
@@ -102,11 +104,11 @@ func _build() -> void:
 	column_begin({ "pad": 20, "gap": 12 })
 	heading("你好，CUI", 1)
 	secondary("这是一个 Godot Control，渲染与输入都在 CUI 中完成。")
-	name_text = input("name", { "label": "姓名", "placeholder": "请输入…", "text": name_text })
+	name_text = input("name", { "label": "姓名", "placeholder": "请输入姓名…", "text": name_text })
 	notify = checkbox("notify", "启用通知", notify)
 	if button("确定", { "variant": "primary", "icon": "check" }):
 		print("点击了确定：", name_text)
-	badge("中文", { "tone": "success", "icon": "check" })
+	badge("就绪", { "tone": "success", "icon": "check" })
 	progress(0.6, { "label": "进度", "show_value": true, "tone": "accent" })
 	column_end()
 ```
@@ -126,7 +128,7 @@ func _build() -> void:
 	# 等价写法：统一调度入口（segmented 参数为 id、选项数组、默认下标、opts）
 	var seg = cui_call("segmented", ["mode_seg", ["日", "周", "月"], 0, {}])
 
-	# begin/end 子接口同样支持（漏写 end 时帧末自动补齐，但建议手动成对闭合）
+	# begin/end 子接口同样支持（漏写 end 时帧末自动补齐，但仍建议手动成对闭合）
 	var cols = [{ "title": "指标", "width": 140 }, { "title": "数值", "width": 100, "align": "right" }]
 	cui_call("table_begin", ["t_demo", cols, { "striped": true }])
 	for row in [["Q1", 128], ["Q2", 256]]:
@@ -219,19 +221,20 @@ Demo 的 **23 大类 · 329 个组件页**分布如下（用左侧搜索框按�
 
 ```
 Godot SceneTree / Input / IME / AccessKit / TextServer
-                    │
-          CuiView : Control（src/cui_view*.cpp）
-                    │  _gui_input / _notification / _process / _draw
-          ┌─────────┴──────────┐
-          │   CuiView::Impl    │  PIMPL：状态池、FrameStrings、arena_blocks、
-          │  + 扩展组件注册表   │  ext_structs、ext_scopes、图片/终端/日志模型
-          └─────────┬──────────┘
-                    │  C API（cui.h）
-        CUI 立即模式核心（cui_begin_frame → frame_callback → end_frame）
-                    │  cui_draw_data（绘制命令）
-        cui_sw_render 软件光栅化（多线程、脏区增量）
-                    │  RGBA PackedByteArray → Image / ImageTexture
-                Control._draw() 贴图 + IME 预编辑叠加层
+                         |
+                 CuiView : Control（src/cui_view*.cpp）
+                         |  _gui_input / _notification / _process / _draw
+        +----------------v--------------------------------+
+        |  CuiView::Impl（PIMPL 状态栈、FrameStrings、      |
+        |  arena_blocks）+ 扩展域注册表（ext_structs、       |
+        |  ext_scopes、图片 / 终端 / 日志模块）             |
+        +----------------+-------------------------------+
+                         | C API（cui.h）
+           CUI 立即模式核心（cui_begin_frame -> frame_callback -> cui_end_frame）
+                         |  cui_draw_data（绘制命令列表）
+           cui_sw_render 软件光栅器（多线程、增量绘制）
+                         |  RGBA PackedByteArray -> Image / ImageTexture
+           Control._draw() 贴图 + IME 预上屏叠加层
 ```
 
 - **原生与扩展两套桥**：原生 40 个基础方法使用强类型 GDScript 签名 + 信号（`toggled`、`text_changed` 等）；扩展方法通过自定义 vararg `MethodBind`（`CuiExtMethodBind`）在 `_bind_methods` 时批量绑定到 `CuiView` 上，统一转发到 `cui_call` 查表执行 handler，既保留 `view.foo(...)` 原生手感又避免上千行重复绑定样板。
@@ -266,30 +269,30 @@ Godot SceneTree / Input / IME / AccessKit / TextServer
 <summary><b>项目目录结构</b>（点击展开）</summary>
 
 ```
-src/                        C++ 扩展源码（顶层平铺，SConstruct 以 Glob("src/*.cpp") 编译）
-  cui_view.h                  公开 CuiView 类声明（唯一对外暴露的头）
-  cui_detail.h / .cpp         godot::cui_detail 通用解析/颜色/枚举/键位辅助、FrameStrings 与 opts 解析器
-  cui_view_impl.h             内部头：完整 CuiView::Impl 字段与方法声明
-  cui_view.cpp                构造/析构、生命周期转发、files_dropped 连接、_bind_methods
-  cui_view_props.cpp          属性 setter/getter、状态清理与 get_stats 等查询
-  cui_view_lifecycle.cpp      Impl 上下文 start/stop/重启、主题/本地化/减少动画、平台 iface 与窗口钩子
-  cui_view_fonts.cpp          字体加载（CJK/Emoji）与 Godot TextServer 字形提供器桥
-  cui_view_render.cpp         帧构建/软件渲染/纹理上传主流程与 IME 预编辑辅助
-  cui_view_input.cpp          鼠标/键盘/触摸/滚轮事件转发与通知处理
-  cui_view_widgets_*.cpp      基础/输入/媒体/桥接组件原生方法
-  cui_view_file_dialog.cpp    dropzone、文件拖放与原生文件对话框封装
-  cui_win_drag_drop.h/.cpp    Windows 原生 OLE IDropTarget 文件拖放悬停与精确落点桥（非 Win32 提供安全桩）
-  cui_view_accessibility.cpp  CUI 语义快照到 Godot AccessKit 的同步与动作回调
-  cui_ext.h / .cpp            扩展注册表、动态 vararg MethodBind、cui_call、arena 池、作用域栈与 canvas 桥
+src/                        C++ 扩展源码（扁平排布，SConstruct 按 Glob("src/*.cpp") 编译）
+  cui_view.h                  公开 CuiView 类声明（唯一对外暴露头文件）
+  cui_detail.h / .cpp         godot::cui_detail 通用解析/颜色/枚举/位置辅助，FrameStrings 与 opts 参数解析
+  cui_view_impl.h             内部头文件：CuiView::Impl 字段与方法声明
+  cui_view.cpp                生命周期/帧编排、files_dropped 桥接、_bind_methods
+  cui_view_props.cpp          属性 setter/getter、状态清理、get_stats 等查询
+  cui_view_lifecycle.cpp      Impl 启动/停止、上下文重启与保活、延迟销毁、平台 iface 与窗口钩子
+  cui_view_fonts.cpp          字体加载（CJK/Emoji）与 Godot TextServer 字形提供器
+  cui_view_render.cpp         帧调度/软件渲染/纹理上传，IME 预上屏叠加层
+  cui_view_input.cpp          鼠标/触控/滚轮/键盘事件转发与通知处理
+  cui_view_widgets_*.cpp      布局/表单/媒体/覆盖层原生基础封装
+  cui_view_file_dialog.cpp    dropzone、文件拖放浮层、原生文件对话框封装
+  cui_win_drag_drop.h/.cpp    Windows 原生 OLE IDropTarget 文件拖放悬停与精确落点（含 Win32 安全桩）
+  cui_view_accessibility.cpp  CUI 语义快照到 Godot AccessKit 同步与动作回调
+  cui_ext.h / .cpp            扩展注册表、动态 vararg MethodBind、cui_call、arena 池、打开作用域栈、canvas 桥
   cui_ext_<domain>.cpp        13 个领域扩展实现（forms/charts/devtools/nodes_board_dock 等）
   register_types.h/.cpp       GDExtension 入口注册
-addons/cui/                 cui.gdextension（引用 res://bin/*.dll）
-bin/                        编译产物 DLL
-demo/                       main.tscn / main.gd + 13 个分类目录脚本 cat_<domain>.gd
-docs/images/                README 展示截图（6 张 1375×950 PNG）
-tests/                      自动化测试与截图脚本
+addons/cui/                 cui.gdextension（指向 res://bin/*.dll）
+bin/                        预编译 DLL
+demo/                       main.tscn / main.gd + 13 个领域目录脚本 cat_<domain>.gd（Demo 界面与文案为英文）
+docs/images/                README banner（banner.png）与 6 张 1375×950 英文 Demo 截图
+tests/                      自动化测试脚本
 third_party/cui/            CUI amalgamation（cui.c / cui.h / 许可证 / VERSION / THIRD_PARTY.md）
-godot-cpp/                  godot-cpp 4.7 绑定与静态库
+godot-cpp/                  godot-cpp 4.7 编译期静态库
 SConstruct / build.bat      构建配置与便捷脚本
 ```
 
