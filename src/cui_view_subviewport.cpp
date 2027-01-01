@@ -87,7 +87,13 @@ void restore_slot_viewport_state(const CuiView::Impl::SubViewportSlot &s, bool r
 Vector2 map_to_subviewport(const CuiView::Impl::SubViewportSlot &s, SubViewport *sv, const Vector2 &p) {
 	Rect2 r = (s.draw_rect.size.x > 0.0f && s.draw_rect.size.y > 0.0f) ? s.draw_rect : s.last_box_rect;
 	Vector2i ov = sv->get_size_2d_override();
-	Vector2 sz = (ov.x > 0 && ov.y > 0 && sv->is_size_2d_override_stretch_enabled()) ? Vector2(ov) : Vector2(sv->get_size());
+	Vector2 sz;
+	if (ov.x > 0 && ov.y > 0 && sv->is_size_2d_override_stretch_enabled()) {
+		sz = Vector2(ov);
+	} else {
+		sz = Vector2(s.source_w > 0 ? s.source_w : sv->get_size().x,
+				s.source_h > 0 ? s.source_h : sv->get_size().y);
+	}
 	float nx = (p.x - r.position.x) / (r.size.x > 1e-4f ? r.size.x : 1.0f);
 	float ny = (p.y - r.position.y) / (r.size.y > 1e-4f ? r.size.y : 1.0f);
 	return Vector2((s.uv_x + nx * s.uv_w) * sz.x, (s.uv_y + ny * s.uv_h) * sz.y);
@@ -265,7 +271,8 @@ Dictionary CuiView::subviewport(const String &id, SubViewport *viewport, const D
 				s.source_w = entry->w;
 				s.source_h = entry->h;
 				s.last_pull_sec = now;
-				s.force_refresh = false;
+				Vector2i cur_sv_size = viewport->get_size();
+				s.force_refresh = (entry->w != cur_sv_size.x || entry->h != cur_sv_size.y);
 			}
 		}
 	}
@@ -281,6 +288,7 @@ Dictionary CuiView::subviewport(const String &id, SubViewport *viewport, const D
 
 	s.hovered = res.hovered;
 	s.last_submit_sec = now;
+	s.submit_seq = impl_->build_seq;
 	impl_->dirty = true;
 	set_process_input(!impl_->focused_sv_key.empty());
 
@@ -294,31 +302,64 @@ Dictionary CuiView::subviewport(const String &id, SubViewport *viewport, const D
 }
 
 void CuiView::Impl::subviewport_prepare_frame() {
-	if (view_ptr) view_ptr->set_process_input(!focused_sv_key.empty());
-	if (subviewport_slots.empty()) return;
+	if (subviewport_slots.empty()) {
+		if (view_ptr && !focused_sv_key.empty()) {
+			focused_sv_key.clear();
+			view_ptr->set_process_input(false);
+		}
+		return;
+	}
 	double now = sv_now_seconds();
 	for (auto &kv : subviewport_slots) {
 		SubViewportSlot &s = kv.second;
-		if ((now - s.last_submit_sec) > 0.5) {
+		bool present = (s.sv_id != 0 && s.submit_seq == build_seq);
+		if (!present) {
 			if (focused_sv_key == kv.first) focused_sv_key.clear();
 			if (capture_sv_key == kv.first) {
 				capture_sv_key.clear();
 				sv_capture_mask = 0;
 			}
+			if (last_hover_sv_key == kv.first) last_hover_sv_key.clear();
+		}
+		if ((now - s.last_submit_sec) > 0.5) {
+			if (s.orig_update_mode >= 0) {
+				SubViewport *sv_stale = slot_sv(s);
+				if (sv_stale && sv_stale->get_update_mode() == SubViewport::UPDATE_ALWAYS) {
+					sv_stale->set_update_mode((SubViewport::UpdateMode)s.orig_update_mode);
+				}
+				s.orig_update_mode = -1;
+			}
 			continue;
 		}
+		if (!present) continue;
 		SubViewport *sv = slot_sv(s);
 		if (!sv) continue;
-		if (s.force_refresh || s.tex == 0 ||
+		Vector2i cur_sz = sv->get_size();
+		bool size_lagging = (s.source_w > 0 && s.source_h > 0 && (s.source_w != cur_sz.x || s.source_h != cur_sz.y));
+		if (s.force_refresh || size_lagging || s.tex == 0 ||
 				(s.auto_refresh && (s.refresh_interval <= 0.0f || (now - s.last_pull_sec) >= s.refresh_interval))) {
 			dirty = true;
-			return;
 		}
 	}
+	if (view_ptr) view_ptr->set_process_input(!focused_sv_key.empty());
 }
 
 bool CuiView::Impl::subviewport_input(CuiView *v, const Ref<InputEvent> &event) {
 	if (!ui || !v || event.is_null() || subviewport_slots.empty()) return false;
+
+	auto slot_present = [&](const std::string &k) -> bool {
+		auto it = subviewport_slots.find(k);
+		return it != subviewport_slots.end() && it->second.sv_id != 0 && it->second.submit_seq == build_seq && it->second.interactive;
+	};
+	if (!focused_sv_key.empty() && !slot_present(focused_sv_key)) {
+		focused_sv_key.clear();
+		v->set_process_input(false);
+	}
+	if (!capture_sv_key.empty() && !slot_present(capture_sv_key)) {
+		capture_sv_key.clear();
+		sv_capture_mask = 0;
+	}
+	if (!last_hover_sv_key.empty() && !slot_present(last_hover_sv_key)) last_hover_sv_key.clear();
 
 	auto find_key_at = [&](const Vector2 &p, bool prefer_hovered) -> std::string {
 		Rect2 view_bounds(0, 0, view_w, view_h);
@@ -326,7 +367,7 @@ bool CuiView::Impl::subviewport_input(CuiView *v, const Ref<InputEvent> &event) 
 		std::string found;
 		for (auto &kv : subviewport_slots) {
 			const SubViewportSlot &s = kv.second;
-			if (!s.interactive) continue;
+			if (!s.interactive || s.sv_id == 0 || s.submit_seq != build_seq) continue;
 			Rect2 r = (s.draw_rect.size.x > 0.0f && s.draw_rect.size.y > 0.0f) ? s.draw_rect : s.last_box_rect;
 			if (r.size.x <= 0.0f || r.size.y <= 0.0f || !r.has_point(p)) continue;
 			if (s.hovered) return kv.first;

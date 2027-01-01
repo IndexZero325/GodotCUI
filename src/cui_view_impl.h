@@ -105,6 +105,7 @@ struct CuiView::Impl {
 	std::vector<uint8_t> cjk_bold_font_bytes;
 	std::string font_info = "builtin-latin";
 	uint64_t generation = 0;
+	uint64_t build_seq = 0;
 	bool restart_pending = false;
 	cui_id restart_focus_id = 0;
 
@@ -190,6 +191,7 @@ struct CuiView::Impl {
 
 	struct SubViewportSlot {
 		uint64_t sv_id = 0;
+		uint64_t submit_seq = 0;
 		int orig_update_mode = -1;
 		bool interactive = true;
 		bool auto_refresh = true;

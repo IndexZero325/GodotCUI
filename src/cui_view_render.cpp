@@ -255,6 +255,7 @@ void CuiView::Impl::process(CuiView *v, double delta) {
 		ext_scopes.clear();
 		cui_begin_frame(ui, (float)elapsed);
 		building = true;
+		++build_seq;
 		if (frame_callback.is_valid()) {
 			frame_callback.call();
 		} else {

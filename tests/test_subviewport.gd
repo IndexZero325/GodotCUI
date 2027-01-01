@@ -78,7 +78,7 @@ func _run() -> void:
 
 	var st := {
 		"btn_clicks": 0, "wheels": 0, "drag_moves": 0, "releases": 0,
-		"interactive": true, "fit": "stretch", "slot_w": 400.0,
+		"interactive": true, "fit": "stretch", "slot_w": 400.0, "show_sv": true,
 		"rect": Rect2(), "content_rect": Rect2(), "focused": false, "cui_text": "cui_orig",
 		"clicks_pos": [],
 	}
@@ -119,13 +119,14 @@ func _run() -> void:
 	v.position = Vector2(20, 20)
 	v.size = Vector2(1000, 700)
 	v.set_frame_callback(func() -> void:
-		var r := v.subviewport("test_sv_main", sv, {
-			"width": st["slot_w"], "height": 240, "fit": st["fit"],
-			"interactive": st["interactive"], "radius": 4, "hidpi": st.get("hidpi", true),
-		})
-		st["rect"] = r["rect"]
-		st["content_rect"] = r["content_rect"]
-		st["focused"] = r["focused"]
+		if st["show_sv"]:
+			var r := v.subviewport("test_sv_main", sv, {
+				"width": st["slot_w"], "height": 240, "fit": st["fit"],
+				"interactive": st["interactive"], "radius": 4, "hidpi": st.get("hidpi", true),
+			})
+			st["rect"] = r["rect"]
+			st["content_rect"] = r["content_rect"]
+			st["focused"] = r["focused"]
 		v.label("下方区域（键盘切回 CUI 验证）")
 		st["cui_text"] = v.input("cui_below_input", {"text": st["cui_text"], "width": 260})
 	)
@@ -289,11 +290,48 @@ func _run() -> void:
 	var c8: int = int(st["btn_clicks"])
 	await click_pt(v, mapped8)
 	expect(int(st["btn_clicks"]) == c8 + 1, "click mapping stays accurate at non-1.0 display scale (clicks %d -> %d)" % [c8, int(st["btn_clicks"])])
-	root.content_scale_mode = Window.CONTENT_SCALE_MODE_DISABLED
-	root.content_scale_factor = 1.0
-	for i in 6:
+	# 9. Slot size change adapts SubViewport physical buffer and keeps click mapping exact after resize.
+	st["slot_w"] = 360.0
+	st["fit"] = "stretch"
+	for i in 12:
 		v.request_frame()
 		await process_frame
+	var exp_sz9: Vector2i = Vector2i(maxi(16, roundi(360.0 * s_avg8)), maxi(16, roundi(240.0 * s_avg8)))
+	expect(sv.size == exp_sz9, "slot width change adapts SubViewport physical size (got %s expected %s)" % [str(sv.size), str(exp_sz9)])
+	var cr9: Rect2 = st["content_rect"]
+	var sz9: Vector2 = Vector2(sv.size)
+	var mapped9 := Vector2(cr9.position.x + (90.0 / sz9.x) * cr9.size.x, cr9.position.y + (38.0 / sz9.y) * cr9.size.y)
+	var c9: int = int(st["btn_clicks"])
+	await click_pt(v, mapped9)
+	expect(int(st["btn_clicks"]) == c9 + 1, "click mapping accurate after slot resize (clicks %d -> %d)" % [c9, int(st["btn_clicks"])])
+
+	root.content_scale_mode = Window.CONTENT_SCALE_MODE_DISABLED
+	root.content_scale_factor = 1.0
+	st["slot_w"] = 400.0
+	for i in 10:
+		v.request_frame()
+		await process_frame
+
+	# 10. Leaving page (slot no longer submitted) immediately stops mouse/keyboard routing to stale SubViewport.
+	var le_node := le
+	le_node.text = "before"
+	le_node.grab_focus()
+	await click_pt(v, Vector2(st["content_rect"].position.x + 110.0 * (st["content_rect"].size.x / maxf(1.0, float(sv.size.x))) , st["content_rect"].position.y + 86.0 * (st["content_rect"].size.y / maxf(1.0, float(sv.size.y)))))
+	var focused_before_hide: bool = v.is_processing_input()
+	st["show_sv"] = false
+	for i in 4:
+		v.request_frame()
+		await process_frame
+	var clicks_before_leave: int = int(st["btn_clicks"])
+	var text_before_leave: String = le_node.text
+	var old_cr: Rect2 = st["content_rect"]
+	await click_pt(v, Vector2(old_cr.position.x + (90.0 / maxf(1.0, float(sv.size.x))) * old_cr.size.x, old_cr.position.y + (38.0 / maxf(1.0, float(sv.size.y))) * old_cr.size.y))
+	await push_key(KEY_Z, 122)
+	await wait_frames(4)
+	expect(focused_before_hide and not v.is_processing_input(),
+		"leaving page disables CuiView keyboard _input capture immediately (before=%s after=%s)" % [str(focused_before_hide), str(v.is_processing_input())])
+	expect(int(st["btn_clicks"]) == clicks_before_leave, "mouse click on old slot rect on new page does not reach hidden SubViewport (%d -> %d)" % [clicks_before_leave, int(st["btn_clicks"])])
+	expect(le_node.text == text_before_leave, "keyboard after leaving page does not type into hidden SubViewport (text='%s')" % le_node.text)
 
 	v.queue_free()
 	await wait_frames(3)
