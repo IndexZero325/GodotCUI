@@ -16,7 +16,7 @@ Build Godot UIs directly with high-performance C immediate-mode UI — full widg
 [![CUI](https://img.shields.io/badge/CUI-master%20e81631f%20%7C%20MIT-f97316)](https://github.com/yappologistic/CUI)
 ![GDExtension](https://img.shields.io/badge/GDExtension-Software%20Renderer-6366f1)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-![Component Pages](https://img.shields.io/badge/%E7%BB%84%E4%BB%B6%E9%A1%B5-329%20%2F%2023%20%E5%A4%A7%E7%B1%BB-0ea5e9)
+![Component Pages](https://img.shields.io/badge/Component%20Pages-329%20%2F%2023%20Categories-0ea5e9)
 
 **[Features](#features)** · **[Screenshots](#screenshots)** · **[Quick Start](#quick-start)** · **[Component Coverage](#component-coverage)** · **[API Reference](#api-reference)** · **[Architecture](#architecture)** · **[Build and Test](#build-and-test)**
 
