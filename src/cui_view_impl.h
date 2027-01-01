@@ -203,6 +203,12 @@ struct CuiView::Impl {
 		Rect2 draw_rect;
 		float uv_x = 0.0f, uv_y = 0.0f, uv_w = 1.0f, uv_h = 1.0f;
 		bool hovered = false;
+		bool hidpi = true;
+		bool applied_hidpi = false;
+		int orig_w = 0, orig_h = 0;
+		int orig_ov_w = 0, orig_ov_h = 0;
+		bool orig_ov_stretch = false;
+		float scale = 1.0f;
 		double last_submit_sec = -1000.0;
 		double last_pull_sec = -1000.0;
 		bool force_refresh = true;
@@ -299,7 +305,7 @@ struct CuiView::Impl {
 	void deactivate_ime(CuiView *v);
 	void subviewport_prepare_frame();
 	bool subviewport_input(CuiView *v, const Ref<InputEvent> &event);
-	void clear_subviewport_slots(bool restore_update_mode);
+	void clear_subviewport_slots(bool restore_state);
 	void set_preedit(CuiView *v, const String &text, const Vector2i &sel);
 	Vector2 caret_to_window_px(CuiView *v) const;
 	void update_ime_after_frame(CuiView *v);

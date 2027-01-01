@@ -44,6 +44,17 @@ void subviewport_canvas_paint(cui_ctx *ui, cui_rect r, void *user) {
 		uv = { (1.0f - uw) * 0.5f, (1.0f - vh) * 0.5f, uw, vh };
 	}
 
+	if (s->hidpi && s->scale > 0.0f && s->source_w > 0 && s->source_h > 0 && s->fit != 2) {
+		float sc = s->scale;
+		float dw_px = dest.w * sc, dh_px = dest.h * sc;
+		if (std::fabs(dw_px - (float)s->source_w) <= 2.5f && std::fabs(dh_px - (float)s->source_h) <= 2.5f) {
+			dest.x = std::floor(dest.x * sc + 0.5f) / sc;
+			dest.y = std::floor(dest.y * sc + 0.5f) / sc;
+			dest.w = (float)s->source_w / sc;
+			dest.h = (float)s->source_h / sc;
+		}
+	}
+
 	s->draw_rect = Rect2(dest.x, dest.y, dest.w, dest.h);
 	s->uv_x = uv.x;
 	s->uv_y = uv.y;
@@ -60,9 +71,23 @@ SubViewport *slot_sv(const CuiView::Impl::SubViewportSlot &s) {
 	return Object::cast_to<SubViewport>(ObjectDB::get_instance(s.sv_id));
 }
 
+void restore_slot_viewport_state(const CuiView::Impl::SubViewportSlot &s, bool restore_size) {
+	SubViewport *sv = slot_sv(s);
+	if (!sv) return;
+	if (restore_size && s.orig_w > 0 && s.orig_h > 0) {
+		sv->set_size_2d_override(Vector2i(s.orig_ov_w, s.orig_ov_h));
+		sv->set_size_2d_override_stretch(s.orig_ov_stretch);
+		sv->set_size(Vector2i(s.orig_w, s.orig_h));
+	}
+	if (s.orig_update_mode >= 0 && sv->get_update_mode() == SubViewport::UPDATE_ALWAYS) {
+		sv->set_update_mode((SubViewport::UpdateMode)s.orig_update_mode);
+	}
+}
+
 Vector2 map_to_subviewport(const CuiView::Impl::SubViewportSlot &s, SubViewport *sv, const Vector2 &p) {
 	Rect2 r = (s.draw_rect.size.x > 0.0f && s.draw_rect.size.y > 0.0f) ? s.draw_rect : s.last_box_rect;
-	Vector2 sz = Vector2(sv->get_size());
+	Vector2i ov = sv->get_size_2d_override();
+	Vector2 sz = (ov.x > 0 && ov.y > 0 && sv->is_size_2d_override_stretch_enabled()) ? Vector2(ov) : Vector2(sv->get_size());
 	float nx = (p.x - r.position.x) / (r.size.x > 1e-4f ? r.size.x : 1.0f);
 	float ny = (p.y - r.position.y) / (r.size.y > 1e-4f ? r.size.y : 1.0f);
 	return Vector2((s.uv_x + nx * s.uv_w) * sz.x, (s.uv_y + ny * s.uv_h) * sz.y);
@@ -142,13 +167,15 @@ Dictionary CuiView::subviewport(const String &id, SubViewport *viewport, const D
 	}
 
 	if (s.sv_id != (uint64_t)viewport->get_instance_id()) {
-		if (s.orig_update_mode >= 0) {
-			SubViewport *old_sv = slot_sv(s);
-			if (old_sv && old_sv->get_update_mode() == SubViewport::UPDATE_ALWAYS) {
-				old_sv->set_update_mode((SubViewport::UpdateMode)s.orig_update_mode);
-			}
-			s.orig_update_mode = -1;
-		}
+		if (s.sv_id != 0) restore_slot_viewport_state(s, s.applied_hidpi);
+		s.orig_update_mode = -1;
+		s.applied_hidpi = false;
+		s.orig_w = viewport->get_size().x;
+		s.orig_h = viewport->get_size().y;
+		Vector2i ov0 = viewport->get_size_2d_override();
+		s.orig_ov_w = ov0.x;
+		s.orig_ov_h = ov0.y;
+		s.orig_ov_stretch = viewport->is_size_2d_override_stretch_enabled();
 		s.sv_id = (uint64_t)viewport->get_instance_id();
 		s.tex = 0;
 		s.force_refresh = true;
@@ -181,6 +208,45 @@ Dictionary CuiView::subviewport(const String &id, SubViewport *viewport, const D
 		}
 	}
 
+	s.hidpi = opt_bool(opts, "hidpi", true);
+	float cur_scale = impl_->scale;
+	if (cur_scale <= 0.0f) cur_scale = impl_->compute_scale(this);
+	if (!std::isfinite(cur_scale) || cur_scale <= 0.0f) cur_scale = 1.0f;
+	s.scale = cur_scale;
+
+	cui_size w = CUI_FILL;
+	int def_h = s.orig_h > 0 ? s.orig_h : 240;
+	cui_size h = CUI_PX(def_h);
+	if (has_key(opts, "width")) parse_size(get_val(opts, "width"), &w);
+	if (has_key(opts, "height")) parse_size(get_val(opts, "height"), &h);
+
+	if (s.hidpi) {
+		float bw = (w.kind == CUI_SIZE_FIXED) ? w.value
+				: (s.last_box_rect.size.x > 0.0f ? s.last_box_rect.size.x : (float)s.orig_w);
+		float bh = (h.kind == CUI_SIZE_FIXED) ? h.value
+				: (s.last_box_rect.size.y > 0.0f ? s.last_box_rect.size.y : (float)s.orig_h);
+		if (std::isfinite(bw) && std::isfinite(bh) && bw > 0.0f && bh > 0.0f) {
+			int pw = std::clamp((int)std::round(bw * cur_scale), 16, 8192);
+			int ph = std::clamp((int)std::round(bh * cur_scale), 16, 8192);
+			Vector2i target(pw, ph);
+			Vector2i old_sz = viewport->get_size();
+			if (old_sz != target) viewport->set_size(target);
+			if (viewport->get_size_2d_override() != Vector2i(0, 0)) viewport->set_size_2d_override(Vector2i(0, 0));
+			if (viewport->is_size_2d_override_stretch_enabled()) viewport->set_size_2d_override_stretch(false);
+			s.applied_hidpi = true;
+			if (old_sz != target) s.force_refresh = true;
+		}
+	} else if (s.applied_hidpi) {
+		restore_slot_viewport_state(s, true);
+		s.orig_update_mode = viewport->get_update_mode();
+		if (opt_bool(opts, "set_update_always", true) && s.orig_update_mode >= 0 && s.orig_update_mode != (int)SubViewport::UPDATE_ALWAYS) {
+			viewport->set_update_mode(SubViewport::UPDATE_ALWAYS);
+		}
+		s.applied_hidpi = false;
+		s.tex = 0;
+		s.force_refresh = true;
+	}
+
 	double now = sv_now_seconds();
 	bool due = s.force_refresh || s.tex == 0 ||
 			(s.auto_refresh && (s.refresh_interval <= 0.0f || (now - s.last_pull_sec) >= s.refresh_interval));
@@ -203,12 +269,6 @@ Dictionary CuiView::subviewport(const String &id, SubViewport *viewport, const D
 			}
 		}
 	}
-
-	cui_size w = CUI_FILL;
-	int def_h = viewport->get_size().y > 0 ? viewport->get_size().y : 240;
-	cui_size h = CUI_PX(def_h);
-	if (has_key(opts, "width")) parse_size(get_val(opts, "width"), &w);
-	if (has_key(opts, "height")) parse_size(get_val(opts, "height"), &h);
 
 	cui_canvas_opts co;
 	co.focusable = false;
@@ -433,17 +493,12 @@ bool CuiView::Impl::subviewport_input(CuiView *v, const Ref<InputEvent> &event) 
 	return false;
 }
 
-void CuiView::Impl::clear_subviewport_slots(bool restore_update_mode) {
+void CuiView::Impl::clear_subviewport_slots(bool restore_state) {
 	if (view_ptr) view_ptr->set_process_input(false);
-	if (restore_update_mode) {
+	if (restore_state) {
 		for (auto &kv : subviewport_slots) {
 			SubViewportSlot &s = kv.second;
-			if (s.orig_update_mode >= 0) {
-				SubViewport *sv = slot_sv(s);
-				if (sv && sv->get_update_mode() == SubViewport::UPDATE_ALWAYS) {
-					sv->set_update_mode((SubViewport::UpdateMode)s.orig_update_mode);
-				}
-			}
+			restore_slot_viewport_state(s, s.applied_hidpi);
 		}
 	}
 	subviewport_slots.clear();

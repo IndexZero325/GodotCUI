@@ -384,6 +384,7 @@ const DOCS_C := {
 			["interactive", "bool，默认 true：转发鼠标/键盘/滚轮到 SubViewport，并吞掉对应 CUI 滚轮与键盘输入；false 时不拦截，鼠标穿透给下层 CUI"],
 			["auto_refresh / refresh_interval", "auto_refresh 默认 true：组件在页面提交期间自动驱动 CUI 帧更新像素；refresh_interval（秒）> 0 时可降频回读省资源"],
 			["radius / tint", "图片圆角点数（默认 0）与叠色（Color 或颜色 token），均由 CUI 软件绘制器原生处理"],
+			["hidpi", "bool，默认 true：按 CUI 槽位逻辑尺寸 × 缩放系数匹配 SubViewport 物理像素缓冲并关闭 size_2d_override 拉伸，实现纹理与字体 1:1 物理像素原生渲染不模糊；false 保持 SubViewport 原始像素尺寸。切换或释放视图自动恢复原尺寸"],
 			["焦点规则", "点击交互槽位内部把键盘交给 SubViewport 并清空 CUI 内部文本焦点；点击外部区域或视图失焦后键盘交还给 CUI"],
 			["返回值", "Dictionary：{rect, content_rect, hovered（CUI 裁剪感知）, focused, size, valid}"],
 		],

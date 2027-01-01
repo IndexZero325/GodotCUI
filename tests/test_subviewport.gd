@@ -121,7 +121,7 @@ func _run() -> void:
 	v.set_frame_callback(func() -> void:
 		var r := v.subviewport("test_sv_main", sv, {
 			"width": st["slot_w"], "height": 240, "fit": st["fit"],
-			"interactive": st["interactive"], "radius": 4,
+			"interactive": st["interactive"], "radius": 4, "hidpi": st.get("hidpi", true),
 		})
 		st["rect"] = r["rect"]
 		st["content_rect"] = r["content_rect"]
@@ -137,12 +137,18 @@ func _run() -> void:
 	var cb_rect: Rect2 = st["rect"]
 	expect(cb_rect.size.x > 100.0 and cb_rect.size.y > 50.0, "subviewport slot laid out inside CUI (%s)" % str(cb_rect))
 	expect(sv.get_update_mode() == SubViewport.UPDATE_ALWAYS, "subviewport update_mode switched to UPDATE_ALWAYS")
+	expect(sv.get_size_2d_override() == Vector2i(0, 0) and not sv.is_size_2d_override_stretch_enabled(),
+		"hidpi renders SubViewport in native 1:1 pixel space without stretch override (got %s)" % str(sv.get_size_2d_override()))
+	var xf_scale: Vector2 = (root.get_stretch_transform() * v.get_global_transform_with_canvas()).get_scale()
+	var s_avg: float = clampf((absf(xf_scale.x) + absf(xf_scale.y)) * 0.5, 0.5, 4.0)
+	var exp_phys := Vector2i(maxi(16, roundi(400.0 * s_avg)), maxi(16, roundi(240.0 * s_avg)))
+	expect(sv.size == exp_phys, "hidpi physical SubViewport buffer matches CUI scale (got %s expected %s)" % [str(sv.size), str(exp_phys)])
 	if not headless:
 		expect(st["content_rect"].size.x > 100.0, "subviewport texture pixel cache valid in window mode")
 
 	# 1. Click inner Godot Button (center of Rect2(20,20,140,36) = (90, 38)).
 	var r0: Rect2 = st["content_rect"]
-	var p_btn := sv_local_to_cui(r0, Vector2(400, 240), Vector2(90, 38))
+	var p_btn := sv_local_to_cui(r0, Vector2(sv.size), Vector2(90, 38))
 	# Focus CUI input first to verify CUI focus yields to subviewport on click.
 	await click_pt(v, r0.position + Vector2(r0.size.x * 0.5, 235.0)) # click CUI label area below slot
 	var cui_pos_probe := r0.position + Vector2(r0.size.x * 0.5, r0.size.y + 22.0)
@@ -152,7 +158,7 @@ func _run() -> void:
 	expect(not bool(st["focused"]) == false, "slot reports keyboard focus after click (focused=%s)" % str(st["focused"]))
 
 	# 2. Click inner LineEdit and type keys via CuiView -> SubViewport routing.
-	var p_le := sv_local_to_cui(r0, Vector2(400, 240), Vector2(110, 86))
+	var p_le := sv_local_to_cui(r0, Vector2(sv.size), Vector2(110, 86))
 	await click_pt(v, p_le)
 	expect(sv.gui_get_focus_owner() == le, "clicking LineEdit inside SubViewport gives Godot GUI focus to it")
 	var before_cui: String = str(st["cui_text"])
@@ -165,7 +171,7 @@ func _run() -> void:
 	expect(str(st["cui_text"]) == before_cui, "CUI input does not receive characters while subviewport owns keyboard (%s)" % str(st["cui_text"]))
 
 	# 3. Drag outside slot boundary while held -> captured motion + release still delivered.
-	var p_drag_start := sv_local_to_cui(r0, Vector2(400, 240), Vector2(40, 170))
+	var p_drag_start := sv_local_to_cui(r0, Vector2(sv.size), Vector2(40, 170))
 	await click_pt(v, p_drag_start)
 	# click_pt already pressed and released once; now do explicit press + outside move + release.
 	var ps := to_global(v, p_drag_start)
@@ -217,19 +223,24 @@ func _run() -> void:
 	await wait_frames(2)
 	expect(int(st["wheels"]) >= 1, "mouse wheel inside subviewport forwarded to inner GUI (wheels=%d)" % int(st["wheels"]))
 
-	# 5. contain fit with wide letterbox slot: map center of inner Button with letterbox offset.
+	# 5. contain fit with hidpi off: original 400x240 content letterboxed in wide 520x240 slot.
 	st["fit"] = "contain"
 	st["slot_w"] = 520.0
-	for i in 6:
+	st["hidpi"] = false
+	for i in 8:
 		v.request_frame()
 		await process_frame
+	expect(sv.size == Vector2i(400, 240), "switching hidpi=false restores original SubViewport size (%s)" % str(sv.size))
 	# content rect for 400x240 in 520x240 contain: w=400, x offset=60.
 	var slot_r: Rect2 = st["rect"]
 	var contain_w: float = minf(slot_r.size.x, slot_r.size.y * (400.0 / 240.0))
 	var contain_h: float = contain_w * (240.0 / 400.0)
 	var expected_cx: float = slot_r.position.x + (slot_r.size.x - contain_w) * 0.5
 	var expected_cy: float = slot_r.position.y + (slot_r.size.y - contain_h) * 0.5
-	var mapped_btn := Vector2(expected_cx + 90.0 / 400.0 * contain_w, expected_cy + 38.0 / 240.0 * contain_h)
+	var cr5: Rect2 = st["content_rect"]
+	expect(absf(cr5.position.x - expected_cx) < 1.0 and absf(cr5.size.x - contain_w) < 1.0,
+		"contain letterbox rect centers content inside slot (got %s expected x=%.2f w=%.2f)" % [str(cr5), expected_cx, contain_w])
+	var mapped_btn := Vector2(cr5.position.x + 90.0 / 400.0 * cr5.size.x, cr5.position.y + 38.0 / 240.0 * cr5.size.y)
 	var c0: int = int(st["btn_clicks"])
 	await click_pt(v, mapped_btn)
 	expect(int(st["btn_clicks"]) == c0 + 1, "contain letterbox fit maps click position accurately (clicks %d -> %d)" % [c0, int(st["btn_clicks"])])
@@ -239,32 +250,56 @@ func _run() -> void:
 	for i in 5:
 		v.request_frame()
 		await process_frame
-	var slot_r2: Rect2 = st["rect"]
-	var mapped_btn2 := Vector2(slot_r2.position.x + (90.0 / 520.0) * slot_r2.size.x, slot_r2.position.y + (38.0 / 240.0) * slot_r2.size.y)
-	# Recompute mapped button using content_rect directly.
 	var cr6: Rect2 = st["content_rect"]
-	mapped_btn2 = Vector2(cr6.position.x + (90.0 / 400.0) * cr6.size.x, cr6.position.y + (38.0 / 240.0) * cr6.size.y)
+	var mapped_btn2 := Vector2(cr6.position.x + (90.0 / 400.0) * cr6.size.x, cr6.position.y + (38.0 / 240.0) * cr6.size.y)
 	var c6: int = int(st["btn_clicks"])
 	await click_pt(v, mapped_btn2)
 	expect(int(st["btn_clicks"]) == c6, "interactive=false disables SubViewport input forwarding")
 
-	# 7. CUI context restart (font provider toggle) keeps slot alive and clickable afterwards.
+	# 7. CUI context restart (font provider toggle) keeps slot alive and clickable afterwards (with hidpi re-enabled).
 	st["interactive"] = true
+	st["hidpi"] = true
 	v.use_godot_fonts = not v.use_godot_fonts
 	await wait_frames(10)
-	for i in 6:
+	for i in 10:
 		v.request_frame()
 		await process_frame
 	var cr7: Rect2 = st["content_rect"]
-	var mapped_btn7 := Vector2(cr7.position.x + (90.0 / 400.0) * cr7.size.x, cr7.position.y + (38.0 / 240.0) * cr7.size.y)
+	var sz7: Vector2 = Vector2(sv.size)
+	var mapped_btn7 := Vector2(cr7.position.x + (90.0 / sz7.x) * cr7.size.x, cr7.position.y + (38.0 / sz7.y) * cr7.size.y)
 	var c7: int = int(st["btn_clicks"])
 	await click_pt(v, mapped_btn7)
 	expect(int(st["btn_clicks"]) == c7 + 1, "subviewport slot works after CUI context/font restart (clicks %d -> %d)" % [c7, int(st["btn_clicks"])])
 	expect(sv.get_update_mode() == SubViewport.UPDATE_ALWAYS, "active slot keeps SubViewport update mode for CPU readback")
 
+	root.content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
+	root.content_scale_factor = 1.5
+	for i in 10:
+		v.request_frame()
+		await process_frame
+	var ov8: Vector2i = sv.get_size_2d_override()
+	var xf_scale8: Vector2 = (root.get_stretch_transform() * v.get_global_transform_with_canvas()).get_scale()
+	var s_avg8: float = clampf((absf(xf_scale8.x) + absf(xf_scale8.y)) * 0.5, 0.5, 4.0)
+	var exp_phys8 := Vector2i(maxi(16, roundi(520.0 * s_avg8)), maxi(16, roundi(240.0 * s_avg8)))
+	expect(ov8 == Vector2i(0, 0) and sv.size == exp_phys8 and sv.size != Vector2i(400, 240),
+		"hidpi at non-1.0 stretch scale renders SubViewport at box physical pixel size (size=%s expected %s)" % [str(sv.size), str(exp_phys8)])
+	var cr8: Rect2 = st["content_rect"]
+	var sz8: Vector2 = Vector2(sv.size)
+	var mapped8 := Vector2(cr8.position.x + (90.0 / sz8.x) * cr8.size.x, cr8.position.y + (38.0 / sz8.y) * cr8.size.y)
+	var c8: int = int(st["btn_clicks"])
+	await click_pt(v, mapped8)
+	expect(int(st["btn_clicks"]) == c8 + 1, "click mapping stays accurate at non-1.0 display scale (clicks %d -> %d)" % [c8, int(st["btn_clicks"])])
+	root.content_scale_mode = Window.CONTENT_SCALE_MODE_DISABLED
+	root.content_scale_factor = 1.0
+	for i in 6:
+		v.request_frame()
+		await process_frame
+
 	v.queue_free()
 	await wait_frames(3)
 	expect(sv.get_update_mode() != SubViewport.UPDATE_ALWAYS, "removing CuiView restores original SubViewport update_mode (%d)" % int(sv.get_update_mode()))
+	expect(sv.size == Vector2i(400, 240) and sv.get_size_2d_override() == Vector2i(0, 0),
+		"removing CuiView restores original SubViewport size and clears hidpi override (size=%s ov=%s)" % [str(sv.size), str(sv.get_size_2d_override())])
 	sv.queue_free()
 	await wait_frames(3)
 
