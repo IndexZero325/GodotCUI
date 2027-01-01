@@ -64,7 +64,6 @@ struct CuiView::Impl {
 
 	cui_sw_renderer *sw = nullptr;
 	cui_ctx *ui = nullptr;
-	Window *window_ref = nullptr;
 
 	// Properties.
 	Callable frame_callback;
@@ -80,8 +79,6 @@ struct CuiView::Impl {
 	bool applied_reduced_motion = false;
 	bool reduced_motion_synced = false;
 	bool custom_title_bar = false;
-	uint64_t title_bar_win_id = 0;
-	bool title_bar_win_modified = false;
 	bool accessibility_enabled = false;
 
 	struct A11yElementCache {
@@ -264,10 +261,6 @@ struct CuiView::Impl {
 	bool start(CuiView *v);
 	void stop(CuiView *v, bool clear_restart_focus = true);
 	void apply_platform_iface();
-	void restore_title_bar_window();
-	void sync_title_bar_window(CuiView *v);
-	static bool cb_window_frame(void *user, cui_window_frame *frame);
-	static void cb_window_button(void *user, cui_window_button button);
 	static void cb_set_clipboard(void *user, const char *utf8);
 	static const char *cb_get_clipboard(void *user);
 	static void cb_set_cursor(void *user, cui_cursor cursor);

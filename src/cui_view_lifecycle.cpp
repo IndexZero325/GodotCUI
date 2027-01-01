@@ -2,16 +2,6 @@
 
 namespace godot {
 
-namespace {
-
-struct BorderlessWindowRef {
-	bool saved_borderless = false;
-	int refs = 0;
-};
-std::unordered_map<uint64_t, BorderlessWindowRef> g_borderless_refs;
-
-}
-
 void CuiView::Impl::apply_date_strings() {
 		if (!ui) return;
 		String loc = date_locale;
@@ -117,10 +107,8 @@ bool CuiView::Impl::start(CuiView *v) {
 		apply_date_strings();
 		reduced_motion_synced = false;
 		apply_reduced_motion();
-		window_ref = v ? v->get_window() : nullptr;
 		if (accessibility_enabled) cui_semantics_enable(ui, true);
 		apply_platform_iface();
-		if (custom_title_bar) sync_title_bar_window(v);
 		if (use_godot_fonts && ensure_text_server().is_valid()) {
 			cui_glyph_provider gp;
 			gp.user = this;
@@ -148,7 +136,6 @@ void CuiView::Impl::stop(CuiView *v, bool clear_restart_focus) {
 		if (ui) cui_input_file_hover(ui, false, 0, 0);
 		trackpad_state = 0;
 		drop_pos_override_valid = false;
-		window_ref = nullptr;
 		generation++;
 		building = false;
 		restart_pending = false;
@@ -204,91 +191,8 @@ void CuiView::Impl::apply_platform_iface() {
 		pi.get_clipboard = cb_get_clipboard;
 		pi.set_cursor = cb_set_cursor;
 		pi.set_text_input_rect = cb_set_text_input_rect;
-		pi.window_frame = custom_title_bar ? cb_window_frame : nullptr;
-		pi.window_button = custom_title_bar ? cb_window_button : nullptr;
 		pi.draw_emoji = (load_emoji && ensure_emoji_font()) ? &cb_draw_emoji : nullptr;
 		cui_set_platform(ui, &pi);
-	}
-
-void CuiView::Impl::restore_title_bar_window() {
-		if (!title_bar_win_modified) return;
-		uint64_t old_wid = title_bar_win_id;
-		title_bar_win_modified = false;
-		title_bar_win_id = 0;
-		auto it = g_borderless_refs.find(old_wid);
-		if (it == g_borderless_refs.end()) return;
-		if (it->second.refs > 1) {
-			it->second.refs -= 1;
-			return;
-		}
-		bool saved = it->second.saved_borderless;
-		g_borderless_refs.erase(it);
-		Window *win = Object::cast_to<Window>(ObjectDB::get_instance(old_wid));
-		if (win) win->set_flag(Window::FLAG_BORDERLESS, saved);
-	}
-
-void CuiView::Impl::sync_title_bar_window(CuiView *v) {
-		if (custom_title_bar) {
-			Window *w = v ? v->get_window() : nullptr;
-			if (w) {
-				uint64_t wid = (uint64_t)w->get_instance_id();
-				if (title_bar_win_modified) {
-					if (title_bar_win_id == wid) {
-						w->set_flag(Window::FLAG_BORDERLESS, true);
-						apply_platform_iface();
-						dirty = true;
-						return;
-					}
-					restore_title_bar_window();
-				}
-				auto it = g_borderless_refs.find(wid);
-				if (it == g_borderless_refs.end()) {
-					g_borderless_refs[wid] = { w->get_flag(Window::FLAG_BORDERLESS), 1 };
-				} else {
-					it->second.refs += 1;
-				}
-				w->set_flag(Window::FLAG_BORDERLESS, true);
-				title_bar_win_id = wid;
-				title_bar_win_modified = true;
-			}
-		} else {
-			restore_title_bar_window();
-		}
-		apply_platform_iface();
-		dirty = true;
-	}
-
-bool CuiView::Impl::cb_window_frame(void *user, cui_window_frame *frame) {
-		Impl *self = (Impl *)user;
-		if (!self || !frame) return false;
-		Window *win = self->window_ref;
-		frame->maximized = win && win->get_mode() == Window::MODE_MAXIMIZED;
-		frame->resizable = win ? !win->get_flag(Window::FLAG_RESIZE_DISABLED) : true;
-		frame->system_buttons = false;
-		frame->system_buttons_rect = cui_rect{ 0, 0, 0, 0 };
-		return win != nullptr;
-	}
-
-void CuiView::Impl::cb_window_button(void *user, cui_window_button button) {
-		Impl *self = (Impl *)user;
-		if (!self || !self->window_ref) return;
-		Window *win = self->window_ref;
-		DisplayServer *ds = DisplayServer::get_singleton();
-		int wid = (int)win->get_window_id();
-		switch (button) {
-			case CUI_WINDOW_BUTTON_MINIMIZE:
-				if (ds) ds->call_deferred("window_set_mode", (int)DisplayServer::WINDOW_MODE_MINIMIZED, wid);
-				break;
-			case CUI_WINDOW_BUTTON_MAXIMIZE:
-				if (ds) ds->call_deferred("window_set_mode", (int)DisplayServer::WINDOW_MODE_MAXIMIZED, wid);
-				break;
-			case CUI_WINDOW_BUTTON_RESTORE:
-				if (ds) ds->call_deferred("window_set_mode", (int)DisplayServer::WINDOW_MODE_WINDOWED, wid);
-				break;
-			case CUI_WINDOW_BUTTON_CLOSE:
-				win->call_deferred("propagate_notification", Node::NOTIFICATION_WM_CLOSE_REQUEST);
-				break;
-		}
 	}
 
 void CuiView::Impl::cb_set_clipboard(void *user, const char *utf8) {

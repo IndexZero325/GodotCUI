@@ -47,32 +47,6 @@ void CuiView::Impl::gui_input(CuiView *v, const Ref<InputEvent> &event) {
 				if (pressed && !v->has_focus()) v->grab_focus();
 				if (Object::cast_to<CuiView>(ObjectDB::get_instance(vid)) == nullptr) return;
 				if (!ui || generation != gen) return;
-				if (custom_title_bar && pressed) {
-					cui_title_bar_hit hit = cui_title_bar_hit_test(ui, p.x, p.y);
-					if (hit == CUI_TITLE_BAR_CAPTION) {
-						DisplayServer *ds = DisplayServer::get_singleton();
-						Window *win = v->get_window();
-						if (ds && win) {
-							if (mb->is_double_click()) {
-								bool maxed = win->get_mode() == Window::MODE_MAXIMIZED;
-								int mode_val = maxed ? (int)DisplayServer::WINDOW_MODE_WINDOWED : (int)DisplayServer::WINDOW_MODE_MAXIMIZED;
-								ds->call_deferred("window_set_mode", mode_val, win->get_window_id());
-							} else {
-								uint64_t drag_vid = vid;
-								uint64_t drag_gen = gen;
-								ds->window_start_drag(win->get_window_id());
-								CuiView *cv = Object::cast_to<CuiView>(ObjectDB::get_instance(drag_vid));
-								if (!cv || !cv->impl_ || cv->impl_ != this || cv->impl_->generation != drag_gen) return;
-								cv->impl_->dirty = true;
-								cv->accept_event();
-								return;
-							}
-						}
-						dirty = true;
-						v->accept_event();
-						return;
-					}
-				}
 				cui_input_mouse_button(ui, CUI_MOUSE_LEFT, pressed);
 			} else if (b == MOUSE_BUTTON_RIGHT) {
 				cui_input_mouse_button(ui, CUI_MOUSE_RIGHT, pressed);

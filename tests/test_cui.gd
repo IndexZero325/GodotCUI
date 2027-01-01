@@ -1341,53 +1341,68 @@ func _run_extra() -> void:
 	vdz.free()
 	await wait_frames(3)
 
-	# 28. custom_title_bar on an isolated child Window: borderless flag, hooks render, auto-close, restart backup, restore.
-	var w2 := Window.new()
-	w2.title = "TB Test"
-	w2.size = Vector2i(700, 450)
-	root.add_child(w2)
+	# 28. title_bar is a pure CUI bar container: never touches native Window flags, drag or buttons.
 	var vtb: Control = ClassDB.instantiate("CuiView")
-	vtb.size = Vector2(700, 450)
-	w2.add_child(vtb)
-	var exb := { "leave_open": false }
+	vtb.position = Vector2(40, 40)
+	vtb.size = Vector2(640, 220)
+	root.add_child(vtb)
+	var tb_st := { "leave_open": false, "clicks": 0, "btn_rect": Rect2() }
 	vtb.set_frame_callback(func():
-		if exb["leave_open"]:
+		if tb_st["leave_open"]:
 			vtb.title_bar_begin("tb_auto", { "title": "自动补齐", "icon": "star", "no_window_buttons": true })
 			vtb.label("未闭合标题栏")
 		else:
 			vtb.title_bar_begin("tb", { "title": "我的窗口", "icon": "star" })
-			vtb.label("标题栏内容")
-			vtb.title_bar_end())
+			vtb.spacer()
+			if vtb.button("标题栏动作", { "variant": "ghost", "size": "sm" }):
+				tb_st["clicks"] = int(tb_st["clicks"]) + 1
+			tb_st["btn_rect"] = vtb.get_last_rect()
+			vtb.title_bar_end()
+			vtb.label("标题栏正文"))
+	var tb_flag0: bool = root.get_flag(Window.FLAG_BORDERLESS)
 	vtb.set_custom_title_bar(true)
 	await wait_frames(5)
-	check(vtb.is_custom_title_bar() and bool(w2.get_flag(Window.FLAG_BORDERLESS)) and bool(vtb.get_stats()["texture_valid"]) and int(vtb.get_stats()["draw_calls"]) > 0, "custom_title_bar sets child Window borderless and renders window buttons")
+	check(vtb.is_custom_title_bar() and root.get_flag(Window.FLAG_BORDERLESS) == tb_flag0 and bool(vtb.get_stats()["texture_valid"]) and int(vtb.get_stats()["draw_calls"]) > 0,
+		"custom_title_bar compatibility flag does not alter Window FLAG_BORDERLESS and title bar renders")
 
-	exb["leave_open"] = true
+	var brect: Rect2 = tb_st["btn_rect"]
+	if brect.size.x > 10.0:
+		click_at(vtb.get_global_transform_with_canvas() * (brect.position + brect.size * 0.5))
+		await wait_frames(3)
+	check(int(tb_st["clicks"]) == 1, "custom button inside title_bar handles click normally (clicks=%d)" % int(tb_st["clicks"]))
+
+	var cap_local: Vector2 = Vector2(maxf(20.0, brect.position.x - 140.0), brect.position.y + brect.size.y * 0.5)
+	var cap_global: Vector2 = vtb.get_global_transform_with_canvas() * cap_local
+	var pos_before: Vector2i = root.position
+	var mode_before: int = int(root.mode)
+	mouse_move(cap_global)
+	var dbl := InputEventMouseButton.new()
+	dbl.button_index = MOUSE_BUTTON_LEFT
+	dbl.pressed = true
+	dbl.double_click = true
+	dbl.position = cap_global
+	dbl.global_position = cap_global
+	root.push_input(dbl)
+	var dbl_up: InputEventMouseButton = dbl.duplicate()
+	dbl_up.pressed = false
+	dbl_up.double_click = false
+	root.push_input(dbl_up)
+	await wait_frames(4)
+	check(int(root.mode) == mode_before and root.position == pos_before and root.get_flag(Window.FLAG_BORDERLESS) == tb_flag0,
+		"double-clicking title_bar caption does not maximize, move, or borderless the native Window")
+
+	vtb.set_custom_title_bar(false)
+	check(not vtb.is_custom_title_bar() and root.get_flag(Window.FLAG_BORDERLESS) == tb_flag0, "disabling custom_title_bar compatibility flag leaves Window flags untouched")
+
+	tb_st["leave_open"] = true
 	vtb.request_frame()
 	await wait_frames(5)
 	check(bool(vtb.get_stats()["texture_valid"]) and int(vtb.get_stats()["frames"]) > 0, "unclosed title_bar_begin auto-closes at frame end safely")
 
 	vtb.set_load_emoji(false)
 	await wait_frames(6)
-	check(bool(w2.get_flag(Window.FLAG_BORDERLESS)) and bool(vtb.get_stats()["texture_valid"]), "font restart keeps borderless and restores title bar hooks")
-
-	w2.mode = Window.MODE_MAXIMIZED
-	await wait_frames(4)
-	w2.mode = Window.MODE_WINDOWED
-	await wait_frames(4)
-	check(bool(vtb.get_stats()["texture_valid"]), "child Window maximize/restore mode cycle with custom title bar renders safely")
-
-	vtb.set_custom_title_bar(false)
-	await wait_frames(2)
-	check(not bool(w2.get_flag(Window.FLAG_BORDERLESS)) and not vtb.is_custom_title_bar(), "disabling custom_title_bar restores saved borderless=false")
-
-	vtb.set_custom_title_bar(true)
-	await wait_frames(2)
-	check(bool(w2.get_flag(Window.FLAG_BORDERLESS)), "re-enabling custom_title_bar sets borderless again")
+	check(bool(vtb.get_stats()["texture_valid"]) and root.get_flag(Window.FLAG_BORDERLESS) == tb_flag0, "title_bar renders after font restart without touching Window flags")
 	vtb.queue_free()
-	await wait_frames(4)
-	check(not bool(w2.get_flag(Window.FLAG_BORDERLESS)), "removing CuiView with custom_title_bar restores Window borderless")
-	w2.queue_free()
 	await wait_frames(3)
 
 	# 29. Accessibility bridge: semantic snapshot roles/names/password, action signal, name updates, font restart and toggle lifecycle.
@@ -1611,80 +1626,53 @@ func _run_extra() -> void:
 	vgf.free()
 	await wait_frames(2)
 
-	# 32. L2: shared borderless refcount for multiple custom_title_bar CuiViews on the same Window.
+	# 32. Multiple CuiViews with title_bar on a Window never touch user-chosen borderless flag (true or false).
 	var l2_win := Window.new()
-	l2_win.title = "TB Refcount"
+	l2_win.title = "TB Non-native"
 	l2_win.size = Vector2i(640, 400)
-	l2_win.set_flag(Window.FLAG_BORDERLESS, false)
+	l2_win.set_flag(Window.FLAG_BORDERLESS, true)
 	root.add_child(l2_win)
 	var l2_va: Control = ClassDB.instantiate("CuiView")
-	l2_va.size = Vector2(600, 360)
+	l2_va.size = Vector2(300, 360)
 	l2_win.add_child(l2_va)
+	l2_va.set_frame_callback(func():
+		l2_va.title_bar_begin("tb_a", { "title": "视图 A", "icon": "star" })
+		l2_va.label("A 正文")
+		l2_va.title_bar_end())
 	var l2_vb: Control = ClassDB.instantiate("CuiView")
-	l2_vb.size = Vector2(600, 360)
+	l2_vb.position = Vector2(320, 0)
+	l2_vb.size = Vector2(300, 360)
 	l2_win.add_child(l2_vb)
-	await wait_frames(2)
-	check(not bool(l2_win.get_flag(Window.FLAG_BORDERLESS)), "L2 isolated child Window starts with FLAG_BORDERLESS=false")
-
-	l2_va.set_custom_title_bar(true)
-	l2_vb.set_custom_title_bar(true)
+	l2_vb.set_frame_callback(func():
+		l2_vb.title_bar_begin("tb_b", { "title": "视图 B", "icon": "star", "no_border": true })
+		l2_vb.label("B 正文")
+		l2_vb.title_bar_end())
 	await wait_frames(3)
-	check(bool(l2_win.get_flag(Window.FLAG_BORDERLESS)), "L2 enabling custom_title_bar on A and B sets window borderless=true")
-
-	# Font restart on one view must not release or re-count its shared reference.
-	l2_va.set_load_emoji(false)
-	await wait_frames(5)
-	check(bool(l2_win.get_flag(Window.FLAG_BORDERLESS)), "L2 font restart on A keeps borderless=true without duplicate refcount")
-
-	l2_va.set_custom_title_bar(false)
-	await wait_frames(2)
-	check(bool(l2_win.get_flag(Window.FLAG_BORDERLESS)), "L2 disabling custom_title_bar on A keeps borderless=true while B still uses it")
-
-	l2_vb.set_custom_title_bar(false)
-	await wait_frames(2)
-	check(not bool(l2_win.get_flag(Window.FLAG_BORDERLESS)), "L2 disabling custom_title_bar on last user B restores borderless=false")
-
-	# Interleaved exit-tree / free order on the same window.
+	check(bool(l2_win.get_flag(Window.FLAG_BORDERLESS)), "pre-existing Window FLAG_BORDERLESS=true preserved")
 	l2_va.set_custom_title_bar(true)
 	l2_vb.set_custom_title_bar(true)
-	await wait_frames(2)
+	l2_va.set_load_emoji(false)
+	await wait_frames(6)
+	check(bool(l2_win.get_flag(Window.FLAG_BORDERLESS)) and bool(l2_va.get_stats()["texture_valid"]) and bool(l2_vb.get_stats()["texture_valid"]),
+		"multiple title_bar views and compat flag on pre-borderless Window leave borderless=true and render")
 	l2_win.remove_child(l2_va)
-	await wait_frames(2)
-	check(bool(l2_win.get_flag(Window.FLAG_BORDERLESS)), "L2 removing A from tree leaves borderless=true while B holds reference")
 	l2_va.free()
-	await wait_frames(2)
-	check(bool(l2_win.get_flag(Window.FLAG_BORDERLESS)), "L2 freeing detached A leaves borderless=true")
 	l2_vb.queue_free()
 	await wait_frames(4)
-	check(not bool(l2_win.get_flag(Window.FLAG_BORDERLESS)), "L2 freeing last user B restores borderless=false")
-
-	# Reverse release order: B released before A.
-	var l2_vc: Control = ClassDB.instantiate("CuiView")
-	l2_vc.size = Vector2(600, 360)
-	l2_win.add_child(l2_vc)
-	l2_vc.set_custom_title_bar(true)
-	await wait_frames(2)
-	check(bool(l2_win.get_flag(Window.FLAG_BORDERLESS)), "L2 single remaining view acquires borderless=true again")
-	l2_vc.set_custom_title_bar(false)
-	l2_vc.set_custom_title_bar(true)
-	await wait_frames(2)
-	check(bool(l2_win.get_flag(Window.FLAG_BORDERLESS)), "L2 rapid toggle on one view does not double-release or double-acquire")
-	l2_vc.set_custom_title_bar(false)
-	await wait_frames(2)
-	check(not bool(l2_win.get_flag(Window.FLAG_BORDERLESS)), "L2 final release after rapid toggle restores borderless=false")
+	check(bool(l2_win.get_flag(Window.FLAG_BORDERLESS)), "freeing title_bar views never resets user borderless=true")
 	l2_win.queue_free()
 	await wait_frames(3)
 
-	# 33. H1: async window_set_mode smoke on isolated child window with title bar hooks.
+	# 33. Child Window with FLAG_BORDERLESS=false stays false through title bar rendering and maximize cycle.
 	var h1_win: Window = Window.new()
-	h1_win.title = "TB Async Mode"
+	h1_win.title = "TB Windowed"
 	h1_win.size = Vector2i(640, 400)
 	root.add_child(h1_win)
 	var h1_v: Control = ClassDB.instantiate("CuiView")
 	h1_v.size = Vector2(640, 400)
 	h1_win.add_child(h1_v)
 	h1_v.set_frame_callback(func():
-		h1_v.title_bar_begin("tb_h1", { "title": "异步窗口操作", "icon": "star" })
+		h1_v.title_bar_begin("tb_h1", { "title": "窗口化标题栏", "icon": "star" })
 		h1_v.label("正文")
 		h1_v.title_bar_end())
 	h1_v.set_custom_title_bar(true)
@@ -1692,14 +1680,12 @@ func _run_extra() -> void:
 	h1_win.mode = Window.MODE_MAXIMIZED
 	await wait_frames(4)
 	var h1_stats: Dictionary = h1_v.get_stats()
-	check(h1_win.mode == Window.MODE_MAXIMIZED and bool(h1_win.get_flag(Window.FLAG_BORDERLESS)) and bool(h1_stats["texture_valid"]) and int(h1_stats["draw_calls"]) > 0,
-		"H1 child Window maximized with borderless custom title bar renders safely")
+	check(h1_win.mode == Window.MODE_MAXIMIZED and not bool(h1_win.get_flag(Window.FLAG_BORDERLESS)) and bool(h1_stats["texture_valid"]) and int(h1_stats["draw_calls"]) > 0,
+		"title_bar on non-borderless child Window renders safely when maximized without altering flags")
 	h1_win.mode = Window.MODE_WINDOWED
 	await wait_frames(4)
-	h1_v.set_custom_title_bar(false)
-	await wait_frames(2)
 	check(h1_win.mode == Window.MODE_WINDOWED and not bool(h1_win.get_flag(Window.FLAG_BORDERLESS)) and bool(h1_v.get_stats()["texture_valid"]),
-		"H1 restore to windowed and disabling custom title bar leaves clean window state")
+		"restore to windowed keeps Window FLAG_BORDERLESS=false")
 	h1_win.queue_free()
 	await wait_frames(3)
 

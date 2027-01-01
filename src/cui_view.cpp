@@ -18,7 +18,6 @@ CuiView::CuiView() {
 CuiView::~CuiView() {
 	disconnect_drop_signal();
 	if (impl_) {
-		impl_->restore_title_bar_window();
 		impl_->stop(this);
 		delete impl_;
 		impl_ = nullptr;
@@ -28,13 +27,11 @@ CuiView::~CuiView() {
 void CuiView::_enter_tree() {
 	if (impl_) impl_->start(this);
 	update_drop_connection();
-	if (impl_ && impl_->custom_title_bar) impl_->sync_title_bar_window(this);
 }
 
 void CuiView::_exit_tree() {
 	disconnect_drop_signal();
 	if (impl_) {
-		impl_->restore_title_bar_window();
 		impl_->stop(this);
 	}
 }

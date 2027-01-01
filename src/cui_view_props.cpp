@@ -95,7 +95,7 @@ bool CuiView::is_auto_reduced_motion() const {
 void CuiView::set_custom_title_bar(bool enabled) {
 	if (!impl_ || impl_->custom_title_bar == enabled) return;
 	impl_->custom_title_bar = enabled;
-	impl_->sync_title_bar_window(this);
+	impl_->dirty = true;
 }
 
 bool CuiView::is_custom_title_bar() const {

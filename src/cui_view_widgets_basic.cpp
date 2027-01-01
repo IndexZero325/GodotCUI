@@ -57,7 +57,6 @@ void CuiView::scroll_end() {
 
 void CuiView::title_bar_begin(const String &id, const Dictionary &opts) {
 	if (!impl_ || !impl_->ui || !impl_->building) return;
-	impl_->window_ref = get_window();
 	cui_title_bar_opts o;
 	std::memset(&o, 0, sizeof o);
 	o.icon = icon_opt(opts, "icon", impl_->strings);

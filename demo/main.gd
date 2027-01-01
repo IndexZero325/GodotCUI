@@ -95,7 +95,7 @@ var CATALOG: Array = [
 		"items": [
 			{"id": "dropzone", "title": "文件投放区 dropzone", "method": "dropzone", "brief": "拖放接收、过滤与模拟投递"},
 			{"id": "file_dialog", "title": "原生对话框 file_dialog", "method": "open_file_dialog", "brief": "系统原生打开与另存对话框"},
-			{"id": "title_bar", "title": "自定义标题栏 title_bar", "method": "title_bar_begin", "brief": "无边框窗口与标题栏容器"},
+			{"id": "title_bar", "title": "标题栏 title_bar", "method": "title_bar_begin", "brief": "纯 CUI 标题栏与自定义按钮容器"},
 			{"id": "accessibility", "title": "无障碍 accessibility", "method": "get_accessibility_snapshot", "brief": "语义快照与 AccessKit 桥"},
 		],
 	},
@@ -503,14 +503,15 @@ const DOCS_C := {
 		],
 	},
 	"title_bar": {
-		"intro": "当 CuiView 的 custom_title_bar 属性设为 true 时，所属 Window 会被置为无边框（FLAG_BORDERLESS，多实例共享引用计数与原始值备份），并注册 CUI 窗口平台钩子：title_bar_begin(id, opts) 渲染自定义标题栏，右侧自动绘制最小化、最大化/还原、关闭按钮，空白区域支持原生窗口拖动、双击最大化/还原。窗口标志在所有持有视图释放后自动恢复，字体重启也不会丢失。上方页内预览展示标题栏结构；点击按钮会在独立非嵌入的原生 OS 窗口中打开完整的 custom_title_bar 实时演示（不嵌入遮挡文档）。",
-		"code": "# 在子 Window 内添加一个 CuiView 并开启 custom_title_bar：\nview.custom_title_bar = true\nview.frame_callback = func():\n    view.title_bar_begin(\"app_tb\", { \"title\": \"我的无边框应用\", \"icon\": \"sparkles\" })\n    # 标题文字右侧、窗口按钮左侧还可以放自定义按钮\n    view.title_bar_end()\n    view.label(\"窗口正文内容\")",
+		"intro": "title_bar_begin(id, opts) / title_bar_end() 是纯 CUI 标题栏布局容器：只负责在 CUI 内绘制标题栏底色、边框、图标、标题文字，并容纳你放在其中的自定义按钮、徽标、输入框等任意 CUI 控件。它不会修改所属 Window 的 FLAG_BORDERLESS，不做系统原生窗口拖动，也不接管系统最小化 / 最大化 / 关闭按钮（旧属性 custom_title_bar 仅为兼容保留，不再触碰任何原生窗口状态）。需要窗口按钮或拖动时，直接用普通 CUI 按钮在自己的回调里调 Godot 的 Window / DisplayServer API 即可，完全可控。",
+		"code": "view.title_bar_begin(\"app_tb\", { \"title\": \"我的工作台\", \"icon\": \"sparkles\" })\nview.spacer()\nif view.button(\"刷新\", { \"variant\": \"ghost\", \"size\": \"sm\", \"icon\": \"zap\" }):\n    print(\"自定义按钮点击\")  # 纯 GDScript 回调\nview.title_bar_end()\nview.label(\"正文内容\")\n# 若需要原生窗口拖动，在自己的按钮回调里调 Godot API：\n# DisplayServer.window_start_drag(get_window().get_window_id())",
 		"opts": [
-			["icon / title", "标题栏左侧图标名与标题文字（都可选）"],
-			["no_border", "为 true 时去掉标题栏底部边框线（默认 false）"],
-			["no_window_buttons", "为 true 时隐藏右侧最小化/最大化/关闭按钮（默认 false）"],
-			["属性 custom_title_bar", "布尔属性：开启后把所属 Window 设为 FLAG_BORDERLESS 并挂上拖动/双击/窗口按钮钩子"],
-			["窗口行为与生命周期", "关闭属性、视图离树或释放时按引用计数恢复窗口原始 borderless；子 Window 可连接 close_requested 信号释放窗口"],
+			["title / icon", "标题文字与左侧图标名（可选，icon 为 CUI 图标短名如 \"sparkles\"）"],
+			["no_border", "bool，默认 false：为 true 时去掉标题栏底部边框线"],
+			["no_window_buttons", "bool，纯 CUI 模式下本就不注册系统窗口按钮钩子，传 true 可显式表达不画窗口按钮"],
+			["自定义内容", "在 title_bar_begin 与 title_bar_end 之间放任意 CUI 控件（常用 spacer() 把右侧按钮组推到最右）"],
+			["纯 CUI 边界", "不修改 Window.FLAG_BORDERLESS、不启动原生窗口拖动、不拦截双击最大化、不处理最小化/最大化/关闭系统消息；如需这些效果由你的按钮回调直接调 Godot Window / DisplayServer API"],
+			["自动闭合", "帧末自动补齐未闭合的 title_bar_begin（安全保护）"],
 		],
 	},
 	"accessibility": {
@@ -554,6 +555,8 @@ var _sv_interactive := true
 var _sv_fit := "contain"
 var _sv_state := {}
 var _sv_last_info := {}
+var _tb_clicks := {}
+var _tb_no_border := false
 var viewer_checkerboard: bool = true
 var viewer_no_toolbar: bool = false
 var sig_ink_mode: int = 0
@@ -564,7 +567,6 @@ var picked_emoji: String = "🎉"
 var drop_events: Array[String] = []
 var dialog_status: String = "尚未打开原生对话框（点击上方按钮体验真实系统对话框）"
 var term_cmd_count: int = 0
-var demo_child_win: Window = null
 
 var _drop_rect: Rect2 = Rect2(340, 280, 400, 170)
 var _pending_drop: Dictionary = {}
@@ -664,11 +666,6 @@ func _refresh_a11y_cache() -> void:
 	if accessibility_enabled and current_page == "accessibility":
 		a11y_snapshot_cache = get_accessibility_snapshot()
 		request_frame()
-
-
-func _exit_tree() -> void:
-	if is_instance_valid(demo_child_win):
-		demo_child_win.queue_free()
 
 
 func get_page_ids() -> PackedStringArray:
@@ -2063,94 +2060,45 @@ func _prev_file_dialog() -> void:
 
 func _prev_title_bar() -> void:
 	column_begin({"width": "fill", "gap": 12, "align": "start"})
-	label("页内无边框窗口效果预览（纯文档内嵌模拟，不遮挡正文）")
+	label("实时预览（纯 CUI 标题栏组件，不改动系统窗口）")
 	box_begin({"dir": "column", "width": "fill", "gap": 0, "bg": "surface", "border": 1.0, "border_color": "border_strong", "radius": 10})
-	title_bar_begin("doc_titlebar_preview", {"title": "CUI Studio · 无边框窗口模型", "icon": "sparkles", "no_window_buttons": true})
-	badge("自定义控件区", {"tone": "accent", "size": "sm"})
+	title_bar_begin("doc_titlebar_main", {"title": "GodotCUI 工作台", "icon": "sparkles"})
+	badge("自定义区", {"tone": "accent", "size": "sm"})
 	spacer()
-	for item in [["minus", "最小化"], ["square", "最大化"], ["x", "关闭"]]:
-		if icon_button(str(item[0]), {"variant": "ghost", "size": "sm", "tooltip": "预览" + str(item[1]) + "按钮"}):
-			last_event = "预览模型点击了「" + str(item[1]) + "」按钮（页内模型不改变主窗口标志）"
-			request_frame()
-	title_bar_end()
-	box_begin({"dir": "column", "width": "fill", "gap": 10, "pad": 22, "bg": "background"})
-	heading("无边框窗口标题栏 title_bar_begin", 3)
-	text("在未开启 custom_title_bar 的普通视图里，title_bar_begin 只作为标题栏布局容器；开启 custom_title_bar = true 后，所属 Window 去掉系统原生边框与标题栏，由 CUI 绘制右侧最小化 / 最大化 / 关闭按钮，标题栏空白区支持原生拖动与双击最大化。", {"width": "fill", "size": 13, "color": "text_secondary"})
-	box_end()
-	box_end()
-	row_begin({"width": "fill", "gap": 10, "align": "center", "wrap": true})
-	if button("在独立原生 OS 窗口中体验", {"variant": "primary", "icon": "sparkles"}):
-		_open_titlebar_demo_window()
-	if is_instance_valid(demo_child_win):
-		badge("原生无边框窗口正在运行", {"tone": "success", "dot": true})
-		if button("关闭演示窗口", {"variant": "outline", "size": "sm"}):
-			demo_child_win.queue_free()
-			demo_child_win = null
-	else:
-		secondary("将打开独立非嵌入的原生无边框 OS 窗口（不嵌入主窗口、不遮挡文档），可拖动、缩放、最大化。")
-	row_end()
-	column_end()
-
-
-func _open_titlebar_demo_window() -> void:
-	if is_instance_valid(demo_child_win):
-		demo_child_win.grab_focus()
-		last_event = "无边框演示窗口已存在，已移到前台 grab_focus()"
+	if button("新建", {"variant": "ghost", "size": "sm", "icon": "plus"}):
+		_tb_clicks["new"] = int(_tb_clicks.get("new", 0)) + 1
+		last_event = "标题栏「新建」按钮被点击 %d 次" % int(_tb_clicks["new"])
 		request_frame()
-		return
-	var rt := get_tree().root
-	var restore_embed: bool = rt.gui_embed_subwindows
-	if restore_embed and rt.get_embedded_subwindows().is_empty():
-		rt.gui_embed_subwindows = false
-	else:
-		restore_embed = false
-	var w := Window.new()
-	w.title = "CUI 无边框窗口演示"
-	w.size = Vector2i(960, 540)
-	w.tree_exiting.connect(func() -> void:
-		demo_child_win = null
-		if restore_embed and is_instance_valid(rt):
-			rt.call_deferred("set_embedding_subwindows", true)
-	)
-	rt.add_child(w)
-	w.position = DisplayServer.window_get_position(get_window().get_window_id()) + ((get_window().size - w.size) / 2)
-	demo_child_win = w
+	if icon_button("search", {"variant": "ghost", "size": "sm", "tooltip": "搜索"}):
+		_tb_clicks["search"] = int(_tb_clicks.get("search", 0)) + 1
+		last_event = "标题栏搜索图标按钮被点击 %d 次" % int(_tb_clicks["search"])
+		request_frame()
+	if icon_button("settings", {"variant": "ghost", "size": "sm", "tooltip": "设置"}):
+		_tb_clicks["settings"] = int(_tb_clicks.get("settings", 0)) + 1
+		last_event = "标题栏设置图标按钮被点击 %d 次" % int(_tb_clicks["settings"])
+		request_frame()
+	title_bar_end()
+	box_begin({"dir": "column", "width": "fill", "gap": 8, "pad": 18, "bg": "background"})
+	heading("标题栏容器 title_bar_begin", 3)
+	text("title_bar_begin 只画 CUI 标题栏容器和你放进来的控件：不改所属 Window 的 FLAG_BORDERLESS、不做原生窗口拖动、不接管系统最小化 / 最大化 / 关闭按钮。试试点击上方标题栏里的「新建」和两个图标按钮——全部是普通 CUI 控件回调。", {"width": "fill", "size": 13, "color": "text_secondary"})
+	muted("页内按钮累计点击：%s" % str(_tb_clicks))
+	box_end()
+	box_end()
 
-	var v := CuiView.new()
-	w.add_child(v)
-	v.anchor_right = 1.0
-	v.anchor_bottom = 1.0
-	v.offset_left = 0.0
-	v.offset_top = 0.0
-	v.offset_right = 0.0
-	v.offset_bottom = 0.0
-	v.dark_mode = dark_mode
-	v.accent = accent
-	var st := {"clicks": 0, "opt": true, "notice": "窗口状态就绪：可拖动顶部标题栏、双击最大化、点右侧按钮最小化/还原/关闭。"}
-	v.frame_callback = func() -> void:
-		v.title_bar_begin("child_demo_tb", {"title": "CUI 无边框原生窗口 · custom_title_bar = true", "icon": "sparkles"})
-		if v.button("应用自定义按钮", {"variant": "ghost", "size": "sm", "icon": "zap"}):
-			st["clicks"] = int(st["clicks"]) + 1
-			st["notice"] = "点击了标题栏自定义操作按钮（第 %d 次）" % int(st["clicks"])
-		v.title_bar_end()
-		v.box_begin({"dir": "column", "pad": 28, "gap": 14, "width": "fill", "height": "fill", "bg": "background"})
-		v.heading("无边框原生窗口", 2)
-		v.text("这个窗口是独立的非嵌入 OS 窗口：没有系统原生边框和标题栏，顶部完全由 CUI title_bar 绘制。拖动标题栏空白处可移动窗口，双击切换最大化，右上角三个按钮分别为最小化、最大化/还原、关闭。", {"width": "fill", "color": "text_secondary", "size": 14})
-		st["opt"] = v.checkbox("child_demo_cb", "独立的复选框状态（窗口内交互）", bool(st["opt"]))
-		if v.button("在窗口内点击计数：%d" % int(st["clicks"]), {"variant": "primary", "icon": "plus"}):
-			st["clicks"] = int(st["clicks"]) + 1
-			v.request_frame()
-		v.muted(str(st["notice"]))
-		v.spacer()
-		v.secondary("关闭方式：右上角 × 按钮，或回到主文档点击「关闭演示窗口」。")
-		v.box_end()
-	v.custom_title_bar = true
-	w.close_requested.connect(func() -> void:
-		if is_instance_valid(w):
-			w.queue_free()
-	)
-	last_event = "已创建 960×540 原生无边框演示窗口（非嵌入独立 OS 窗口）"
-	request_frame()
+	if button("切换 no_border（当前：%s）" % str(_tb_no_border), {"variant": "outline", "size": "sm"}):
+		_tb_no_border = not _tb_no_border
+		request_frame()
+	box_begin({"dir": "column", "width": "fill", "gap": 0, "bg": "surface", "border": 1.0, "border_color": "border", "radius": 8})
+	title_bar_begin("doc_titlebar_flat", {"title": "简洁面板标题栏 · no_border 切换演示", "icon": "star", "no_border": _tb_no_border, "no_window_buttons": true})
+	spacer()
+	if button("右侧自定义按钮", {"variant": "outline", "size": "sm"}):
+		_tb_clicks["custom"] = int(_tb_clicks.get("custom", 0)) + 1
+		last_event = "简洁标题栏右侧按钮被点击 %d 次" % int(_tb_clicks["custom"])
+		request_frame()
+	title_bar_end()
+	box_end()
+	text("如果你确实想要窗口拖动、双击最大化或最小化/最大化/关闭按钮：在普通按钮回调中调用 Godot 原生接口即可，例如 get_window().get_window_id() 配合 DisplayServer.window_start_drag(...)、DisplayServer.window_set_mode(...)，由应用自己决定是否使用原生窗口行为。", {"width": "fill", "size": 13, "color": "text_secondary"})
+	column_end()
 
 
 func _prev_accessibility() -> void:
