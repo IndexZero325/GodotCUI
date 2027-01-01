@@ -242,9 +242,11 @@ void CuiView::Impl::notification(CuiView *v, int what) {
 				dirty = true;
 				break;
 			case NOTIFICATION_FOCUS_EXIT:
-				focused_sv_key.clear();
-				sv_capture_mask = 0;
-				capture_sv_key.clear();
+				if (!sv_push_active) {
+					focused_sv_key.clear();
+					sv_capture_mask = 0;
+					capture_sv_key.clear();
+				}
 				cancel_touches();
 				reset_trackpad_phase(true);
 				cui_input_focus(ui, false);

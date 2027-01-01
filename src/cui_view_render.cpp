@@ -217,6 +217,8 @@ void CuiView::Impl::process(CuiView *v, double delta) {
 		bool resized = (w != px_w || h != px_h || std::fabs(use_scale - scale) > 0.0005f || fw != view_w || fh != view_h);
 
 		double elapsed = idle_time + delta;
+		flush_subviewport_queue();
+		if (!ui || !v->is_visible_in_tree()) return;
 		subviewport_prepare_frame();
 		if (!ui || !v->is_visible_in_tree()) return;
 		if (!resized && !dirty && !first_frame && !cui_needs_redraw(ui)) {

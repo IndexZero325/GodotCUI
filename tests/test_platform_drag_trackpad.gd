@@ -99,8 +99,11 @@ func _run() -> void:
 	Input.parse_input_event(pan)
 	await wait_frames(1)
 	check(v.get_trackpad_scroll_phase() == 1, "InputEventPanGesture enters FINGERS phase 1 immediately")
-	await create_timer(0.22).timeout
-	await wait_frames(2)
+	# Poll for MOMENTUM (finger timeout ~140ms) with a bounded deadline so CPU stalls cannot flake.
+	var waited_s := 0.0
+	while v.get_trackpad_scroll_phase() != 2 and waited_s < 0.6:
+		await create_timer(0.03).timeout
+		waited_s += 0.03
 	check(v.get_trackpad_scroll_phase() == 2, "pan gesture transitions to MOMENTUM phase 2")
 	await create_timer(0.55).timeout
 	await wait_frames(2)

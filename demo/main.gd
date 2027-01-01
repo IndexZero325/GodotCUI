@@ -552,6 +552,7 @@ var _sv_demo: SubViewport = null
 var _sv_interactive := true
 var _sv_fit := "contain"
 var _sv_state := {}
+var _sv_last_info := {}
 var viewer_checkerboard: bool = true
 var viewer_no_toolbar: bool = false
 var sig_ink_mode: int = 0
@@ -1742,6 +1743,7 @@ func _ensure_sv_demo() -> SubViewport:
 	var cb := CheckBox.new()
 	cb.text = "切换背景色"
 	cb.add_theme_color_override("font_color", Color("#1e293b"))
+	cb.add_theme_color_override("font_checked_color", Color("#1e293b"))
 	cb.toggled.connect(func(on: bool) -> void:
 		st["glow"] = on
 		bg.color = Color("#dcfce7") if on else Color("#eef2ff")
@@ -1814,6 +1816,7 @@ func _prev_subviewport() -> void:
 	text("直接点下方按钮、勾选复选框、点击输入框打字、拖动滑块、在深色画板涂鸦。点击槽位外任意区域把键盘交还给 CUI（上方搜索框可验证）。", {"width": "fill", "size": 13, "color": "text_secondary"})
 	var sv := _ensure_sv_demo()
 	var r := subviewport("demo_sv_main", sv, {"width": 640, "height": 360, "fit": _sv_fit, "radius": 10, "interactive": _sv_interactive})
+	_sv_last_info = r
 	muted("hovered=%s focused=%s rect=%s 尺寸=%s · 键盘焦点在槽位内时点击上方搜索框可切回 CUI" % [str(r["hovered"]), str(r["focused"]), str(r["rect"].size), str(r["size"])])
 	column_end()
 

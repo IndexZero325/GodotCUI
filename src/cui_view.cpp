@@ -67,6 +67,16 @@ void CuiView::_draw() {
 	if (impl_) impl_->draw(this);
 }
 
+void CuiView::_input(const Ref<InputEvent> &event) {
+	if (impl_ && !impl_->focused_sv_key.empty()) {
+		Ref<InputEventKey> k = event;
+		if (k.is_valid() && impl_->subviewport_input(this, event)) {
+			Viewport *vp = get_viewport();
+			if (vp) vp->set_input_as_handled();
+		}
+	}
+}
+
 void CuiView::_gui_input(const Ref<InputEvent> &event) {
 	if (impl_) impl_->gui_input(this, event);
 }

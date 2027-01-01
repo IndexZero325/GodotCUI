@@ -24,7 +24,7 @@ GodotCUI 把 CUI（C 语言立即模式 UI 库）封装为标准的 Godot 节点
 ## 特性亮点
 
 - **完整的 UI 组件覆盖**：CUI 的 632 个导出 C 函数中，**446 个 UI 组件函数全部可从 GDScript 调用**（40 个原生方法 + 406 个组件域函数），从基础按钮、输入框到数据网格、20+ 种图表、节点编辑器、看板、停靠工作区、代码/Markdown/富文本编辑器、AI 对话组件一应俱全。
-- **328 个组件独立文档页**：内置“组件库文档”式演示应用（23 大类、328 个组件介绍页 + 1 个概览页），每页都有中文简介、实时可交互预览、调用示例代码与 `opts` 参数表，支持中英文过滤。
+- **329 个组件独立文档页**：内置“组件库文档”式演示应用（23 大类、329 个组件介绍页 + 1 个概览页，共 330 页），每页都有中文简介、实时可交互预览、调用示例代码与 `opts` 参数表，支持中英文过滤。
 - **中文 CJK 与 Godot 字体互通**：默认加载系统 CJK 字体回退；`use_godot_fonts` 通过自定义 `cui_glyph_provider` 钩子让 Godot `TextServer`（FreeType hinting、灰度抗锯齿）提供字形位图与步进，CUI 专注布局与渲染。
 - **彩色 Emoji 与区域化日期**：彩色 Emoji 直接经 Godot `TextServer`（FreeType + HarfBuzz）原生渲染系统字体（Windows `seguiemj.ttf`），支持 COLR v1 渐变与 v0 分层、复合字形与肤色/ZWJ 序列，驱动 `emoji()`、`emoji_picker` 与画布 `draw_emoji`；日历/日期选择器支持中英文 `date_locale` 与 `TranslationServer` 区域自动识别。
 - **原生中文输入法（IME）**：复用 Godot IME 管线，候选窗自动跟随 CUI 光标（计入 HiDPI 拉伸缩放），预编辑文本与选区高亮叠加绘制在 CUI 画面上。
@@ -59,7 +59,7 @@ GodotCUI 把 CUI（C 语言立即模式 UI 库）封装为标准的 Godot 节点
 
 1. 用 Godot 4.7 项目管理器“导入 / 打开”**仓库根目录**的 `project.godot`（不要把 `demo/` 子目录作为独立项目创建或导入；`demo/` 内若出现嵌套 `project.godot`，编辑器会把整个 `demo/` 当独立子项目忽略，导致文件系统面板看不到演示文件）。
 2. 左侧“文件系统”面板展开 `demo/`，双击打开 **`res://demo/main.tscn`**（根节点为 `CuiView`，脚本为 `demo/main.gd`）。
-3. 按 **F5**（运行项目，主场景已配置为 `demo/main.tscn`）或 **`main.tscn` 为当前场景时按 F6** 即可运行 328 页组件文档演示。
+3. 按 **F5**（运行项目，主场景已配置为 `demo/main.tscn`）或 **`main.tscn` 为当前场景时按 F6** 即可运行组件文档演示（329 个组件页 + 1 个概览页）。
    - `demo/main.gd` 是运行时立即模式脚本（非 `@tool`），所以编辑器 2D 视口里预览不画 CUI 控件属于正常现象，运行游戏后正常显示。
    - 若首次打开报 `CuiView` 类不存在，先等编辑器扫描完扩展，或在编辑器里打开一次项目 / 执行一次下方的 `--import` 让 Godot 注册 `addons/cui/cui.gdextension`。
 
@@ -69,7 +69,7 @@ GodotCUI 把 CUI（C 语言立即模式 UI 库）封装为标准的 Godot 节点
 # 首次克隆若缺少 .godot 扩展配置，先执行一次导入生成 extension_list.cfg
 godot --headless --path . --import
 
-# 启动 328 组件文档式演示窗口（等价于编辑器按 F5）
+# 启动 329 组件文档式演示窗口（等价于编辑器按 F5）
 godot --path .
 ```
 
@@ -156,11 +156,11 @@ CUI `cui.h` 的 **632 个 `CUI_API` 函数**被严格划分为互不重叠的三
 
 | 范围 | 函数数 | 处理方式 |
 | --- | ---: | --- |
-| 基础组件函数 | 40 | `CuiView` 原生 ClassDB 方法封装（对应 37 个基础介绍页及签名板辅助函数） |
+| 基础组件函数 | 40 | `CuiView` 原生 ClassDB 方法封装（对应 37 个基础介绍页及签名板辅助函数，另有原生桥组件 `subviewport`） |
 | UI 组件域函数 | 406 | **100% 封装**为扩展方法（405 个规范短名 + `canvas_ex` 别名，合计 410 个注册扩展方法），每个视觉组件有独立介绍页 |
 | 宿主基础设施函数 | 186 | `cui_app_*` 独立窗口循环、`cui_gl_*`/`cui_gpu_*`/`cui_sw_*` 渲染后端、`cui_input_*` 输入注入、帧循环与底层缓冲加载等，由 Godot 宿主循环/输入桥/字体与图片系统替代 |
 
-Demo 的 **23 大类 · 328 个组件页**分布如下（用左侧搜索框按中文或英文方法名过滤最方便）：
+Demo 的 **23 大类 · 329 个组件页**分布如下（用左侧搜索框按中文或英文方法名过滤最方便）：
 
 | 分类 | 页数 | 代表组件（节选） |
 | --- | ---: | --- |
@@ -168,7 +168,7 @@ Demo 的 **23 大类 · 328 个组件页**分布如下（用左侧搜索框按�
 | 文本排版 | 7 | `text`、`heading`、`label`、`secondary`、`muted`、`code`、`link` |
 | 动作与反馈 | 4 | `button`、`icon_button`、`badge`、`progress` |
 | 表单控件 | 50 | `checkbox`、`toggle`、`slider`、`select`、`input`、`color_picker`、`number`、`segmented`、`rating`、`knob`、`fader`、`otp_input`、`tag_input` |
-| 图像与媒体 | 5 | `image`、`image_viewer`、`signature_pad`、`cropper`、`image_compare` |
+| 图像与媒体 | 6 | `image`、`image_viewer`、`signature_pad`、`cropper`、`image_compare`、`subviewport` |
 | 日期、表情与终端 | 5 | `calendar`、`date_picker`、`emoji`、`emoji_picker`、`terminal` |
 | 系统集成 | 4 | `dropzone`、`file_dialog`、`title_bar`、`accessibility` |
 | 菜单与弹层 | 19 | `alert`、`tooltip`、`menu`、`menu_item`、`context_menu`、`popover`、`dialog`、`sheet`、`command_palette`、`toast`、`tour` |
@@ -388,6 +388,7 @@ SConstruct / build.bat      构建配置与便捷脚本
 | --- | --- |
 | `image(source, opts)` | 绘制图片。`source` 为 Godot `Image` 对象或图片路径字符串（`user://`/`res://` 等 Godot 路径，经 `Image.load` 读取）。内部统一转为无 mipmap 的 RGBA8 并缓存纹理句柄（`cui_image_create` 后 CUI 自拷像素）：同一缓存项跨帧复用句柄，绝不每帧重建；尺寸变化才销毁旧句柄重建。改像素内容后传 `refresh: true` 走 `cui_image_update` 原位更新；字体重启时旧句柄在 `ui` 销毁前统一释放并置 0，`source_image` 与缓存项保留，重启后下一帧调用 `image()` 时在新上下文懒重建句柄（未再绘制的缓存项保持句柄为 0 不重建）。`opts`：`width`/`height`（尺寸规则同容器，未传默认 `width = 图片像素宽` 点数、`height = 图片像素高` 点数）、`radius`（圆角点数，默认 0）、`tint`（`Color` 或颜色 token，不传/非法为原图色）、`cache_key`（非空字符串作为缓存键，便于跨不同 `Image` 实例共享同一份缓存；默认 `Image` 按实例 id、路径按路径字符串作键）、`refresh`（默认 `false`）。纯叶节点不更新 `last_id` |
 | `image_viewer(id, source, opts) -> bool` | 可缩放/平移图片查看器（滚轮/捏合缩放、拖动平移、双击适配/100%，`source`/`cache_key`/`refresh` 同 `image`）；视图缩放与位置按 `id` 保存在 `CuiView` 中并跨字体重启保留，返回值同 CUI（视图改变为 `true`）。`opts`：`width`（未传 CUI 默认填充宽度）、`height`（未传默认 360）、`max_zoom`（默认 16，`<=0` 回退 16）、`no_toolbar`（默认 `false`）、`checkerboard`（默认 `false`） |
+| `subviewport(id, viewport: SubViewport, opts = {}) -> Dictionary` | **可交互 Godot 子视口组件**（原生桥接方法，零 CUI C 补丁）：把任意 Godot `SubViewport` 画面作为 CUI 叶子组件画进 CUI 软件绘制列表（参与 CUI 布局、滚动、裁剪、圆角与 tint），并把鼠标移动、点击、按住拖动（含拖出槽位后的持续鼠标捕获，直到松开才停止转发）、滚轮（成对转发按下与松开以保持 Godot GUI 状态一致）、触控板 Pan/捏合手势和键盘事件实时转发给 SubViewport。鼠标/滚轮/键盘事件在 Godot `gui_input` 中完成坐标换算与拦截，SubViewport 输入统一入队在 `CuiView::_process` 顶层派发给 `SubViewport.push_input`，避免嵌套 Viewport 重入导致 GUI 焦点状态异常。键盘焦点：点击槽位内部获得键盘路由并清空 CUI 内部文本焦点（自动打开 `CuiView` 的 `_input` 捕获以覆盖 SubViewport 内控件抢焦点的情况），点击外部或失焦立即归还并关闭 `_input`。纹理复用 `image_cache`（固定 `cache_key = "subviewport:<id>"`，`cui_image_update` 原位更新，字体重启自动释放与懒重建），组件持续提交期间 C++ 在 idle 跳帧判断前自动唤醒 CUI 帧（无需 Timer 或 `tick_callback`）。默认把 SubViewport `update_mode` 设为 `UPDATE_ALWAYS`（保证 CPU 回读有新帧，`set_update_always: false` 可关），视图 `stop()`/释放时自动恢复原设置。`opts`：`width`（默认 `"fill"`）/`height`（默认 SubViewport 像素高）、`fit`（`"stretch"` 默认/`"contain"` 等比留边/`"cover"` 等比裁切，鼠标坐标按同一绘制矩形与 UV 精确映射）、`interactive`（默认 `true`，`false` 时鼠标穿透给下层 CUI）、`auto_refresh`（默认 `true`）、`refresh_interval`（秒，默认 `0` 每帧回读，>0 降频）、`radius`（默认 `0`）、`tint`（默认白）、`set_update_always`（默认 `true`）。返回 `{rect, content_rect, hovered（CUI 裁剪感知）, focused, size, valid}`。注意：无头 dummy 渲染器不支持读取 `ViewportTexture`，无头下跳过像素回读但布局与输入转发照常工作；有 GPU 时每帧回读有 GPU→CPU 拷贝开销，大尺寸预览建议配合 `refresh_interval` 降频 |
 | `clear_image_cache()` | 销毁当前全部非 0 图片纹理句柄（在 `ui` 存活时）并清空图片缓存 map（不清 `image_views`），随后标脏；下一帧回调中仍调用的 `image`/`image_viewer` 会重新建立句柄 |
 | `signature_pad(id, opts) -> bool` | 手写签名板，本帧笔画改变返回 `true`。`opts`：`width`（默认 `"fill"`）、`height`（点数，默认 `180`）、`placeholder`（默认 CUI 内置 `"Sign here"`）、`ink`（笔画颜色 `Color`/token，默认前景色）。笔画数据用 `get_signature_points` 读取 |
 | `get_signature_points(id) -> Dictionary` | 读取签名笔画，返回 `{"points": PackedVector2Array, "stroke_ends": PackedInt32Array, "stroke_count": int}`：`points` 为全部笔画点（控件局部逻辑点），`stroke_ends` 为累计终点下标（长度等于 `stroke_count`，最后一项等于 `points.size()`），第 `k` 笔区间为 `stroke_ends[k-1]..stroke_ends[k]`（首笔从 0 起）。帧内/帧外均可调用，无数据时返回空数组和 0 |
@@ -501,8 +502,8 @@ SConstruct / build.bat      构建配置与便捷脚本
 | --- | --- | --- |
 | `tests/test_cui.gd` | 核心原生组件、字体、输入/IME、重入安全、拉伸缩放、图片/签名/Emoji、日历/终端、文件与无边框窗口、无障碍桥：**无头 191/191、窗口 195/195 通过** | `godot --path . -s res://tests/test_cui.gd`（无头加 `--headless`） |
 | `tests/demo_smoke.gd` | 文档演示真实鼠标导航与侧栏滚动、预览按钮点击、主题切换：**26/26 通过（带截图时 27/27）** | `godot --path . -s res://tests/demo_smoke.gd -- --shot=C:/tmp/overview.png` |
-| `tests/test_ext_pages.gd` | 全部 405 个规范扩展短名注册与文档页映射核对 + **329 页逐页真实渲染**（交替明暗主题）：**无头/窗口 329/329 通过，7 项聚合断言 0 失败** | `godot --path . -s res://tests/test_ext_pages.gd` |
-| `tests/test_ext_interactions.gd` | 全部 329 页预览区真实鼠标点击、滚轮、键盘交互压力测试：**无头/窗口全过、0 SCRIPT ERROR** | `godot --headless --path . -s res://tests/test_ext_interactions.gd` |
+| `tests/test_ext_pages.gd` | 全部 405 个规范扩展短名注册与文档页映射核对 + **330 页逐页真实渲染**（交替明暗主题）：**无头/窗口 330/330 页访问通过，7 项聚合断言 0 失败** | `godot --path . -s res://tests/test_ext_pages.gd` |
+| `tests/test_ext_interactions.gd` | 全部 330 页预览区真实鼠标点击、滚轮、键盘交互压力测试：**无头全过、0 SCRIPT ERROR** | `godot --headless --path . -s res://tests/test_ext_interactions.gd` |
 | `tests/test_ext_security.gd` | 畸形长度/容量/深嵌套/缓冲碰撞/作用域误用等安全对抗负载回归：**无头/窗口全过，负载后正常渲染** | `godot --headless --path . -s res://tests/test_ext_security.gd` |
 | `tests/test_platform_drag_trackpad.gd` | 原生 OLE 文件拖放桥注册/卸载/重建与悬停查询、触控板相位机（平滑滚轮与 Pan 手势进入 FINGERS、超时迁移 MOMENTUM、复位 WHEEL、普通鼠标滚轮不受干扰）：**无头 18/18、窗口 18/18 通过**（窗口模式 `has_native_file_drag()` 为 true） | `godot --path . -s res://tests/test_platform_drag_trackpad.gd`（无头加 `--headless`） |
 | `tests/screenshot_demo.gd` | 加载演示场景并保存截图工具 | `godot --path . -s res://tests/screenshot_demo.gd -- --shot=C:/tmp/demo.png` |
@@ -517,8 +518,9 @@ SConstruct / build.bat      构建配置与便捷脚本
 | `tests/test_cui.gd` | 自动化测试：主流程固定在无拉伸（`CONTENT_SCALE_MODE_DISABLED`、factor=1.0）环境运行渲染统计、CJK 字体（系统 fallback / 显式字体路径）、鼠标/键盘输入、中文输入、AltGr、IME 激活、预编辑叠加层、复选框/开关/滑块/下拉、滚动（含横向滚轮方向）、主题属性、尺寸/125% 缩放、状态重置、autofocus、回调/信号中移除或释放节点、点击 `grab_focus()` 重入移除保护、回调内移除后立即重加、分数尺寸缩放无 resize 抖动（按帧回调计数验证）、帧内与连续立即字体重启及重启后焦点保留（含无 Godot 焦点重启后重新聚焦外层 Control 不恢复字段焦点）、max_length、select 短 icons/空图标键导航、枚举与 elevation 极端数值、progress 极值、滑块退化/反向/极值边界、极端预编辑光标、极端尺寸缓冲保护与极端宽高比（0 像素高/宽）安全跳过不空转、`text_changed` 内移除重加节点时抑制同帧旧 `text_submitted`、失焦/失窗焦/隐藏触控取消（`touches` 计数验证）、信号；末尾另设 `canvas_items` 1.25 拉伸专项（测后恢复原根视口配置），验证渲染 scale 计入 `stretch_transform`（窗口模式精确为 1.25、缓冲 1375×950，无头非均匀拉伸下按同一公式与 [0.5,4] 钳制计算）、逻辑尺寸保持 1100×760、以及拉伸下鼠标点击经 root 坐标映射命中 CUI 按钮。另含 `use_godot_fonts` 默认开启断言、`use_godot_fonts` true→false→true 切换渲染、11/12/16/24 多字号中英混排布局及 Godot 度量下中文/英文输入、Backspace、Enter 提交检查。图片/签名/Emoji 专项覆盖：图片缓存复用与句柄数多帧不增长、`refresh: true` 原位更新像素、PNG 路径加载（测后删除 `user://` 临时文件）、字体重启后活跃图片句柄懒重建（闲置缓存项不重建）、`clear_image_cache` 立即清零与下帧重建、`image_viewer` 渲染与矩形、`signature_pad` 真实鼠标拖动绘制笔画并校验 `points`/`stroke_ends`/`stroke_count` 结构及 `clear_signature` 清空、`emoji` 与 `emoji_picker` 渲染、`load_emoji` 默认开启及 `clear_state`/`reset_states` 集成。日历与本地化专项覆盖 `date_locale` 中/英/自动切换即时生效不崩、`calendar`/`date_picker` 默认值返回与渲染、`clear_state`/`reset_states` 后按新 `default_date` 重新初始化；减少动画专项覆盖手动 `reduced_motion` 覆盖与 `auto_reduced_motion` 跟随系统一致性；终端专项覆盖帧外 `terminal_write` 渲染、点击聚焦后真实键入 `hello` + Enter 触发 `terminal_command`（信号内回写 `terminal_write`）与 Ctrl+C 触发 `terminal_interrupt`、以及 `terminal_clear`/`clear_state`/`reset_states` 安全清理。拖放/标题栏专项覆盖：`dropzone` 扩展名过滤与接受数组返回、帧间不重复发射、区域外投放不触发、点击触发 `dropzone_clicked`（默认不弹对话框）、模拟窗口 `files_dropped` 信号桥接进 CUI 投放区并转发为 `CuiView.files_dropped`、原生对话框结果回调绑定与 `file_dialog_result` 信号（全程不弹真实模态对话框）、隔离子 `Window` 中 `custom_title_bar` 设置/恢复 `FLAG_BORDERLESS`、标题栏渲染、未闭合 `title_bar_begin` 自动补齐、字体重启后 borderless 与钩子保持、最大化/还原切换、移除视图时恢复原窗口标志，以及同窗口多实例共享 `borderless` 备份引用计数（先关 A 窗口仍无边框、最后一个使用者 B 释放后还原初值、离树与 `free()` 交错顺序、单实例快速开关幂等、字体重启不重复计数）与异步最大化/还原冒烟。无障碍专项覆盖：`accessibility_enabled` 默认关闭且快照为空、开启后语义快照包含按钮/复选框/普通输入框、密码输入框键入 `secret` 后快照中密码值仍为空、`_on_cui_a11y_action` 动作分发与无效 id 过滤、按钮文字动态修改后快照名称更新、开启期间字体重启后快照仍正常、关闭/重开开关清空并重建快照、开启状态下释放视图无错误清理，以及同帧连续开关无障碍 deferred RID 释放、动态子节点移除与普通输入切密码后值为空、开启无障碍视图立即 `remove_child` + `free()` 后 flush 队列（全程日志无 AccessKit `in_accessibility_update` 报错文本）。窗口模式 195 项，`--headless` 下跳过 4 项 IME/autofocus 检查共 191 项 |
 | `tests/screenshot_demo.gd` | 加载演示场景并保存截图 |
 | `tests/demo_smoke.gd` | 加载文档式演示场景并检查初始 `current_page == "overview"`、逻辑尺寸 1100×760 与渲染统计；核对 `get_page_ids()` 与 `CATALOG` 覆盖完整组件目录（≥328 组件项、≥20 分类，原 37 个基础 ID 全部保留）以及 ≥405 个已注册扩展方法与抽查方法页面映射；从 `nav_rects` 取矩形中心推入真实鼠标事件点击侧栏导航切到 `button`/`input`/`line_chart`（含滚轮滚动长侧栏到深部目标），并直接切换 `line_chart`/`segmented` 验证扩展预览渲染与 `texture_valid`；在 `button` 页用真实鼠标点击 `preview_rects["demo_primary_btn"]` 断言 `primary_clicks` 增加且 `last_event` 更新；再点击 `theme_button_rect` 验证 `dark_mode` 切换并还原；最后回到 `overview` 并在传 `--shot` 时保存截图（不传 `--shot` 26 项断言，传 `--shot` 共 27 项断言，截图为 1375×950 物理像素）；断言失败时以非零退出码退出 |
-| `tests/test_ext_pages.gd` | 全量覆盖与逐页渲染测试（无头与窗口模式均通过）：内置审计后确定的全部 **405 个规范扩展短名**清单，核对它们全部出现在 `get_cui_methods()`（共 410 个注册扩展方法）中且每个方法 `get_method_page(m)` 都能映射到对应介绍页；校验全部 329 个页面 ID 唯一；随后逐个 `go_to_page` 并对每页显式 `request_frame()` 渲染 2 帧（每 40 页切换一次明暗主题），验证 `page_render_counts` 真实递增、`texture_valid` 且 `draw_calls > 0`（共 7 项聚合断言 + 逐页失败即记录，实测 329/329 页通过，日志无 SCRIPT ERROR） |
-| `tests/test_ext_interactions.gd` | 交互压力测试（无头与窗口模式均通过）：遍历全部 329 页，在预览区域推入 5 组真实鼠标移动+点击、滚轮事件和方向键/空格/Enter/Esc 键盘事件，让菜单、弹层、滑块、开关、Toast、确认按钮等真正执行交互代码路径；`file_dialog` 页进入并渲染但刻意不点击会弹出 OS 原生模态文件对话框的按钮（原生对话框线程会阻塞引擎退出，其回调已由 `test_cui.gd` 专项覆盖）。验证 329/329 页访问完成、收尾后概览 `texture_valid`（实测无头/窗口均退出码 0、0 SCRIPT ERROR） |
+| `tests/test_ext_pages.gd` | 全量覆盖与逐页渲染测试（无头与窗口模式均通过）：内置审计后确定的全部 **405 个规范扩展短名**清单，核对它们全部出现在 `get_cui_methods()`（共 410 个注册扩展方法）中且每个方法 `get_method_page(m)` 都能映射到对应介绍页；校验全部 330 个页面 ID 唯一；随后逐个 `go_to_page` 并对每页显式 `request_frame()` 渲染 2 帧（每 40 页切换一次明暗主题），验证 `page_render_counts` 真实递增、`texture_valid` 且 `draw_calls > 0`（共 7 项聚合断言 + 逐页失败即记录，实测 330/330 页通过，日志无 SCRIPT ERROR） |
+| `tests/test_ext_interactions.gd` | 交互压力测试（无头与窗口模式均通过）：遍历全部 330 页，在预览区域推入 5 组真实鼠标移动+点击、滚轮事件和方向键/空格/Enter/Esc 键盘事件，让菜单、弹层、滑块、开关、Toast、确认按钮等真正执行交互代码路径；`file_dialog` 页进入并渲染但刻意不点击会弹出 OS 原生模态文件对话框的按钮（原生对话框线程会阻塞引擎退出，其回调已由 `test_cui.gd` 专项覆盖）。验证 330/330 页访问完成、收尾后概览 `texture_valid`（实测无头退出码 0、0 SCRIPT ERROR） |
+| `tests/test_subviewport.gd` | `subviewport` 可交互子视口组件专项（无头与窗口模式均 **0 失败**）：CUI 槽位布局与 SubViewport `UPDATE_ALWAYS` 切换、点击内嵌 Godot `Button` 触发原生 `pressed`、点击内嵌 `LineEdit` 获得 SubViewport GUI 焦点并经 `_input` 键路由打字（CUI 输入框同时不被串扰）、按住拖出槽位外的持续鼠标捕获与松开转发、滚轮成对转发与拦截、`contain` 信箱偏移下的精确点击坐标映射、`interactive=false` 关闭转发、字体重启/CUI 上下文 `stop/start` 后槽位仍可用且 `update_mode` 保持，释放视图后自动恢复原 `update_mode`（无头 **14/14**、窗口 **15/15**） | `godot --path . -s res://tests/test_subviewport.gd`（无头加 `--headless`） |
 | `tests/test_ui_fixes.gd` | UI/演示回归专项（无头与窗口模式均 **23/23 通过**）：`list`/`zoom`/`zoom_in`/`zoom_out` 图标字形几何、`code_editor` CJK 双列宽光标与 `goto` 列号、按钮内移动光标不闪烁且移出恢复箭头、两个 `theme_switcher` 节点矩形不重叠且点击第 3 段进入 `mode=2` 跟随系统深浅色、中文 `date_locale` 日历/日期选择器渲染、`dockspace_begin` 首次 `layout` 双叶分栏保持与 `width`/`height` 尺寸生效（含 `column_begin` 内分栏与 `dock_load` 预设切分栏跨帧不塌缩）、动画演示页经 Godot `process` → `tick_callback` 驱动连续渲染且进度值递增 | `godot --path . -s res://tests/test_ui_fixes.gd`（无头加 `--headless`） |
 | `tests/test_ext_security.gd` | 安全对抗回归测试（无头与窗口模式均通过）：逐条执行独立安全审计中构造的全部恶意调用负载——跨控件 `otp_input`/`code_editor` 缓冲 key 碰撞与小容量二次请求大 `cap` 的 `snprintf`/CUI 写入、超短 `counts`/`values`/`labels`/`node_colors`/`row_labels`/`values` 配超大 count、rows×cols int 溢出、显式超大字符串 `len`/`tlen`、非法 `track` 轨迹查看、超深 5 万层 query 嵌套与负 `field`、超大 `capacity`/`item_count` 内存分配、无看板作用域 `kanban_column` 误用与多余 `*_end` 调用、漏 `pop_clip` 的 canvas paint 回调，以及跨帧 `query_builder` 容量变化与 7 万项列表配 1 项 `item_icons`。验证进程存活并继续正常构建渲染后续帧 |
 

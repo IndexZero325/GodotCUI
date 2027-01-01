@@ -68,24 +68,24 @@ Vector2 map_to_subviewport(const CuiView::Impl::SubViewportSlot &s, SubViewport 
 	return Vector2((s.uv_x + nx * s.uv_w) * sz.x, (s.uv_y + ny * s.uv_h) * sz.y);
 }
 
-void push_mapped_mouse_button(SubViewport *sv, const CuiView::Impl::SubViewportSlot &s, const Ref<InputEventMouseButton> &src) {
-	if (!sv || src.is_null()) return;
+void push_mapped_mouse_button(CuiView::Impl *im, SubViewport *sv, const CuiView::Impl::SubViewportSlot &s, const Ref<InputEventMouseButton> &src) {
+	if (!im || !sv || src.is_null()) return;
 	Ref<InputEventMouseButton> copy = src->duplicate();
 	if (copy.is_null()) return;
 	Vector2 mp = map_to_subviewport(s, sv, src->get_position());
 	copy->set_position(mp);
 	copy->set_global_position(mp);
-	sv->push_input(copy, true);
+	im->sv_push_to(sv, copy);
 }
 
-void push_mapped_motion(SubViewport *sv, const CuiView::Impl::SubViewportSlot &s, const Ref<InputEventMouseMotion> &src) {
-	if (!sv || src.is_null()) return;
+void push_mapped_motion(CuiView::Impl *im, SubViewport *sv, const CuiView::Impl::SubViewportSlot &s, const Ref<InputEventMouseMotion> &src) {
+	if (!im || !sv || src.is_null()) return;
 	Ref<InputEventMouseMotion> copy = src->duplicate();
 	if (copy.is_null()) return;
 	Vector2 mp = map_to_subviewport(s, sv, src->get_position());
 	copy->set_position(mp);
 	copy->set_global_position(mp);
-	sv->push_input(copy, true);
+	im->sv_push_to(sv, copy);
 }
 
 bool is_wheel_button(MouseButton b) {
@@ -94,6 +94,31 @@ bool is_wheel_button(MouseButton b) {
 }
 
 } // namespace
+
+void CuiView::Impl::sv_push_to(SubViewport *sv, const Ref<InputEvent> &ev) {
+	if (!sv || ev.is_null()) return;
+	subviewport_queue.emplace_back((uint64_t)sv->get_instance_id(), ev);
+}
+
+void CuiView::Impl::flush_subviewport_queue() {
+	if (subviewport_queue.empty()) return;
+	std::vector<std::pair<uint64_t, Ref<InputEvent>>> batch;
+	batch.swap(subviewport_queue);
+	bool prev = sv_push_active;
+	sv_push_active = true;
+	uint64_t owner_vid = view_ptr ? (uint64_t)view_ptr->get_instance_id() : 0;
+	uint64_t gen_snapshot = generation;
+	bool alive = true;
+	for (auto &item : batch) {
+		SubViewport *sv = Object::cast_to<SubViewport>(ObjectDB::get_instance(item.first));
+		if (sv) sv->push_input(item.second, true);
+		if (Object::cast_to<CuiView>(ObjectDB::get_instance(owner_vid)) == nullptr || generation != gen_snapshot) {
+			alive = false;
+			break;
+		}
+	}
+	if (alive) sv_push_active = prev;
+}
 
 Dictionary CuiView::subviewport(const String &id, SubViewport *viewport, const Dictionary &opts) {
 	Dictionary out;
@@ -159,7 +184,9 @@ Dictionary CuiView::subviewport(const String &id, SubViewport *viewport, const D
 	double now = sv_now_seconds();
 	bool due = s.force_refresh || s.tex == 0 ||
 			(s.auto_refresh && (s.refresh_interval <= 0.0f || (now - s.last_pull_sec) >= s.refresh_interval));
-	if (due) {
+	DisplayServer *ds = DisplayServer::get_singleton();
+	bool has_gpu_render = ds && ds->get_name() != String("headless");
+	if (due && has_gpu_render) {
 		Ref<ViewportTexture> vt = viewport->get_texture();
 		Ref<Image> img = vt.is_valid() ? vt->get_image() : Ref<Image>();
 		if (img.is_valid() && img->get_width() > 0 && img->get_height() > 0) {
@@ -195,6 +222,7 @@ Dictionary CuiView::subviewport(const String &id, SubViewport *viewport, const D
 	s.hovered = res.hovered;
 	s.last_submit_sec = now;
 	impl_->dirty = true;
+	set_process_input(!impl_->focused_sv_key.empty());
 
 	out["rect"] = s.last_box_rect;
 	out["content_rect"] = s.draw_rect;
@@ -206,6 +234,7 @@ Dictionary CuiView::subviewport(const String &id, SubViewport *viewport, const D
 }
 
 void CuiView::Impl::subviewport_prepare_frame() {
+	if (view_ptr) view_ptr->set_process_input(!focused_sv_key.empty());
 	if (subviewport_slots.empty()) return;
 	double now = sv_now_seconds();
 	for (auto &kv : subviewport_slots) {
@@ -265,11 +294,9 @@ bool CuiView::Impl::subviewport_input(CuiView *v, const Ref<InputEvent> &event) 
 			std::string key = find_key_at(p, true);
 			SubViewport *sv = key.empty() ? nullptr : lookup(key, &s);
 			if (sv && s) {
-				if (mb->is_pressed()) {
-					push_mapped_mouse_button(sv, *s, mb);
-					s->force_refresh = true;
-					dirty = true;
-				}
+				push_mapped_mouse_button(this, sv, *s, mb);
+				s->force_refresh = true;
+				dirty = true;
 				v->accept_event();
 				return true;
 			}
@@ -280,21 +307,23 @@ bool CuiView::Impl::subviewport_input(CuiView *v, const Ref<InputEvent> &event) 
 			SubViewportSlot *s = nullptr;
 			std::string key = find_key_at(p, false);
 			SubViewport *sv = key.empty() ? nullptr : lookup(key, &s);
-			if (sv && s) {
+				if (sv && s) {
 				focused_sv_key = key;
+				v->set_process_input(true);
 				capture_sv_key = key;
 				sv_capture_mask |= bit;
 				if (!v->has_focus()) v->grab_focus();
 				if (cui_focused_id(ui) != 0) cui_focus_id(ui, 0);
 				if (ime_active) deactivate_ime(v);
 				cui_input_mouse_move(ui, p.x, p.y);
-				push_mapped_mouse_button(sv, *s, mb);
+				push_mapped_mouse_button(this, sv, *s, mb);
 				s->force_refresh = true;
 				dirty = true;
 				v->accept_event();
 				return true;
 			}
 			focused_sv_key.clear();
+			v->set_process_input(false);
 			return false;
 		}
 
@@ -304,7 +333,7 @@ bool CuiView::Impl::subviewport_input(CuiView *v, const Ref<InputEvent> &event) 
 			sv_capture_mask &= ~bit;
 			if (sv_capture_mask == 0) capture_sv_key.clear();
 			if (sv && s) {
-				push_mapped_mouse_button(sv, *s, mb);
+				push_mapped_mouse_button(this, sv, *s, mb);
 				s->force_refresh = true;
 				dirty = true;
 			}
@@ -321,7 +350,7 @@ bool CuiView::Impl::subviewport_input(CuiView *v, const Ref<InputEvent> &event) 
 			SubViewportSlot *s = nullptr;
 			SubViewport *sv = lookup(capture_sv_key, &s);
 			if (sv && s) {
-				push_mapped_motion(sv, *s, mm);
+				push_mapped_motion(this, sv, *s, mm);
 				s->force_refresh = true;
 				dirty = true;
 				v->accept_event();
@@ -335,11 +364,11 @@ bool CuiView::Impl::subviewport_input(CuiView *v, const Ref<InputEvent> &event) 
 			if (!last_hover_sv_key.empty() && last_hover_sv_key != key) {
 				SubViewportSlot *old_s = nullptr;
 				SubViewport *old_sv = lookup(last_hover_sv_key, &old_s);
-				if (old_sv && old_s) push_mapped_motion(old_sv, *old_s, mm);
+				if (old_sv && old_s) push_mapped_motion(this, old_sv, *old_s, mm);
 			}
 			last_hover_sv_key = key;
 			cui_input_mouse_move(ui, p.x, p.y);
-			push_mapped_motion(sv, *s, mm);
+			push_mapped_motion(this, sv, *s, mm);
 			s->force_refresh = true;
 			dirty = true;
 			v->accept_event();
@@ -358,7 +387,7 @@ bool CuiView::Impl::subviewport_input(CuiView *v, const Ref<InputEvent> &event) 
 			Ref<InputEventPanGesture> copy = pg->duplicate();
 			Vector2 mp = map_to_subviewport(*s, sv, pg->get_position());
 			copy->set_position(mp);
-			sv->push_input(copy, true);
+			sv_push_to(sv, copy);
 			s->force_refresh = true;
 			dirty = true;
 			v->accept_event();
@@ -376,7 +405,7 @@ bool CuiView::Impl::subviewport_input(CuiView *v, const Ref<InputEvent> &event) 
 			Ref<InputEventMagnifyGesture> copy = mg->duplicate();
 			Vector2 mp = map_to_subviewport(*s, sv, mg->get_position());
 			copy->set_position(mp);
-			sv->push_input(copy, true);
+			sv_push_to(sv, copy);
 			s->force_refresh = true;
 			dirty = true;
 			v->accept_event();
@@ -392,7 +421,7 @@ bool CuiView::Impl::subviewport_input(CuiView *v, const Ref<InputEvent> &event) 
 		if (sv && s && s->interactive) {
 			Ref<InputEventKey> copy = k->duplicate();
 			if (copy.is_valid()) {
-				sv->push_input(copy, true);
+				sv_push_to(sv, copy);
 				s->force_refresh = true;
 				dirty = true;
 				v->accept_event();
@@ -405,6 +434,7 @@ bool CuiView::Impl::subviewport_input(CuiView *v, const Ref<InputEvent> &event) 
 }
 
 void CuiView::Impl::clear_subviewport_slots(bool restore_update_mode) {
+	if (view_ptr) view_ptr->set_process_input(false);
 	if (restore_update_mode) {
 		for (auto &kv : subviewport_slots) {
 			SubViewportSlot &s = kv.second;
@@ -417,6 +447,7 @@ void CuiView::Impl::clear_subviewport_slots(bool restore_update_mode) {
 		}
 	}
 	subviewport_slots.clear();
+	subviewport_queue.clear();
 	focused_sv_key.clear();
 	capture_sv_key.clear();
 	last_hover_sv_key.clear();

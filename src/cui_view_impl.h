@@ -212,6 +212,10 @@ struct CuiView::Impl {
 	std::string capture_sv_key;
 	std::string last_hover_sv_key;
 	uint32_t sv_capture_mask = 0;
+	bool sv_push_active = false;
+	std::vector<std::pair<uint64_t, Ref<InputEvent>>> subviewport_queue;
+	void sv_push_to(SubViewport *sv, const Ref<InputEvent> &ev);
+	void flush_subviewport_queue();
 
 	struct EmojiPickerState {
 		std::vector<char> recent;
