@@ -42,18 +42,34 @@ bool CuiView::image_viewer(const String &id, const Variant &source, const Dictio
 	return cui_image_viewer_ex(impl_->ui, impl_->strings.intern(id), entry->tex, entry->w, entry->h, view, &o);
 }
 
-void CuiView::clear_image_cache() {
-	if (!impl_) return;
-	if (impl_->ui) {
-		for (auto &kv : impl_->image_cache) {
+void CuiView::Impl::clear_image_cache_now() {
+	clear_image_cache_pending = false;
+	if (ui) {
+		for (auto &kv : image_cache) {
 			if (kv.second.tex != 0) {
-				cui_image_destroy(impl_->ui, kv.second.tex);
+				cui_image_destroy(ui, kv.second.tex);
 				kv.second.tex = 0;
 			}
 		}
 	}
-	impl_->image_cache.clear();
-	impl_->dirty = true;
+	image_cache.clear();
+	for (auto &kv : subviewport_slots) {
+		kv.second.tex = 0;
+		kv.second.source_w = 0;
+		kv.second.source_h = 0;
+		kv.second.force_refresh = true;
+	}
+	dirty = true;
+}
+
+void CuiView::clear_image_cache() {
+	if (!impl_) return;
+	if (impl_->building || impl_->in_canvas_paint || cui_end_frame_depth() > 0) {
+		impl_->clear_image_cache_pending = true;
+		impl_->dirty = true;
+		return;
+	}
+	impl_->clear_image_cache_now();
 }
 
 bool CuiView::signature_pad(const String &id, const Dictionary &opts) {

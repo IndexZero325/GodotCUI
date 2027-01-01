@@ -1,6 +1,80 @@
 #include "cui_view_impl.h"
 
+#include <deque>
+#include <map>
+#include <vector>
+
 namespace godot {
+
+namespace {
+
+int g_cui_end_frame_depth = 0;
+
+struct DeferredCuiTeardown {
+	cui_ctx *ui = nullptr;
+	cui_sw_renderer *sw = nullptr;
+	bool semantics_on = false;
+	std::vector<cui_texture> texs;
+	std::vector<std::function<void()>> cleanup;
+	std::unordered_map<std::string, std::shared_ptr<void>> ext_structs_keep;
+	std::vector<std::shared_ptr<void>> arena_blocks_keep;
+	std::deque<std::string> strings_pool_keep;
+	std::vector<uint8_t> cjk_font_keep;
+	std::vector<uint8_t> cjk_bold_keep;
+};
+
+std::vector<DeferredCuiTeardown> g_deferred_cui;
+std::vector<std::map<std::string, CuiView::Impl::SubViewportSlot>> g_deferred_sv_maps;
+
+} // namespace
+
+int cui_end_frame_depth() {
+	return g_cui_end_frame_depth;
+}
+
+void cui_end_frame_depth_enter() {
+	++g_cui_end_frame_depth;
+}
+
+void cui_end_frame_depth_exit() {
+	if (g_cui_end_frame_depth > 0) --g_cui_end_frame_depth;
+}
+
+void defer_subviewport_slot_map(std::map<std::string, CuiView::Impl::SubViewportSlot> &slots) {
+	std::map<std::string, CuiView::Impl::SubViewportSlot> tmp;
+	tmp.swap(slots);
+	g_deferred_sv_maps.push_back(std::move(tmp));
+}
+
+void flush_deferred_cui_teardowns() {
+	std::vector<DeferredCuiTeardown> batch;
+	batch.swap(g_deferred_cui);
+	for (auto &dt : batch) {
+		if (dt.ui) {
+			for (auto &fn : dt.cleanup) {
+				if (fn) fn();
+			}
+			dt.cleanup.clear();
+			cui_set_strings(dt.ui, nullptr);
+			if (dt.semantics_on) cui_semantics_enable(dt.ui, false);
+			for (cui_texture t : dt.texs) {
+				if (t != 0) cui_image_destroy(dt.ui, t);
+			}
+			dt.texs.clear();
+			cui_destroy(dt.ui);
+			dt.ui = nullptr;
+		}
+		if (dt.sw) {
+			cui_sw_destroy(dt.sw);
+			dt.sw = nullptr;
+		}
+		dt.ext_structs_keep.clear();
+		dt.arena_blocks_keep.clear();
+		dt.strings_pool_keep.clear();
+	}
+	batch.clear();
+	g_deferred_sv_maps.clear();
+}
 
 void CuiView::Impl::apply_date_strings() {
 		if (!ui) return;
@@ -58,7 +132,7 @@ bool CuiView::Impl::apply_reduced_motion() {
 
 void CuiView::Impl::request_restart(CuiView *v) {
 		if (!ui) return;
-		if (building) {
+		if (building || in_canvas_paint || g_cui_end_frame_depth > 0) {
 			restart_pending = true;
 			dirty = true;
 			return;
@@ -143,12 +217,40 @@ void CuiView::Impl::stop(CuiView *v, bool clear_restart_focus) {
 		clear_subviewport_slots(true);
 		open_blocks.clear();
 		ext_scopes.clear();
-		arena_blocks.clear();
+		const bool in_end_frame = (g_cui_end_frame_depth > 0);
+		if (!in_end_frame) {
+			arena_blocks.clear();
+			strings.clear();
+		}
 		canvas_cbs.clear();
 		in_canvas_paint = false;
-		strings.clear();
 		free_all_accessibility_elements();
-		if (ui) {
+		if (in_end_frame) {
+			DeferredCuiTeardown dt;
+			dt.ui = ui;
+			dt.sw = sw;
+			sw = nullptr;
+			dt.semantics_on = accessibility_enabled;
+			dt.cleanup.swap(ext_cleanup);
+			dt.ext_structs_keep.swap(ext_structs);
+			dt.arena_blocks_keep.swap(arena_blocks);
+			dt.strings_pool_keep.swap(strings.pool);
+			dt.cjk_font_keep.swap(cjk_font_bytes);
+			dt.cjk_bold_keep.swap(cjk_bold_font_bytes);
+			if (ui) {
+				for (auto &kv : image_cache) {
+					if (kv.second.tex != 0) {
+						dt.texs.push_back(kv.second.tex);
+						kv.second.tex = 0;
+					}
+				}
+				cui_set_glyph_provider(ui, nullptr);
+				cui_set_platform(ui, nullptr);
+				cui_set_strings(ui, nullptr); // null falls back to CUI static English strings
+				ui = nullptr;
+			}
+			g_deferred_cui.push_back(std::move(dt));
+		} else if (ui) {
 			for (auto &fn : ext_cleanup) {
 				if (fn) fn();
 			}

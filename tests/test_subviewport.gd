@@ -341,6 +341,322 @@ func _run() -> void:
 	sv.queue_free()
 	await wait_frames(3)
 
+	# 11. Audit P1-5: passing null SubViewport restores previously bridged viewport state immediately.
+	var sv_r := SubViewport.new()
+	sv_r.size = Vector2i(320, 200)
+	root.add_child(sv_r)
+	var orig_rm := sv_r.get_update_mode()
+	var v2: Control = ClassDB.instantiate("CuiView")
+	v2.size = Vector2(700, 400)
+	root.add_child(v2)
+	var st_r := {"bind": true}
+	v2.set_frame_callback(func():
+		if st_r["bind"]:
+			v2.subviewport("sv_r", sv_r, {"width": 320, "height": 200})
+		else:
+			v2.subviewport("sv_r", null, {"width": 320, "height": 200}))
+	for i in 8:
+		v2.request_frame()
+		await process_frame
+	expect(sv_r.get_update_mode() == SubViewport.UPDATE_ALWAYS, "null-test setup switches SubViewport update_mode")
+	st_r["bind"] = false
+	for i in 6:
+		v2.request_frame()
+		await process_frame
+	expect(sv_r.get_size() == Vector2i(320, 200) and sv_r.get_update_mode() == orig_rm,
+		"subviewport(id, null) restores original size and update_mode immediately (size=%s mode=%d)" % [str(sv_r.size), int(sv_r.get_update_mode())])
+
+	# 12. Audit P1-4: clear_image_cache outside and inside frame_callback never leaves stale SubViewport tex handle.
+	var st_clr := {"do_in_build": false, "valid": false}
+	v2.set_frame_callback(func():
+		var r: Dictionary = v2.subviewport("sv_clr", sv_r, {"width": 320, "height": 200, "auto_refresh": false})
+		st_clr["valid"] = r["valid"]
+		if st_clr["do_in_build"]:
+			st_clr["do_in_build"] = false
+			v2.clear_image_cache())
+	st_r["bind"] = false
+	for i in 6:
+		v2.request_frame()
+		await process_frame
+	v2.clear_image_cache()
+	for i in 6:
+		v2.request_frame()
+		await process_frame
+	st_clr["do_in_build"] = true
+	for i in 8:
+		v2.request_frame()
+		await process_frame
+	var ok_after_clr: bool = bool(v2.get_stats()["texture_valid"])
+	if not headless:
+		ok_after_clr = ok_after_clr and bool(st_clr["valid"])
+	expect(ok_after_clr, "clear_image_cache outside/inside build keeps subviewport texture cache valid after re-pull")
+
+	# 13. Audit P1-2: interactive=false reports hovered=false (passive non-interactive leaf).
+	v2.set_frame_callback(func():
+		var r: Dictionary = v2.subviewport("sv_passive", sv_r, {"width": 320, "height": 200, "interactive": false})
+		st_clr["hovered"] = r["hovered"])
+	for i in 6:
+		v2.request_frame()
+		await process_frame
+	push_motion(v2, Vector2(60, 60))
+	for i in 3:
+		v2.request_frame()
+		await process_frame
+	expect(st_clr.get("hovered") == false, "interactive=false slot is passive and does not report CUI interactive hover")
+	v2.queue_free()
+	sv_r.queue_free()
+	await wait_frames(2)
+
+	# 14. Audit P0-1a: tick_callback freeing the CuiView directly inside _process is safe.
+	var v3: Control = ClassDB.instantiate("CuiView")
+	v3.size = Vector2(300, 200)
+	root.add_child(v3)
+	v3.set_tick_callback(func(_d: float) -> void:
+		v3.free())
+	for i in 4:
+		await process_frame
+	expect(not is_instance_valid(v3), "tick_callback calling view.free() does not cause UAF in process")
+
+	# 15. Audit P0-1b: inner SubViewport button callback freeing CuiView during queue flush is safe.
+	var sv4 := SubViewport.new()
+	sv4.size = Vector2i(240, 160)
+	root.add_child(sv4)
+	var b4 := Button.new()
+	b4.position = Vector2(10, 10)
+	b4.size = Vector2(120, 40)
+	sv4.add_child(b4)
+	var v4: Control = ClassDB.instantiate("CuiView")
+	v4.position = Vector2(20, 20)
+	v4.size = Vector2(700, 400)
+	root.add_child(v4)
+	b4.pressed.connect(func() -> void:
+		if is_instance_valid(v4):
+			v4.free())
+	var st4 := {"cr": Rect2()}
+	v4.set_frame_callback(func():
+		if not is_instance_valid(v4):
+			return
+		var r: Dictionary = v4.subviewport("sv4_view", sv4, {"width": 240, "height": 160})
+		st4["cr"] = r.get("content_rect", Rect2()))
+	for i in 10:
+		v4.request_frame()
+		await process_frame
+	if is_instance_valid(v4):
+		var cr4: Rect2 = st4["cr"]
+		var sz4: Vector2 = Vector2(sv4.size)
+		var pt4 := Vector2(cr4.position.x + (70.0 / sz4.x) * cr4.size.x, cr4.position.y + (30.0 / sz4.y) * cr4.size.y)
+		await click_pt(v4, pt4)
+	for i in 6:
+		await process_frame
+	expect(not is_instance_valid(v4), "inner button callback freeing CuiView during push_input flush is reentrancy-safe")
+	if is_instance_valid(v4):
+		v4.free()
+	if is_instance_valid(sv4):
+		sv4.queue_free()
+
+	# 16. Audit P0-2: focus_entered removing view during subviewport mouse press grab_focus is safe.
+	var sv5 := SubViewport.new()
+	sv5.size = Vector2i(200, 120)
+	root.add_child(sv5)
+	var v5: Control = ClassDB.instantiate("CuiView")
+	v5.position = Vector2(30, 30)
+	v5.size = Vector2(600, 300)
+	root.add_child(v5)
+	var st5 := {"cr": Rect2()}
+	v5.set_frame_callback(func():
+		if not is_instance_valid(v5):
+			return
+		var r: Dictionary = v5.subviewport("sv5_view", sv5, {"width": 200, "height": 120})
+		st5["cr"] = r.get("content_rect", Rect2()))
+	v5.focus_entered.connect(func() -> void:
+		if is_instance_valid(v5) and v5.get_parent() != null:
+			v5.get_parent().remove_child(v5))
+	for i in 10:
+		v5.request_frame()
+		await process_frame
+	if is_instance_valid(v5):
+		var cr_a16: Rect2 = st5["cr"]
+		await click_pt(v5, cr_a16.position + cr_a16.size * 0.5)
+	for i in 4:
+		await process_frame
+	expect(not v5.is_inside_tree(), "focus_entered removing view during SubViewport press grab_focus handled safely")
+	v5.free()
+	sv5.queue_free()
+	await wait_frames(2)
+
+	# 17. Audit P0-3: font restart (deferred) AND direct view.free() inside CUI paint callback do not destroy ctx mid-frame.
+	var v6: Control = ClassDB.instantiate("CuiView")
+	v6.size = Vector2(500, 300)
+	root.add_child(v6)
+	var st6 := {"restarted_once": false}
+	v6.set_frame_callback(func():
+		if not is_instance_valid(v6):
+			return
+		v6.cui_call("canvas", ["audit_paint_restart", 200, 80, func(_info: Dictionary) -> void:
+			if not st6["restarted_once"]:
+				st6["restarted_once"] = true
+				v6.set_load_emoji(false)
+		])
+		v6.label("after canvas"))
+	for i in 12:
+		v6.request_frame()
+		await process_frame
+	expect(is_instance_valid(v6) and bool(v6.get_stats()["texture_valid"]) and int(v6.get_stats()["frames"]) > 0 and st6["restarted_once"],
+		"font restart triggered inside CUI canvas paint callback is deferred safely and view keeps rendering")
+	v6.queue_free()
+	await wait_frames(2)
+
+	var v7: Control = ClassDB.instantiate("CuiView")
+	v7.size = Vector2(500, 300)
+	root.add_child(v7)
+	v7.set_frame_callback(func():
+		if not is_instance_valid(v7):
+			return
+		v7.cui_call("canvas", ["audit_paint_free", 200, 80, func(_info: Dictionary) -> void:
+			if is_instance_valid(v7):
+				v7.free()
+		])
+		v7.label("after canvas free"))
+	for i in 8:
+		await process_frame
+	expect(not is_instance_valid(v7), "direct view.free() inside canvas paint during cui_end_frame is deferred without CUI UAF")
+
+
+	# 18. Round-2 audit: passive non-interactive fresh slot returns non-zero geometry and never hovered.
+	var a2_sv1 := SubViewport.new()
+	a2_sv1.size = Vector2i(360, 180)
+	root.add_child(a2_sv1)
+	var a2_v1: Control = ClassDB.instantiate("CuiView")
+	a2_v1.size = Vector2(500, 300)
+	root.add_child(a2_v1)
+	var a2_st1 := {"r": {}, "detach": false}
+	a2_v1.set_frame_callback(func():
+		if is_instance_valid(a2_v1):
+			if a2_st1["detach"]:
+				a2_st1["r"] = a2_v1.subviewport("a2_passive", null)
+			else:
+				a2_st1["r"] = a2_v1.subviewport("a2_passive", a2_sv1, {"interactive": false, "fit": "contain", "width": 200, "height": 100}))
+	for a2_i in 6:
+		a2_v1.request_frame()
+		await process_frame
+	var a2_r1: Dictionary = a2_st1["r"]
+	var a2_rect1: Rect2 = a2_r1.get("rect", Rect2())
+	var a2_crect1: Rect2 = a2_r1.get("content_rect", Rect2())
+	expect(a2_rect1.size.x > 0.0 and a2_rect1.size.y > 0.0 and a2_crect1.size.x > 0.0 and a2_crect1.size.y > 0.0,
+		"passive subviewport on fresh slot reports non-zero rect and content_rect")
+	expect(not bool(a2_r1.get("hovered", true)), "passive subviewport never reports hovered")
+	a2_st1["detach"] = true
+	for a2_i in 3:
+		a2_v1.request_frame()
+		await process_frame
+	expect(a2_sv1.size == Vector2i(360, 180), "passive subviewport(id, null) inside frame detaches cleanly and restores size")
+	a2_v1.queue_free()
+	a2_sv1.queue_free()
+	await wait_frames(2)
+
+	# 19. Round-2 audit: hidpi true->false->true re-captures externally changed size and restores that on detach.
+	var a2_sv2 := SubViewport.new()
+	a2_sv2.size = Vector2i(400, 240)
+	root.add_child(a2_sv2)
+	var a2_v2: Control = ClassDB.instantiate("CuiView")
+	a2_v2.size = Vector2(600, 400)
+	root.add_child(a2_v2)
+	var a2_hidpi2 := {"on": true, "detach": false}
+	a2_v2.set_frame_callback(func():
+		if is_instance_valid(a2_v2):
+			if a2_hidpi2["detach"]:
+				a2_v2.subviewport("a2_hidpi", null)
+			else:
+				a2_v2.subviewport("a2_hidpi", a2_sv2, {"width": 200, "height": 120, "hidpi": a2_hidpi2["on"]}))
+	for a2_i in 5:
+		a2_v2.request_frame()
+		await process_frame
+	a2_hidpi2["on"] = false
+	for a2_i in 5:
+		a2_v2.request_frame()
+		await process_frame
+	expect(a2_sv2.size == Vector2i(400, 240), "hidpi=false restores original SubViewport size")
+	a2_sv2.size = Vector2i(330, 210)
+	a2_hidpi2["on"] = true
+	for a2_i in 5:
+		a2_v2.request_frame()
+		await process_frame
+	expect(a2_sv2.size == Vector2i(200, 120), "hidpi=true after toggle applies physical pixel size")
+	a2_hidpi2["detach"] = true
+	for a2_i in 3:
+		a2_v2.request_frame()
+		await process_frame
+	expect(a2_sv2.size == Vector2i(330, 210), "re-attach after hidpi toggle restores latest external size on detach, got " + str(a2_sv2.size))
+	a2_v2.queue_free()
+	a2_sv2.queue_free()
+	await wait_frames(2)
+
+	# 20. Round-2 audit: size_changed callback removing/queue_free CuiView during hidpi set_size is safe.
+	var a2_sv3 := SubViewport.new()
+	a2_sv3.size = Vector2i(123, 77)
+	root.add_child(a2_sv3)
+	var a2_v3: Control = ClassDB.instantiate("CuiView")
+	a2_v3.size = Vector2(500, 300)
+	root.add_child(a2_v3)
+	var a2_freed_once := {"done": false}
+	a2_sv3.size_changed.connect(func() -> void:
+		if not a2_freed_once["done"] and is_instance_valid(a2_v3) and a2_sv3.size != Vector2i(123, 77):
+			a2_freed_once["done"] = true
+			a2_v3.get_parent().remove_child(a2_v3)
+			a2_v3.queue_free())
+	a2_v3.set_frame_callback(func():
+		if is_instance_valid(a2_v3):
+			a2_v3.subviewport("a2_reenter_free", a2_sv3, {"width": 260, "height": 150, "hidpi": true}))
+	for a2_i in 10:
+		if not is_instance_valid(a2_v3):
+			break
+		a2_v3.request_frame()
+		await process_frame
+	await wait_frames(4)
+	expect(a2_freed_once["done"] and not is_instance_valid(a2_v3),
+		"removing and queue_free CuiView inside SubViewport.size_changed during hidpi set_size survives without UAF")
+	if is_instance_valid(a2_v3):
+		a2_v3.free()
+	a2_sv3.queue_free()
+	await wait_frames(2)
+
+	# 21. Round-2 audit: 0.5s unsubmitted detach restores size and next attach re-captures fresh backup.
+	var a2_sv4 := SubViewport.new()
+	a2_sv4.size = Vector2i(280, 160)
+	root.add_child(a2_sv4)
+	var a2_v4: Control = ClassDB.instantiate("CuiView")
+	a2_v4.size = Vector2(500, 300)
+	root.add_child(a2_v4)
+	var a2_show4 := {"on": true, "detach": false}
+	a2_v4.set_frame_callback(func():
+		if is_instance_valid(a2_v4):
+			if a2_show4["detach"]:
+				a2_v4.subviewport("a2_timeout", null)
+			elif a2_show4["on"]:
+				a2_v4.subviewport("a2_timeout", a2_sv4, {"width": 180, "height": 90, "hidpi": true}))
+	for a2_i in 5:
+		a2_v4.request_frame()
+		await process_frame
+	a2_show4["on"] = false
+	await create_timer(0.75).timeout
+	for a2_i in 3:
+		a2_v4.request_frame()
+		await process_frame
+	expect(a2_sv4.size == Vector2i(280, 160), "off-page >0.5s auto-detaches and restores SubViewport size, got " + str(a2_sv4.size))
+	a2_sv4.size = Vector2i(290, 170)
+	a2_show4["on"] = true
+	for a2_i in 5:
+		a2_v4.request_frame()
+		await process_frame
+	a2_show4["detach"] = true
+	for a2_i in 3:
+		a2_v4.request_frame()
+		await process_frame
+	expect(a2_sv4.size == Vector2i(290, 170), "re-attach after timeout re-captures external size for restore, got " + str(a2_sv4.size))
+	a2_v4.queue_free()
+	a2_sv4.queue_free()
+	await wait_frames(2)
+
 	print("== subviewport test: %d checks, %d failures ==" % [checks, failures.size()])
 	for f in failures:
 		print("  FAILED: " + f)

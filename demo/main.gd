@@ -381,7 +381,7 @@ const DOCS_C := {
 			["args[1] (viewport)", "Godot SubViewport 对象；组件默认将其 update_mode 切到 UPDATE_ALWAYS 保证 CPU 回读能拿到新画面（组件移除/视图停止时自动恢复原设置）"],
 			["width / height", "在 CUI 布局中的宽高（cui_size 规则）；默认 width = \"fill\"，height = SubViewport 像素高度"],
 			["fit", "\"stretch\"（默认拉伸铺满）/ \"contain\"（等比完整显示留黑边）/ \"cover\"（等比裁切铺满）；鼠标/拖动坐标会按同一矩形与 UV 精确换算"],
-			["interactive", "bool，默认 true：转发鼠标/键盘/滚轮到 SubViewport，并吞掉对应 CUI 滚轮与键盘输入；false 时不拦截，鼠标穿透给下层 CUI"],
+			["interactive", "bool，默认 true：转发鼠标/键盘/滚轮到 SubViewport，并吞掉对应 CUI 滚轮与键盘输入；false 时改用非交互图片叶子绘制，不注册 CUI 交互、不抢焦点，鼠标与滚轮穿透给下层 CUI"],
 			["auto_refresh / refresh_interval", "auto_refresh 默认 true：组件在页面提交期间自动驱动 CUI 帧更新像素；refresh_interval（秒）> 0 时可降频回读省资源"],
 			["radius / tint", "图片圆角点数（默认 0）与叠色（Color 或颜色 token），均由 CUI 软件绘制器原生处理"],
 			["hidpi", "bool，默认 true：按 CUI 槽位逻辑尺寸 × 缩放系数匹配 SubViewport 物理像素缓冲并关闭 size_2d_override 拉伸，实现纹理与字体 1:1 物理像素原生渲染不模糊；false 保持 SubViewport 原始像素尺寸。切换或释放视图自动恢复原尺寸"],

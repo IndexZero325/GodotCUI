@@ -103,7 +103,9 @@ struct CuiView::Impl {
 	std::string font_info = "builtin-latin";
 	uint64_t generation = 0;
 	uint64_t build_seq = 0;
+	uint64_t sv_order_counter = 0;
 	bool restart_pending = false;
+	bool clear_image_cache_pending = false;
 	cui_id restart_focus_id = 0;
 
 	// Surface.
@@ -189,6 +191,7 @@ struct CuiView::Impl {
 	struct SubViewportSlot {
 		uint64_t sv_id = 0;
 		uint64_t submit_seq = 0;
+		uint64_t painted_seq = 0;
 		int orig_update_mode = -1;
 		bool interactive = true;
 		bool auto_refresh = true;
@@ -204,6 +207,11 @@ struct CuiView::Impl {
 		bool hovered = false;
 		bool hidpi = true;
 		bool applied_hidpi = false;
+		int applied_w = 0, applied_h = 0;
+		int applied_ov_x = 0, applied_ov_y = 0;
+		bool applied_ov_st = false;
+		uint64_t order_seq = 0;
+		bool attached = false;
 		int orig_w = 0, orig_h = 0;
 		int orig_ov_w = 0, orig_ov_h = 0;
 		bool orig_ov_stretch = false;
@@ -260,6 +268,7 @@ struct CuiView::Impl {
 	void apply_theme();
 	bool start(CuiView *v);
 	void stop(CuiView *v, bool clear_restart_focus = true);
+	void clear_image_cache_now();
 	void apply_platform_iface();
 	static void cb_set_clipboard(void *user, const char *utf8);
 	static const char *cb_get_clipboard(void *user);
@@ -325,5 +334,11 @@ struct CuiView::Impl {
 	bool ensure_image_entry(const Variant &source, const Dictionary &opts, ImageEntry *&out_entry);
 	String text_field(int kind, const String &id, const Dictionary &opts, CuiView *v);
 };
+
+void flush_deferred_cui_teardowns();
+int cui_end_frame_depth();
+void cui_end_frame_depth_enter();
+void cui_end_frame_depth_exit();
+void defer_subviewport_slot_map(std::map<std::string, CuiView::Impl::SubViewportSlot> &slots);
 
 } // namespace godot

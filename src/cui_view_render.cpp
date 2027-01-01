@@ -188,11 +188,22 @@ bool CuiView::Impl::ensure_pixel_buffer(int w, int h) {
 	}
 
 void CuiView::Impl::process(CuiView *v, double delta) {
+		flush_deferred_cui_teardowns();
+		uint64_t pv_id = (uint64_t)v->get_instance_id();
+		uint64_t pv_gen = generation;
+		auto owner_alive = [&]() -> bool {
+			CuiView *cv = Object::cast_to<CuiView>(ObjectDB::get_instance(pv_id));
+			return cv && cv->impl_ == this && generation == pv_gen;
+		};
 		flush_pending_accessibility_free();
 		if (ui) update_trackpad_phase();
-		if (!ui || !v->is_visible_in_tree()) return;
+		if (!ui || !v->is_visible_in_tree()) {
+			subviewport_queue.clear();
+			return;
+		}
 		if (tick_callback.is_valid()) {
 			tick_callback.call(delta);
+			if (!owner_alive()) return;
 			if (!ui || !v->is_visible_in_tree()) return;
 		}
 		apply_reduced_motion();
@@ -218,8 +229,12 @@ void CuiView::Impl::process(CuiView *v, double delta) {
 
 		double elapsed = idle_time + delta;
 		flush_subviewport_queue();
+		if (!owner_alive()) return;
 		if (!ui || !v->is_visible_in_tree()) return;
 		subviewport_prepare_frame();
+		if (!owner_alive()) return;
+		if (!ui || !v->is_visible_in_tree()) return;
+		if (clear_image_cache_pending) clear_image_cache_now();
 		if (!ui || !v->is_visible_in_tree()) return;
 		if (!resized && !dirty && !first_frame && !cui_needs_redraw(ui)) {
 			bool wake_due = wakeup >= 0.0f && elapsed >= (double)wakeup;
@@ -273,7 +288,7 @@ void CuiView::Impl::process(CuiView *v, double delta) {
 		// this Impl) or removed it from the tree (stopping the CUI context).
 		// Verify the ObjectDB instance before touching `this` or `v` at all.
 		CuiView *cv = Object::cast_to<CuiView>(ObjectDB::get_instance(vid));
-		if (!cv) return;
+		if (!cv || cv->impl_ != this) return;
 		if (!ui || generation != gen) {
 			building = false;
 			return;
@@ -289,7 +304,13 @@ void CuiView::Impl::process(CuiView *v, double delta) {
 			else cui_scroll_end(ui);
 		}
 		building = false;
+		cui_end_frame_depth_enter();
 		cui_end_frame(ui);
+		cui_end_frame_depth_exit();
+		flush_deferred_cui_teardowns();
+		CuiView *cv_end = Object::cast_to<CuiView>(ObjectDB::get_instance(vid));
+		if (!cv_end || cv_end->impl_ != this) return;
+		if (!ui || generation != gen) return;
 		if (restart_pending) {
 			cui_id f = v->has_focus() ? cui_focused_id(ui) : 0;
 			stop(v, false);

@@ -6,6 +6,7 @@
 #include <godot_cpp/godot.hpp>
 
 #include "cui_view.h"
+#include "cui_view_impl.h"
 
 using namespace godot;
 
@@ -21,6 +22,7 @@ void uninitialize_cui_godot_module(ModuleInitializationLevel p_level) {
 	if (p_level != MODULE_INITIALIZATION_LEVEL_SCENE) {
 		return;
 	}
+	flush_deferred_cui_teardowns();
 }
 
 extern "C" {

@@ -242,6 +242,12 @@ void CuiView::Impl::notification(CuiView *v, int what) {
 				break;
 			case NOTIFICATION_VISIBILITY_CHANGED:
 				if (!v->is_visible_in_tree()) {
+					subviewport_queue.clear();
+					focused_sv_key.clear();
+					capture_sv_key.clear();
+					last_hover_sv_key.clear();
+					sv_capture_mask = 0;
+					v->set_process_input(false);
 					cancel_touches();
 					deactivate_ime(v);
 					if (v->has_focus()) {
