@@ -13,6 +13,7 @@
 ![C++](https://img.shields.io/badge/C%2B%2B-17-00599c?logo=cplusplus&logoColor=white)
 [![CUI](https://img.shields.io/badge/CUI-master%20e81631f%20%7C%20MIT-f97316)](https://github.com/yappologistic/CUI)
 ![GDExtension](https://img.shields.io/badge/GDExtension-Software%20Renderer-6366f1)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 ![Component Pages](https://img.shields.io/badge/%E7%BB%84%E4%BB%B6%E9%A1%B5-329%20%2F%2023%20%E5%A4%A7%E7%B1%BB-0ea5e9)
 
 **[特性亮点](#特性亮点)** · **[运行截图](#运行截图)** · **[快速上手](#快速上手)** · **[组件覆盖](#组件覆盖)** · **[API 参考](#api-参考)** · **[架构设计](#架构设计)** · **[构建与测试](#构建与测试)**
@@ -548,4 +549,4 @@ SConstruct / build.bat      构建配置与便捷脚本
   - 本地补丁维护在 Git 分支 **`cui`** 上（基于上游提交分支并提交补丁到上游源文件，不用 `.patch` 文件）。同步上游时运行本地脚本 `tools\sync_cui.bat --dry-run` 预览、`tools\sync_cui.bat` 合并 `cui-upstream/master` 进 `cui` 分支并调用上游 `tools/amalgamate.py` 重新生成 `third_party/cui`（可加 `--ref <tag>` 指定上游版本）；该脚本在临时 worktree 中执行，合并冲突时不会改动 `cui` 分支或 `third_party/cui`。同步后需重新执行 `build.bat` 编译并跑测试（`tools/` 已被 `.gitignore` 忽略，脚本仅保留在本地）。
   - CUI 内嵌字体/数据许可：[Inter](third_party/cui/LICENSE-Inter.txt) 与 [Geist](third_party/cui/LICENSE-Geist.txt)（OFL 1.1）、[Lucide](third_party/cui/LICENSE-Lucide.txt)（ISC）、[Unicode](third_party/cui/LICENSE-Unicode.txt)（Unicode License V3）。
 - **[godot-cpp](https://github.com/godotengine/godot-cpp)** — MIT 许可证，见 [`godot-cpp/LICENSE.md`](godot-cpp/LICENSE.md)。
-- 本封装代码（`src/`、`demo/`、`tests/`）由本项目维护；接入第三方项目时请同时保留各上游许可证文本。
+- **本项目本体**（包括 `src/`、`addons/`、`demo/`、`tests/`）采用 **[MIT 许可证](LICENSE)** 开源 —— Copyright (c) 2027 IndexZero325。CUI、godot-cpp 及 CUI 内嵌字体/数据仍遵循上文各自许可证；再分发时请同时保留各上游版权与许可证文本。

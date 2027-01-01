@@ -13,6 +13,7 @@ Build Godot UIs directly with high-performance C immediate-mode UI — full widg
 ![C++](https://img.shields.io/badge/C%2B%2B-17-00599c?logo=cplusplus&logoColor=white)
 [![CUI](https://img.shields.io/badge/CUI-master%20e81631f%20%7C%20MIT-f97316)](https://github.com/yappologistic/CUI)
 ![GDExtension](https://img.shields.io/badge/GDExtension-Software%20Renderer-6366f1)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 ![Component Pages](https://img.shields.io/badge/%E7%BB%84%E4%BB%B6%E9%A1%B5-329%20%2F%2023%20%E5%A4%A7%E7%B1%BB-0ea5e9)
 
 **[Features](#features)** · **[Screenshots](#screenshots)** · **[Quick Start](#quick-start)** · **[Component Coverage](#component-coverage)** · **[API Reference](#api-reference)** · **[Architecture](#architecture)** · **[Build and Test](#build-and-test)**
@@ -548,4 +549,4 @@ Build commands are in [Building from Source](#building-from-source). This reposi
   - Local patches are maintained on the Git branch **`cui`** (branched from upstream commit branch with patches committed directly to upstream source files, not using `.patch` files). When syncing upstream, run local script `tools\sync_cui.bat --dry-run` to preview and `tools\sync_cui.bat` to merge `cui-upstream/master` into branch `cui` and invoke upstream `tools/amalgamate.py` to regenerate `third_party/cui` (you can add `--ref <tag>` to specify an upstream version); the script runs in a temporary worktree and does not modify branch `cui` or `third_party/cui` on merge conflicts. After syncing, rerun `build.bat` to compile and run the tests (`tools/` is ignored by `.gitignore`, and the script is kept locally only).
   - CUI embedded font/data licenses: [Inter](third_party/cui/LICENSE-Inter.txt) and [Geist](third_party/cui/LICENSE-Geist.txt) (OFL 1.1), [Lucide](third_party/cui/LICENSE-Lucide.txt) (ISC), [Unicode](third_party/cui/LICENSE-Unicode.txt) (Unicode License V3).
 - **[godot-cpp](https://github.com/godotengine/godot-cpp)** — MIT license, see [`godot-cpp/LICENSE.md`](godot-cpp/LICENSE.md).
-- This wrapper code (`src/`, `demo/`, `tests/`) is maintained by this project; please also retain each upstream license text when integrating it into third-party projects.
+- **This project** (including `src/`, `addons/`, `demo/`, and `tests/`) is open-sourced under the **[MIT License](LICENSE)** — Copyright (c) 2027 IndexZero325. CUI, godot-cpp, and CUI's embedded fonts/data remain under their respective licenses listed above; please retain all upstream copyright and license notices when redistributing.
